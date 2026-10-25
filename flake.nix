@@ -20,6 +20,9 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    import-tree = {
+      url = "github:vic/import-tree";
+    };
     nixGL = {
       url = "github:nix-community/nixGL";
       inputs = {
@@ -76,12 +79,11 @@
       imports = [
         treefmt.flakeModule
         clan-core.flakeModules.default
+        inputs.home-manager.flakeModules.home-manager
         ./wrappers
-        ./modules/nixbotJobs.nix
         ./pkgs
         ./devshells.nix
-        ./nixos
-        ./home-manager
+        (inputs.import-tree ./modules)
         ./nixbotJobs.nix
       ];
       perSystem =

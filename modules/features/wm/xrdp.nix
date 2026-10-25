@@ -1,0 +1,28 @@
+{
+  flake.homeModules.xrdp =
+    {
+      pkgs,
+      config,
+      lib,
+      ...
+    }:
+    {
+      home.file."startwm.sh".source = pkgs.writeShellScript "startwm.sh" ''
+        source /etc/profile
+
+        systemctl --user stop picom.service # picom doesn't work right on xrdp session
+        if [ -n "$DBUS_SESSION_BUS_ADDRESS" ]; then
+          export DBUS_SESSION_BUS_ADDRESS
+          exec ${pkgs.runtimeShell} ~/.xsession
+        else
+          exec ${pkgs.dbus}/bin/dbus-run-session ${pkgs.runtimeShell} ~/.xsession
+        fi
+      '';
+      systemd.user.services.picom = lib.optionalAttrs config.services.picom.enable {
+        Unit = {
+          StartLimitBurst = 3;
+          StartLimitIntervalSec = 60;
+        };
+      };
+    };
+}

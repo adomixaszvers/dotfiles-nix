@@ -7,11 +7,11 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../modules/flakes.nix
-    ../modules/nix-registry.nix
-    ../modules/gc.nix
-    ../modules/ssh-keys.nix
-    # ../modules/pg-upgrade.nix
+    inputs.self.nixosModules.flakes
+    inputs.self.nixosModules.nix-registry
+    inputs.self.nixosModules.gc
+    inputs.self.nixosModules.ssh-keys
+    # inputs.self.nixosModules.pg-upgrade
     ./acme.nix
     ./atuin.nix
     ./home-manager.nix

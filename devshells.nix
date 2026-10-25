@@ -1,13 +1,4 @@
-{ withSystem, ... }:
 {
-  flake.devShells.x86_64-linux = withSystem "x86_64-linux" (
-    { pkgs, ... }:
-    {
-
-      xmonad = import ./home-manager/wm/xmonad/shell.nix { inherit pkgs; };
-      awesomewm = import ./home-manager/wm/awesome/shell.nix { inherit pkgs; };
-    }
-  );
   perSystem =
     {
       pkgs,
