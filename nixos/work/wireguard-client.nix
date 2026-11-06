@@ -17,7 +17,6 @@
     "wireguard/presharedKeys/work".sopsFile = ../common-secrets/wireguard/work.yaml;
   };
   networking = {
-    networkmanager.dns = "dnsmasq";
     firewall = {
       interfaces.wg0.allowedTCPPorts = [
         4096 # opencode web/API server (home-manager opencode-web.service, bound to 10.6.0.6)
@@ -52,6 +51,7 @@
         privateKeyFile = config.sops.secrets."wireguard/privateKey".path;
       };
   };
+  services.dnsmasq.enable = true;
   systemd.services.check-wg = {
     description = "Check if WG is still working";
     script = "${pkgs.inetutils}/bin/ping -c5 10.6.0.1 || ${pkgs.systemd}/bin/systemctl restart wg-quick-wg0";

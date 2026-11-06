@@ -19,6 +19,7 @@
       devShells.default = pkgs.mkShellNoCC {
         packages = [
           inputs'.home-manager.packages.home-manager
+          inputs'.clan-core.packages.clan-cli
           pkgs.sops
           pkgs.age
           config.treefmt.build.wrapper

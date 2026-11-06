@@ -5,6 +5,15 @@
       url = "github:JuliusBrussee/caveman";
       flake = false;
     };
+    clan-core = {
+      url = "git+https://git.clan.lol/clan/clan-core.git?ref=main";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        sops-nix.follows = "sops-nix";
+        treefmt-nix.follows = "treefmt";
+      };
+    };
     flake-compat.url = "github:edolstra/flake-compat";
     flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {
@@ -58,6 +67,7 @@
   };
   outputs =
     {
+      clan-core,
       nixpkgs,
       nixos-unstable,
       flake-parts,
@@ -71,6 +81,7 @@
       ];
       imports = [
         treefmt.flakeModule
+        clan-core.flakeModules.default
         ./wrappers
         ./modules/nixbotJobs.nix
         ./pkgs
