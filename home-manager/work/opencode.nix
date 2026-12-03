@@ -9,6 +9,9 @@
     enable = true;
     enableMcpIntegration = false;
     settings = {
+      instructions = [
+        "${./instructions/java-intellij.md}"
+      ];
       skills = [
         "~/projektai/insoft/insoft-marketplace/plugins/core/"
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
