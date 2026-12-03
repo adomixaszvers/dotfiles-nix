@@ -25,7 +25,6 @@
       url = "github:Mic92/nixbot";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt";
       };
     };
     nixos-hardware = {
