@@ -55,6 +55,7 @@
     skills = {
       caveman = inputs.caveman.outPath;
       jujutsu = ./skills/jujutsu;
+      search = ./skills/search;
     };
   };
 }
