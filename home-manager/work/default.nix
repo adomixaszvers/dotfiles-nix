@@ -16,7 +16,6 @@
     ../wm/xinitrc.nix
     ./kerberos.nix
     ./opencode.nix
-    ./mcps.nix
     # ./legacy.nix
   ];
   gui = {
