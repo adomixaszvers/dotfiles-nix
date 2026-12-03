@@ -37,6 +37,13 @@
             client_id = "mcpgw-cli";
           };
         };
+        playwright = {
+          type = "local";
+          command = [
+            (lib.getExe pkgs.playwright-mcp)
+            "--headless"
+          ];
+        };
 
         # 2. NixOS, Home Manager, and Nixpkgs package/option search
         nixos = {
