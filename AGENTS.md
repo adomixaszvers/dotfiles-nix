@@ -115,9 +115,9 @@ markdown indent 2, no hard line breaks.
 
 **Search**: use `rg` (ripgrep) for grepping file contents; it respects `.gitignore`; avoid `grep -r`.
 
-**VCS**: use `jj` (Jujutsu) for version control; repo is colocated (`.jj/` + `.git/`), `jj` auto-exports to Git;
-prefer `jj` (`jj status`, `jj diff`, `jj commit -m ...`) over raw `git`. `.gitignore` `result*`, `.direnv`, `.idea/`, `.luacheckcache`,
-`/.pre-commit-config.yaml`; `flake.lock` is committed; don't commit `result*` symlinks.
+**VCS**: use `jj`, never `git`, in this colocated repo (`.jj/` + `.git/`; see `jujutsu` skill);
+`.gitignore` `result*`, `.direnv`, `.idea/`, `.luacheckcache`, `/.pre-commit-config.yaml`;
+`flake.lock` is committed; don't commit `result*` symlinks.
 
 ## Secrets
 
