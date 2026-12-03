@@ -37,5 +37,6 @@
         };
       };
     };
+    skills.jujutsu = ./skills/jujutsu;
   };
 }
