@@ -68,6 +68,22 @@
         "type": "github"
       }
     },
+    "caveman": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796019543,
+        "narHash": "sha256-Bn//lvscv7BdqvpNE1pg8xJFacYOQjtd7jEKIb63oso=",
+        "owner": "JuliusBrussee",
+        "repo": "caveman",
+        "rev": "41d4d9afb04a62a4ced3285326998b44895493b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JuliusBrussee",
+        "repo": "caveman",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -350,6 +366,7 @@
     },
     "root": {
       "inputs": {
+        "caveman": "caveman",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

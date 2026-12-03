@@ -1,6 +1,10 @@
 {
   description = "My dotfiles";
   inputs = {
+    caveman = {
+      url = "github:JuliusBrussee/caveman";
+      flake = false;
+    };
     flake-compat.url = "github:edolstra/flake-compat";
     flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {

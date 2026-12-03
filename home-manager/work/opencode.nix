@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   programs.opencode = {
     enable = true;
@@ -37,6 +42,9 @@
         };
       };
     };
-    skills.jujutsu = ./skills/jujutsu;
+    skills = {
+      caveman = inputs.caveman.outPath;
+      jujutsu = ./skills/jujutsu;
+    };
   };
 }
