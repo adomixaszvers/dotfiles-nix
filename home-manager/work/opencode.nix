@@ -9,9 +9,6 @@
     enable = true;
     enableMcpIntegration = false;
     settings = {
-      instructions = [
-        "${./instructions/java-intellij.md}"
-      ];
       skills = [
         "~/projektai/insoft/insoft-marketplace/plugins/core/"
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
@@ -54,6 +51,7 @@
     };
     skills = {
       caveman = inputs.caveman.outPath;
+      intellij = ./skills/intellij;
       jujutsu = ./skills/jujutsu;
       search = ./skills/search;
     };
