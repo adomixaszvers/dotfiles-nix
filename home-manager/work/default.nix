@@ -15,7 +15,7 @@
     ../wm/xmonad
     ../wm/xinitrc.nix
     ./kerberos.nix
-    ./opencode.nix
+    ./opencode
     # ./legacy.nix
   ];
   gui = {

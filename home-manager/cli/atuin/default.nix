@@ -1,11 +1,9 @@
 {
   lib,
-  inputs,
   config,
   ...
 }:
 {
-  imports = [ inputs.sops-nix.homeManagerModules.sops ];
   programs.atuin = {
     enable = true;
     daemon.enable = true;

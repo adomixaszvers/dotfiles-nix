@@ -6,6 +6,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
+    sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
     extraSpecialArgs = {
       inherit inputs;
       myPkgs = inputs.self.packages.aarch64-linux;

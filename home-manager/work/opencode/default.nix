@@ -14,14 +14,6 @@
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
       ];
       mcp.servers = {
-        insoft-atlassian = {
-          type = "remote";
-          url = "https://docs.insoft.lt/mcp/";
-          headers = {
-            Authorization = "Bearer {env:MCP_JIRA_TOKEN}";
-          };
-          oauth = false;
-        };
         intellij = {
           type = "remote";
           url = "http://127.0.0.1:64342/stream";
