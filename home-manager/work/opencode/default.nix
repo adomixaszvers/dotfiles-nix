@@ -26,6 +26,13 @@
             client_id = "mcpgw-cli";
           };
         };
+        nu = {
+          type = "local";
+          command = [
+            (lib.getExe pkgs.nushell)
+            "--mcp"
+          ];
+        };
         playwright = {
           type = "local";
           command = [
