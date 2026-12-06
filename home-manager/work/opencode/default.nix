@@ -12,6 +12,7 @@
   programs.opencode = {
     enable = true;
     enableMcpIntegration = false;
+    web.enable = true;
     settings = {
       instructions = [
         "${config.xdg.configHome}/opencode/instructions/executable-search.md"
