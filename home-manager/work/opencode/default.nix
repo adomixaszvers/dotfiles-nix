@@ -14,6 +14,11 @@
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
       ];
       mcp.servers = {
+        # Figma remote MCP server (OAuth by default; nothing secret in config)
+        figma = {
+          type = "remote";
+          url = "https://mcp.figma.com/mcp";
+        };
         intellij = {
           type = "remote";
           url = "http://127.0.0.1:64342/stream";
