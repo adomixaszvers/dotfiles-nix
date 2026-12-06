@@ -57,6 +57,7 @@
       caveman = inputs.caveman.outPath;
       intellij = ./skills/intellij;
       jujutsu = ./skills/jujutsu;
+      nixpkgs = ./skills/nixpkgs;
       search = ./skills/search;
     };
   };
