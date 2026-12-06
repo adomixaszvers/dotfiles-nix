@@ -2,13 +2,20 @@
   pkgs,
   lib,
   inputs,
+  config,
   ...
 }:
 {
+  xdg.configFile."opencode/instructions/executable-search.md".source =
+    ./instructions/executable-search.md;
+
   programs.opencode = {
     enable = true;
     enableMcpIntegration = false;
     settings = {
+      instructions = [
+        "${config.xdg.configHome}/opencode/instructions/executable-search.md"
+      ];
       skills = [
         "~/projektai/insoft/insoft-marketplace/plugins/core/"
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
