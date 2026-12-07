@@ -82,6 +82,7 @@
         ghex
         gimp
         gitflow
+        glab
         gnumake
         html-tidy
         jmeter
