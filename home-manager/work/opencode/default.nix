@@ -72,6 +72,7 @@
       intellij = ./skills/intellij;
       jujutsu = ./skills/jujutsu;
       nixpkgs = ./skills/nixpkgs;
+      nushell = ./skills/nushell;
       search = ./skills/search;
     };
   };
