@@ -22,6 +22,11 @@
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
       ];
       mcp.servers = {
+        context7 = {
+          type = "remote";
+          url = "https://mcp.context7.com/mcp";
+        };
+
         # Figma remote MCP server (OAuth by default; nothing secret in config)
         figma = {
           type = "remote";
