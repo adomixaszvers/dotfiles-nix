@@ -20,6 +20,7 @@
       skills = [
         "~/projektai/insoft/insoft-marketplace/plugins/core/"
         "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
+        "~/projektai/insoft/personal-skills/"
       ];
       mcp.servers = {
         context7 = {
