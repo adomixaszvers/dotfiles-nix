@@ -5,7 +5,8 @@ description: >-
   directory. In a jj repo, ALL version-control operations (status, diffs,
   history rewriting, branching via bookmarks, committing, fetching/pushing,
   conflict resolution, undo/recovery, parallel-agent workspaces) go through
-  `jj`; never run mutating `git` commands. Non-interactive friendly. Verified
+  `jj`; never run mutating `git` commands. Always run `jj fix` before
+  `jj git push`. Non-interactive friendly. Verified
   against jj 0.47.1. Full docs: https://docs.jj-vcs.dev
 ---
 
@@ -98,6 +99,15 @@ squash -f @ -t <rev>`; `jj restore -c <rev>`; `jj revert -r <rev> -B @`;
 `jj split -r <rev>` / `jj split -p`; `jj duplicate <src> -o <dst>`; `jj
 simplify-parents`; `jj metaedit`; `jj converge` (divergent changes).
 
+**Format:** **run `jj fix` before every push** so formatting fixes land in the
+changes being pushed. `jj fix` runs the formatters configured in `fix.tools` over the
+changed files of mutable changes (default `reachable(@, mutable())`, or the
+`revsets.fix` setting) and auto-rebases descendants without new conflicts. Use
+`jj fix -s <rev>` for one change and its descendants, `jj fix <filesets>` to
+limit files, `--include-unchanged-files` for all files. Review with `jj op show
+-p`; undo with `jj undo`. No tools configured = no-op; check `jj config get
+fix.tools`.
+
 **Stash equivalent:** none needed. `jj new @-` leaves old change as sibling;
 `jj edit <old>` returns. No `git stash`. (Official mapping: `git stash`→`jj
 new @-`, pop→`jj edit`.)
@@ -106,9 +116,13 @@ new @-`, pop→`jj edit`.)
 don't block; resolve in `@` or the merge commit.
 
 **Sync with remote (git-backed):** `jj git fetch [--remote]`; rebase `jj
-rebase -s @ -o trunk()` / `jj rebase -b <name> -o trunk()`; then `jj git
-push`. Pull = `jj git fetch` + `jj rebase`. `jj git remote add <name> <url>`.
+rebase -s @ -o trunk()` / `jj rebase -b <name> -o trunk()`; then `jj fix`,
+then `jj git push`. Pull = `jj git fetch` + `jj rebase`. `jj git remote add <name> <url>`.
 `jj git clone <src> <dst>`.
+
+**Before pushing:** `jj fix` (no-op if `jj config get fix.tools` is empty),
+then `jj st` / `jj diff` to review the result, then `jj git push --dry-run`.
+`jj fix` rewrites mutable changes, so run it before moving bookmarks to them.
 
 **Push & PR bookmarks:** `jj bookmark set <name> -r @` / `jj bookmark create
 <name> -r @`; `jj git push --bookmark <name>`; quick: `jj git push -c @`
@@ -147,15 +161,6 @@ be resolved; `--dry-run`. Prefer `jj git push -c @` for fresh PRs.
   restore` / `jj undo` / `jj edit`.
 - `jj op restore` vs `jj restore`: op-level vs file-content-level.
 
-## Workspaces (parallel agents ≈ git worktree)
-
-`jj workspace add <path> [--name N] [-r <rev>] [-m msg] [--colocate]`; own
-working copy + own `@`, shared repo; `jj workspace list`, `remove`, `forget`,
-`update-stale`, `root`, `rename`; `<name>@` in logs. **One workspace per
-agent;** clean up `jj workspace remove`. Merge back `jj rebase`/`jj squash
--f`, push bookmarks. (OpenCode/git-worktree hooks are separate; jj workspaces
-are the jj-native equivalent.)
-
 ## Revsets (subset; `jj help -k revsets`)
 
 `@`, `@-`, `@+`, `@--`, `@++`, `root()`, `trunk()`, `::x`, `x::`, `::`,
@@ -191,7 +196,8 @@ Quote revsets containing specials. `jj log -r '<revset>'`, `jj log
 ## Don't
 
 Rewrite immutable commits · push conflicted/empty/private commits (without
-explicit `--allow-*` after thought) · `git add/commit/stash/reset/rebase/
+explicit `--allow-*` after thought) · push without running `jj fix` first ·
+`git add/commit/stash/reset/rebase/
 push` in a jj repo · run `git` mutations on `.git` in a colocated repo ·
 open interactive editors (`-m` always) · use `-i`/TUI commands in agents ·
 share one working copy across concurrent agents · blindly `jj op abandon` /
