@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   networking.firewall.interfaces = {
     wg0.allowedTCPPorts = [ config.services.xrdp.port ];
@@ -26,6 +31,20 @@
         fi
         EOF
         chmod +x $out/startwm.sh
+
+        # sesman runs this as the session user on every reconnect (startwm.sh does not)
+        # xorgxrdp reloads the client's layout (-> us) a few seconds after (re)connect, so apply ours later
+        cat > $out/reconnectwm.sh <<EOF
+        #!/bin/sh
+        (
+          echo "\$(date) reconnect DISPLAY=\$DISPLAY XAUTHORITY=\$XAUTHORITY"
+          sleep 5
+          ${pkgs.setxkbmap}/bin/setxkbmap lt,us -option grp:caps_toggle -model pc104
+          ${pkgs.numlockx}/bin/numlockx on
+          echo "\$(date) applied rc=\$?"
+        ) >> "\''${XDG_RUNTIME_DIR:-/tmp}/xrdp-reconnect.log" 2>&1 &
+        EOF
+        chmod +x $out/reconnectwm.sh
       '';
   };
   security.pam.services.xrdp-sesman = {
