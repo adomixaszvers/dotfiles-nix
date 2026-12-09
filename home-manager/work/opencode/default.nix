@@ -6,6 +6,7 @@
   ...
 }:
 {
+  home.packages = [ pkgs.claude-code ];
   xdg.configFile."opencode/instructions/executable-search.md".source =
     ./instructions/executable-search.md;
 

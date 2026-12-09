@@ -4,6 +4,7 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       # keep-sorted start
+      "claude-code"
       "corefonts" # used in onlyoffice
       "google-chrome"
       "intellij-idea"
