@@ -14,6 +14,12 @@
     enable = true;
     enableMcpIntegration = false;
     web.enable = true;
+    extraPackages = [
+      pkgs.curl
+      pkgs.openssh # insoft-dev-vssa:netais-availability
+      pkgs.pandoc # insoft-dev-vssa:change-proposal
+      (pkgs.python3.withPackages (ps: [ ps.pyyaml ])) # insoft-project-context resolve.py
+    ];
     settings = {
       instructions = [
         "${config.xdg.configHome}/opencode/instructions/executable-search.md"
