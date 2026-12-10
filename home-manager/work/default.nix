@@ -409,9 +409,16 @@
   };
   wayland.windowManager =
     let
+      # IntelliJ registry keys can be set as -D<key>=<value> JVM options.
+      #
+      # compiler.ref.index=false: with it on (default), HDR (Maven, `mvn clean install` shares
+      # target/classes with the IDE build) loses Find Usages / "implemented" gutters and flags
+      # interfaces as "never used" after a Maven build, because the compiler backward-reference
+      # index goes stale. Same as Help -> Find Action -> Registry -> compiler.ref.index.
       ideaOptions = pkgs.writeText "idea64.vmoptions" ''
         -Xmx3971m
         -Dawt.toolkit.name=WLToolkit
+        -Dcompiler.ref.index=false
       '';
     in
     {
