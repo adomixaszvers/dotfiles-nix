@@ -11,6 +11,7 @@
       "jdk"
       "liquibase"
       "oraclejdk"
+      "sonarqube-cli"
       "sqldeveloper"
       "steam"
       "steam-unwrapped"

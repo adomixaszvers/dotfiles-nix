@@ -108,6 +108,7 @@
         rlwrap
         samba
         soapui
+        sonarqube-cli
         sshpass
         steam-run
         subversion
