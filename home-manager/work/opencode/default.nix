@@ -2,6 +2,7 @@
   pkgs,
   lib,
   inputs,
+  myPkgs,
   config,
   ...
 }:
@@ -9,6 +10,7 @@
   home.packages = [ pkgs.claude-code ];
   xdg.configFile."opencode/instructions/executable-search.md".source =
     ./instructions/executable-search.md;
+  xdg.configFile."opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
 
   sops.secrets.opencode-web = {
     sopsFile = ./secrets.env;

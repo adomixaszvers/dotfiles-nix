@@ -16,6 +16,7 @@
       maimpick = pkgs.callPackage ./maimpick.nix { };
       # mcard-toolbox = pkgs.callPackage ./mcard-toolbox { };
       niri-swap-monitors = pkgs.callPackage ./niri-swap-monitors.nix { };
+      opencode-cheat-sheet = pkgs.callPackage ./opencode-cheat-sheet.nix { };
       restart-eww = pkgs.callPackage ./restart-eww.nix { };
       rofi-powermenu = pkgs.callPackage ./rofi-powermenu.nix { };
       sxhkd = pkgs.sxhkd.overrideAttrs (old: {
