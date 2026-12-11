@@ -10,10 +10,26 @@
   xdg.configFile."opencode/instructions/executable-search.md".source =
     ./instructions/executable-search.md;
 
+  sops.secrets.opencode-web = {
+    sopsFile = ./secrets.env;
+    format = "dotenv"; # OPENCODE_SERVER_PASSWORD=..., used as systemd EnvironmentFile
+  };
+
+  systemd.user.services.opencode-web.Unit.After = [ "sops-nix.service" ];
+
   programs.opencode = {
     enable = true;
     enableMcpIntegration = false;
-    web.enable = true;
+    web = {
+      enable = true;
+      environmentFile = config.sops.secrets.opencode-web.path;
+      extraArgs = [
+        "--hostname"
+        "10.6.0.6"
+        "--port"
+        "4096"
+      ];
+    };
     extraPackages = [
       pkgs.curl
       pkgs.openssh # insoft-dev-vssa:netais-availability

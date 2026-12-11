@@ -151,6 +151,10 @@ creation_rules:
     key_groups:
       - pgp:
           - *adomas
+  - path_regex: home-manager/work/opencode/secrets\.env$
+    key_groups:
+      - age:
+          - *workhm
   - path_regex: home-manager/cli/atuin/secrets\.yaml$
     key_groups:
       - age:

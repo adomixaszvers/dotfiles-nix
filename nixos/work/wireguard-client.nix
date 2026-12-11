@@ -19,6 +19,9 @@
   networking = {
     networkmanager.dns = "dnsmasq";
     firewall = {
+      interfaces.wg0.allowedTCPPorts = [
+        4096 # opencode web/API server (home-manager opencode-web.service, bound to 10.6.0.6)
+      ];
       # interfaces = {
       #   # eno1 = { allowedUDPPorts = [ 51820 ]; };
       #   wg0 = { allowedTCPPorts = [ 1080 3389 5901 22000 8443 5900 3128 ]; };
