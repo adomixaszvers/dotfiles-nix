@@ -125,6 +125,17 @@ markdown indent 2, no hard line breaks.
 - `nixos/common-secrets/` and `nixos/**/secrets` are sops-encrypted; `.sops.yaml` `path_regex` per host.
 - Never commit decrypted secrets, `.age` keys, or `result*`.
 
+**clan vars** (`vars/`, `sops/`; sops backend)
+- Always run clan with `SOPS_PGP_FP=C120E76F97BBAB21F04B0B11F299EE66602E7FD1` (the user's GPG key on the Yubikey)
+  via `nix develop -c clan ...`, so every var is encrypted for the GPG key as well as the age keys.
+  Applies to `clan vars generate` and `clan vars set` alike; without it the user cannot decrypt the value.
+- After creating or changing a var, check the fingerprint is in the secret file: `rg -c C120E76F... vars/**/secret/secret`.
+- Generating a new random var or `clan vars set` only encrypts (no Yubikey prompt). Anything that
+  reads existing secrets (dependent generators, `clan vars get`) decrypts and prompts for the PIN, about 2 prompts
+  per secret: say how many before running it.
+- Values issued by other systems (tokens, OAuth secrets) are prompted vars checked by `custom.importedVars`;
+  evaluation fails until the user sets them with `clan vars set <machine> <generator>/<file>`.
+
 ## CI
 
 - `.github/workflows/flake-check.yml`: `nix-instantiate --parse` every `.nix`, then `nix flake check`
