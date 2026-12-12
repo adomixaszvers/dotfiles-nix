@@ -7,7 +7,7 @@
 {
   networking.firewall.interfaces = {
     wg0.allowedTCPPorts = [ config.services.xrdp.port ];
-    ztzlgoe57z.allowedTCPPorts = [ config.services.xrdp.port ];
+    "zt*".allowedTCPPorts = [ config.services.xrdp.port ];
   };
   services.xrdp = {
     enable = true;

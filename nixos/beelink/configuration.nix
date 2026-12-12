@@ -31,7 +31,7 @@
     ./atuin.nix
     ./nixbot.nix
     # ./forgejo-runner.nix
-    ../zerotier.nix
+    ../zerotier-hosts.nix
     ./wireguard.nix
     ./syncthing.nix
     ./home-manager.nix

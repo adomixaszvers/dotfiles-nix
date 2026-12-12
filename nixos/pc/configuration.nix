@@ -18,7 +18,7 @@
     ../yubikey.nix
     ../steam.nix
     ../kde.nix
-    ../zerotier.nix
+    ../zerotier-hosts.nix
     # ./wireguard-client.nix
     inputs.nixos-hardware.nixosModules.common-cpu-amd
     inputs.nixos-hardware.nixosModules.common-gpu-nvidia
