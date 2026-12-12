@@ -7,6 +7,7 @@
 {
   imports = [
     ./imported-vars.nix
+    ./nftables.nix
     ./wireguard-psk.nix
   ];
 
@@ -94,7 +95,6 @@
 
   networking = {
     # enableIPv6 = lib.mkDefault false;
-    nftables.enable = true;
     # clan-core defaults to networkd; hosts managed by NetworkManager must not run both.
     useNetworkd = lib.mkIf config.networking.networkmanager.enable false;
     networkmanager = {

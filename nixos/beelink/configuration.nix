@@ -15,6 +15,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../imported-vars.nix
+    ../nftables.nix
     ../wireguard-psk.nix
     ./static-ip.nix
     ../avahi.nix
@@ -216,7 +217,6 @@
 
   networking = {
     # enableIPv6 = lib.mkDefault false;
-    nftables.enable = true;
     useNetworkd = true;
   };
 
