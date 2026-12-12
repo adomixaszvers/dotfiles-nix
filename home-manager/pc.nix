@@ -38,7 +38,6 @@
   qt.enable = false;
   gui.thermal-zone = 2;
   services = {
-    network-manager-applet.enable = false;
     udiskie.enable = false;
   };
   xsession.initExtra = # bash

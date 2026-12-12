@@ -43,7 +43,6 @@
       export PATH="$NON_NIX_PATHS:$NIX_PATHS"
     '';
     firefox = {
-      enable = true;
       # firefox # does not detect amd gpu
       package = config.lib.nixGL.wrap pkgs.firefox;
     };
@@ -55,7 +54,6 @@
     };
   };
   services = {
-    gpg-agent.enable = true;
     syncthing = {
       enable = true;
       # tray.enable = true;

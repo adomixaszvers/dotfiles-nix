@@ -30,13 +30,8 @@
   };
   gui.thermal-zone = 1;
   services = {
-    network-manager-applet.enable = false;
     polybar.config."module/disk" = {
       mount-1 = "/home";
-    };
-    screen-locker = {
-      # enable = true;
-      inactiveInterval = 60;
     };
   };
   stylix.enable = true;

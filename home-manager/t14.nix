@@ -52,10 +52,6 @@
         ramp-capacity-4 = "";
       };
     };
-    screen-locker = {
-      # enable = true;
-      inactiveInterval = 60;
-    };
   };
   home.packages = builtins.attrValues {
     inherit (pkgs)
@@ -90,9 +86,6 @@
   };
   programs = {
     emacs.package = pkgs.emacs-pgtk;
-    firefox = {
-      enable = true;
-    };
     noctalia.settings.lockscreen.enabled = false;
   };
   xsession.initExtra = # bash
@@ -119,10 +112,6 @@
     sway = {
       config = {
         input = {
-          "1133:49948:Logitech_USB_Keyboard" = {
-            xkb_layout = "lt,us";
-            xkb_numlock = "enabled";
-          };
           "type:keyboard" = {
             xkb_layout = "lt,us";
             xkb_numlock = "enabled";
