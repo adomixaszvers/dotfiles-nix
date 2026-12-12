@@ -4,6 +4,14 @@
   lib,
   ...
 }:
+let
+  # Public key of beelink's harmonia cache, derived from its signing key.
+  harmoniaPublicKey = lib.trim (
+    builtins.readFile (
+      config.clan.core.settings.directory + "/vars/per-machine/beelink/harmonia-public/public-key/value"
+    )
+  );
+in
 {
   imports = [
     ./imported-vars.nix
@@ -30,7 +38,7 @@
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         "adomixaszvers.cachix.org-1:r3/lrlbDE7o/Vjk/muEU2iLIiCEZMbC09ZqiwAs64so="
-        "cache.bl.beastade.top:OTIZaJes4OQCs0HBX+nQtDFQpBadQQpS81f358hQPRE="
+        harmoniaPublicKey
       ];
       auto-optimise-store = true;
     };
