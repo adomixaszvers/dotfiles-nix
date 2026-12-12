@@ -4,10 +4,11 @@
   ...
 }:
 let
-  sopsFile = ./secrets/nixbot.yaml;
-  secretConf = {
-    inherit sopsFile;
+  secrets = config.clan.core.vars.generators.nixbot.files;
+  # Same ownership as the old sops-nix secrets.
+  secretOwner = {
     owner = config.users.users.nixbot.name;
+    group = config.users.users.nixbot.group;
   };
 in
 {
@@ -16,8 +17,24 @@ in
     ../github-hosts.nix
   ];
 
-  sops.secrets."nixbot/oauth-secret" = secretConf;
-  sops.secrets."nixbot/token" = secretConf;
+  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  clan.core.vars.generators.nixbot = {
+    prompts = {
+      oauth-secret = {
+        description = "nixbot OAuth secret";
+        type = "hidden";
+        persist = true;
+      };
+      token = {
+        description = "nixbot token";
+        type = "hidden";
+        persist = true;
+      };
+    };
+    files.oauth-secret = secretOwner;
+    files.token = secretOwner;
+  };
+  custom.importedVars = [ "nixbot" ];
   services.nixbot = {
     enable = true;
     # Domain name under which the buildbot frontend is reachable
@@ -55,8 +72,8 @@ in
       instanceUrl = "https://git.bl.beastade.top";
       # Create a Gitea App with for redirect uris: https://buildbot.clan.lol/auth/login
       oauthId = "c6360c4e-ff02-4e3e-866e-a7b94ea3d03b";
-      oauthSecretFile = config.sops.secrets."nixbot/oauth-secret".path;
-      tokenFile = config.sops.secrets."nixbot/token".path; # replace this with a secret not stored in the nix store
+      oauthSecretFile = secrets.oauth-secret.path;
+      tokenFile = secrets.token.path; # replace this with a secret not stored in the nix store
       topic = "nixbot";
     };
     # optional expose latest store path as text file
