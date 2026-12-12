@@ -92,7 +92,6 @@
       hashedPasswordFile = config.sops.secrets."adomas/password".path;
       description = "Adomas Jatuzis";
       extraGroups = [
-        "networkmanager"
         "wheel"
       ];
       openssh.authorizedKeys.keyFiles = [
@@ -201,14 +200,7 @@
   networking = {
     # enableIPv6 = lib.mkDefault false;
     nftables.enable = true;
-    networkmanager = {
-      unmanaged = [
-        "driver:wireguard"
-        "interface-name:br-*"
-        "interface-name:docker*"
-        "interface-name:virbr*"
-      ];
-    };
+    useNetworkd = true;
   };
 
   programs = {
@@ -236,7 +228,6 @@
       isNormalUser = true;
       uid = 1000;
       extraGroups = [
-        "networkmanager"
         "video"
         "wheel"
       ];
