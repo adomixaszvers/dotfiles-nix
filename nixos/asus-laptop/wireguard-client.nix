@@ -1,19 +1,22 @@
 { config, ... }:
 {
-  sops.secrets."wireguard/presharedKeys/laptop" = {
-    sopsFile = ../common-secrets/wireguard/laptop.yaml;
+  # Value imported from the old sops file; replace it with
+  # `clan vars set adomo-nixos wireguard/private-key`.
+  clan.core.vars.generators.wireguard.prompts.private-key = {
+    description = "WireGuard private key of this host (wg0)";
+    type = "hidden";
+    persist = true;
   };
-  sops.secrets."wireguard/privateKey" = {
-    sopsFile = ./secrets/wireguard.yaml;
-  };
+  custom.wireguardPsks = [ "laptop" ];
+  custom.importedVars = [ "wireguard" ];
   networking.wg-quick = {
     interfaces.wg0 = {
       address = [ "10.6.0.7/24" ];
-      privateKeyFile = config.sops.secrets."wireguard/privateKey".path;
+      privateKeyFile = config.clan.core.vars.generators.wireguard.files.private-key.path;
       peers = [
         {
           publicKey = "FQV2434Wk2isZNZYDEr8R5yAf11B3K/tL//RIvW1qWw=";
-          presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/laptop".path;
+          presharedKeyFile = config.clan.core.vars.generators."wireguard-psk-laptop".files.psk.path;
           endpoint = "192.168.1.150:51820";
           allowedIPs = [ "10.6.0.0/24" ];
           persistentKeepalive = 25;
