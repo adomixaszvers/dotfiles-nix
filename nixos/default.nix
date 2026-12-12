@@ -15,6 +15,14 @@
       adomo-t14.tags = [ "workstation" ];
     };
     inventory.instances = {
+      # Let workstations opt into the clan cache for clan-cli / clan-core builds.
+      clan-cache = {
+        module = {
+          name = "trusted-nix-caches";
+          input = "clan-core";
+        };
+        roles.default.tags = [ "workstation" ];
+      };
       # Settings shared by every NetworkManager workstation.
       workstation-common = {
         module = {
