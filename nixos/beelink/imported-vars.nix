@@ -3,6 +3,7 @@ let
   inherit (lib) mkOption types;
   generators = config.clan.core.vars.generators;
   directory = config.clan.core.settings.directory;
+  machineName = config.clan.core.settings.machine.name;
   # Where clan stores the encrypted value of a secret file in this repository.
   secretFile = file: directory + "/vars/${file.rel_dir}/${file.name}/secret";
 in
@@ -12,7 +13,7 @@ in
     default = [ ];
     example = [ "nixbot" ];
     description = ''
-      Names of clan vars generators whose values are imported from the old
+      Names of clan vars generators whose values were imported from the old
       sops-nix files with `clan vars set` instead of being generated.
 
       Evaluation fails until every file of these generators exists in the
@@ -27,8 +28,9 @@ in
     );
     message = ''
       clan vars generator '${name}' has no imported value yet.
-      Run scripts/import-beelink-secrets.sh on a machine that can decrypt the
-      old sops files, then commit the resulting vars/ files.
+      Set it with `clan vars set ${machineName} ${name}/<file>` (reading the value
+      from stdin), or with `clan vars generate`, then commit the resulting
+      vars/ files.
     '';
   }) config.custom.importedVars;
 }

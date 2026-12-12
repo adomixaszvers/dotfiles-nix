@@ -75,8 +75,8 @@
   # Configure console keymap
   # console.keyMap = "lt.baltic";
 
-  # Password hashes, imported from the old sops file by
-  # scripts/import-beelink-secrets.sh. Needed before users are created.
+  # Password hashes, imported from the old sops-nix file (replace with
+  # `clan vars set beelink passwords/<user>`). Needed before users are created.
   clan.core.vars.generators.passwords = {
     prompts = {
       adomas = {

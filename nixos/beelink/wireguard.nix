@@ -14,7 +14,7 @@ let
   secrets = config.clan.core.vars.generators.wireguard.files;
 in
 {
-  # Imported from the old sops files by scripts/import-beelink-secrets.sh.
+  # Values imported from the old sops-nix files; replace one with `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.wireguard.prompts = {
     private-key = {
       description = "WireGuard server (wg0) private key";

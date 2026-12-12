@@ -17,7 +17,7 @@ in
     ../github-hosts.nix
   ];
 
-  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  # Value imported from the old sops-nix file; replace it with `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.nixbot = {
     prompts = {
       oauth-secret = {

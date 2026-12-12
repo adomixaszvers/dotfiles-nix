@@ -7,7 +7,7 @@
     signKeyPaths = [ config.clan.core.vars.generators.harmonia.files.signing-key.path ];
     settings.priority = 30;
   };
-  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  # Value imported from the old sops-nix file; replace it with `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.harmonia.prompts.signing-key = {
     description = "harmonia binary cache signing key (name:base64)";
     type = "hidden";

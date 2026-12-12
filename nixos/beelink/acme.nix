@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 {
-  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  # Value imported from the old sops-nix file; replace it with `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.acme.prompts.namesilo-api-key = {
     description = "NameSilo API key used for ACME DNS challenges";
     type = "hidden";
