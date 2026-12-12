@@ -14,7 +14,6 @@
     # ../aarch64.nix
     ../avahi.nix
     ./btrfs.nix
-    ../common.nix
     ../flakes.nix
     ../gc.nix
     # ../ld-link.nix

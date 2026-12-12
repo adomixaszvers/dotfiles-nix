@@ -11,7 +11,6 @@
 {
   imports = [
     ../avahi.nix
-    ../common.nix
     ../flakes.nix
     ../fprintd.nix
     ../gc.nix

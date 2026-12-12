@@ -8,7 +8,22 @@
       name = "beastade";
       domain = "beastade.top";
     };
+    inventory.machines = {
+      adomas-jatuzis-nixos.tags = [ "workstation" ];
+      adomo-nixos.tags = [ "workstation" ];
+      adomo-pc-nixos.tags = [ "workstation" ];
+      adomo-t14.tags = [ "workstation" ];
+    };
     inventory.instances = {
+      # Settings shared by every NetworkManager workstation.
+      workstation-common = {
+        module = {
+          name = "importer";
+          input = "clan-core";
+        };
+        roles.default.tags = [ "workstation" ];
+        roles.default.extraModules = [ ./common.nix ];
+      };
       # How `clan machines update` / `clan ssh` reach machines over the internet.
       internet = {
         module = {

@@ -14,7 +14,6 @@
     # ./gnome.nix
     # ../kde.nix
     ../avahi.nix
-    ../common.nix
     ../flakes.nix
     ../gc.nix
     ../nix-registry.nix
