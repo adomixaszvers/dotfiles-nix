@@ -1,17 +1,33 @@
-{ config, ... }:
+{ config, lib, ... }:
+let
+  pskPeers = [
+    "telefonas"
+    "rutosKompas"
+    "pc"
+    "work"
+    "laptop"
+    "samsung"
+    "rycioKompas"
+    "t14"
+    "steamdeck"
+  ];
+  secrets = config.clan.core.vars.generators.wireguard.files;
+in
 {
-  sops.secrets = {
-    "wireguard/privateKey".sopsFile = ./secrets/wireguard.yaml;
-    "wireguard/presharedKeys/telefonas".sopsFile = ../common-secrets/wireguard.yaml;
-    "wireguard/presharedKeys/rutosKompas".sopsFile = ../common-secrets/wireguard.yaml;
-    "wireguard/presharedKeys/pc".sopsFile = ../common-secrets/wireguard/pc.yaml;
-    "wireguard/presharedKeys/work".sopsFile = ../common-secrets/wireguard/work.yaml;
-    "wireguard/presharedKeys/laptop".sopsFile = ../common-secrets/wireguard/laptop.yaml;
-    "wireguard/presharedKeys/samsung".sopsFile = ../common-secrets/wireguard.yaml;
-    "wireguard/presharedKeys/rycioKompas".sopsFile = ../common-secrets/wireguard.yaml;
-    "wireguard/presharedKeys/t14".sopsFile = ../common-secrets/wireguard/t14.yaml;
-    "wireguard/presharedKeys/steamdeck".sopsFile = ../common-secrets/wireguard.yaml;
-  };
+  # Imported from the old sops files by scripts/import-beelink-secrets.sh.
+  clan.core.vars.generators.wireguard.prompts = {
+    private-key = {
+      description = "WireGuard server (wg0) private key";
+      type = "hidden";
+      persist = true;
+    };
+  }
+  // lib.genAttrs (map (name: "psk-${name}") pskPeers) (name: {
+    description = "WireGuard preshared key for peer ${lib.removePrefix "psk-" name}";
+    type = "hidden";
+    persist = true;
+  });
+  custom.importedVars = [ "wireguard" ];
   networking = {
     nat = {
       enable = true;
@@ -27,7 +43,7 @@
       interfaces.wg0 = {
         ips = [ "10.6.0.1/24" ];
         listenPort = 51820;
-        privateKeyFile = config.sops.secrets."wireguard/privateKey".path;
+        privateKeyFile = secrets.private-key.path;
 
         # Internet routing for clients (masquerade) is handled by networking.nat above.
         # Clients must use the router/DNS server of choice as their DNS.
@@ -35,55 +51,55 @@
           {
             name = "adomo-telefonas";
             publicKey = "8aQnXeb3mM7JCRYp34CZ7NYPBr/LEhiWBx5icpln014=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/telefonas".path;
+            presharedKeyFile = secrets.psk-telefonas.path;
             allowedIPs = [ "10.6.0.2/32" ];
           }
           {
             name = "rutos-kompas";
             publicKey = "lyniEfPL2BMwFS6lrip/smKNjpLPWe/LiyIWtGVQ/H4=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/rutosKompas".path;
+            presharedKeyFile = secrets.psk-rutosKompas.path;
             allowedIPs = [ "10.6.0.3/32" ];
           }
           {
             name = "windows-new";
             publicKey = "eJvrBUU4+8zPRm/k/BgZTzimrZk97pKxz/GvVApBohE=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/pc".path;
+            presharedKeyFile = secrets.psk-pc.path;
             allowedIPs = [ "10.6.0.5/32" ];
           }
           {
             name = "work";
             publicKey = "C1PNVCRetK41/lxm3/lT5dZRzw+z8p99YNkroIilHEA=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/work".path;
+            presharedKeyFile = secrets.psk-work.path;
             allowedIPs = [ "10.6.0.6/32" ];
           }
           {
             name = "laptop";
             publicKey = "tINtePHKYYaoh+H3k9WTozeNcrWay7hZ3mq1HY0I+Fg=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/laptop".path;
+            presharedKeyFile = secrets.psk-laptop.path;
             allowedIPs = [ "10.6.0.7/32" ];
           }
           {
             name = "samsung";
             publicKey = "RRUoaihwS9llZeUYLQUvWc2B+ND25leP6hW+As5Hsw4=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/samsung".path;
+            presharedKeyFile = secrets.psk-samsung.path;
             allowedIPs = [ "10.6.0.10/32" ];
           }
           {
             name = "t14";
             publicKey = "rnh9/k44jIP57tubQNBcMz35J4JuoP1AN7Az8St8cmk=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/t14".path;
+            presharedKeyFile = secrets.psk-t14.path;
             allowedIPs = [ "10.6.0.11/32" ];
           }
           {
             name = "rycio-kompas";
             publicKey = "GJFNOA0GxnOGoigrw5g5JksQhSAMRRKT6PXE2rZL7xw=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/rycioKompas".path;
+            presharedKeyFile = secrets.psk-rycioKompas.path;
             allowedIPs = [ "10.6.0.12/32" ];
           }
           {
             name = "steamdeck";
             publicKey = "r0v6/SesQlu9ZubRzeEkKFC3pBQLH4XePaCZojA3oGY=";
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/steamdeck".path;
+            presharedKeyFile = secrets.psk-steamdeck.path;
             allowedIPs = [ "10.6.0.13/32" ];
           }
         ];
