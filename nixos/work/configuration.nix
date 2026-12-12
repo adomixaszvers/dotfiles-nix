@@ -13,12 +13,9 @@
     # ../aarch64.nix
     ../avahi.nix
     ./btrfs.nix
-    ../flakes.nix
-    ../gc.nix
     # ../ld-link.nix
     ../libvirtd.nix
     ../libreswan.nix
-    ../nix-registry.nix
     ../snx-rs.nix
     # ../thinkfan.nix
     # ./bitburner.nix
@@ -42,7 +39,6 @@
     inputs.nixos-hardware.nixosModules.common-cpu-intel
     inputs.nixos-hardware.nixosModules.common-gpu-intel
     inputs.nixpkgs.nixosModules.notDetected
-    inputs.sops-nix.nixosModules.sops
   ];
 
   boot = {

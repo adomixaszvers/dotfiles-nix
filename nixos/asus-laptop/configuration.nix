@@ -13,9 +13,6 @@
     # ./gnome.nix
     # ../kde.nix
     ../avahi.nix
-    ../flakes.nix
-    ../gc.nix
-    ../nix-registry.nix
     ../xdg-portal.nix
     ../zfs.nix
     ./bumblebee.nix
@@ -27,7 +24,6 @@
     ./wireguard-client.nix
     inputs.nixos-hardware.nixosModules.common-cpu-intel
     inputs.nixpkgs.nixosModules.notDetected
-    inputs.sops-nix.nixosModules.sops
   ];
 
   boot = {

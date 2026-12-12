@@ -11,12 +11,9 @@
 {
   imports = [
     ../avahi.nix
-    ../flakes.nix
     ../fprintd.nix
-    ../gc.nix
     ../libvirtd.nix
     ../libreswan.nix
-    ../nix-registry.nix
     ../realtime.nix
     ../zfs.nix
     ../xdg-portal.nix
@@ -29,7 +26,6 @@
     # ../kde.nix
     ../zerotier-hosts.nix
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen2
-    inputs.sops-nix.nixosModules.sops
   ];
 
   boot = {

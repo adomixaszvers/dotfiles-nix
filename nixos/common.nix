@@ -14,11 +14,8 @@ let
 in
 {
   imports = [
-    ./imported-vars.nix
-    ./nftables.nix
     ./pipewire.nix
     ./syncthing.nix
-    ./wireguard-psk.nix
     ./yubikey.nix
   ];
 

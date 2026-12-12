@@ -8,9 +8,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../flakes.nix
-    ../gc.nix
-    ../nix-registry.nix
     ../realtime.nix
     ../zfs.nix
     ../steam.nix
@@ -19,7 +16,6 @@
     # ./wireguard-client.nix
     inputs.nixos-hardware.nixosModules.common-cpu-amd
     inputs.nixos-hardware.nixosModules.common-gpu-nvidia
-    inputs.sops-nix.nixosModules.sops
   ];
 
   boot = {

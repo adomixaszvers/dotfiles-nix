@@ -14,16 +14,10 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../imported-vars.nix
-    ../nftables.nix
-    ../wireguard-psk.nix
     ./static-ip.nix
     ../avahi.nix
-    ../flakes.nix
-    ../gc.nix
     # ../aarch64.nix
     # ../ld-link.nix
-    ../nix-registry.nix
     ./acme.nix
     ../nginx.nix
     ./searx.nix
@@ -41,7 +35,6 @@
     inputs.nixos-hardware.nixosModules.common-cpu-intel
     inputs.nixos-hardware.nixosModules.common-gpu-intel
     inputs.nixpkgs.nixosModules.notDetected
-    inputs.sops-nix.nixosModules.sops
   ];
   boot = {
 
