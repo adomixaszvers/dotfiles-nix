@@ -4,26 +4,26 @@
     ./common.nix
     # ./gui/lutris.nix
   ];
-  home.packages =
-    builtins.attrValues {
-      inherit (pkgs)
-        # keep-sorted start
-        # gamescope
-        libreoffice-stable
-        mpv
-        playerctl
-        protonup-qt
-        remmina
-        # keep-sorted end
-        ;
-    }
-    ++ [
-      (pkgs.obs-studio.override {
-        cudaSupport = true;
-      })
-    ];
+  home.packages = builtins.attrValues {
+    inherit (pkgs)
+      # keep-sorted start
+      # gamescope
+      libreoffice-stable
+      mpv
+      playerctl
+      protonup-qt
+      remmina
+      # keep-sorted end
+      ;
+  };
 
-  programs.emacs.package = pkgs.emacs-pgtk;
+  programs = {
+    emacs.package = pkgs.emacs-pgtk;
+    obs-studio = {
+      enable = true;
+      package = pkgs.obs-studio.override { cudaSupport = true; };
+    };
+  };
 
   stylix.targets.gtk.enable = false;
   qt.enable = false;
