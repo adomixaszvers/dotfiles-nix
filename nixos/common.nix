@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./imported-vars.nix ];
+
   nixpkgs.config.allowUnfree = true;
 
   # Root can only log in with this key (PermitRootLogin = prohibit-password);
