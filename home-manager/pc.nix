@@ -2,7 +2,6 @@
 {
   imports = [
     ./common.nix
-    ./cli/atuin
     # ./gui/lutris.nix
   ];
   home.packages =

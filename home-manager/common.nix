@@ -1,6 +1,7 @@
 {
   imports = [
     ./cli
+    ./cli/atuin
     ./gui
     ./wm/common.nix
   ];

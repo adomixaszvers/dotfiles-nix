@@ -11,7 +11,6 @@ in
 {
   imports = [
     ../common.nix
-    ../cli/atuin
     ../wm/xrdp.nix
     ../wm/niri
     ../wm/xmonad

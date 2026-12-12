@@ -2,7 +2,6 @@
 {
   imports = [
     ./common.nix
-    ./cli/atuin
     ./wm/xsession-common.nix
     ./wm/xmonad
   ];
