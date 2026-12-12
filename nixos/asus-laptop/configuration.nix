@@ -102,10 +102,6 @@
     xserver.deviceSection = ''
       option "tearfree" "true"
     '';
-    openssh = {
-      enable = true;
-      settings.PasswordAuthentication = false;
-    };
     thermald.enable = true;
 
     zfs = {

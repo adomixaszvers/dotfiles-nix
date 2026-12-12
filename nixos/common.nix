@@ -151,6 +151,10 @@ in
 
   services = {
     acpid.enable = true;
+    openssh = {
+      enable = true;
+      settings.PasswordAuthentication = false;
+    };
     colord.enable = true;
     dbus.packages = [ pkgs.dconf ];
     gnome.gnome-keyring.enable = lib.mkDefault true;

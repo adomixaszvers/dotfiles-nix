@@ -99,10 +99,6 @@
     flatpak.enable = true;
     fwupd.enable = true;
     gnome.gnome-keyring.enable = false;
-    openssh = {
-      enable = true;
-      settings.PasswordAuthentication = false;
-    };
     pulseaudio = {
       enable = false;
       support32Bit = true;

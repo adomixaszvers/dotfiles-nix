@@ -147,14 +147,10 @@
     };
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     openssh = {
-      enable = true;
       extraConfig = ''
         StreamLocalBindUnlink yes
       '';
-      settings = {
-        PasswordAuthentication = false;
-        X11Forwarding = true;
-      };
+      settings.X11Forwarding = true;
       ports = [ 22 ];
     };
     tuned.enable = true;

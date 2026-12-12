@@ -86,10 +86,6 @@
     flatpak.enable = true;
     journald.settings.Journal.SystemMaxUse = "500M";
     atd.enable = true;
-    openssh = {
-      enable = true;
-      settings.PasswordAuthentication = false;
-    };
     tuned.enable = true;
     upower.enable = true;
     udev.extraRules = # udev
