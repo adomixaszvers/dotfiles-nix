@@ -12,7 +12,6 @@
       compsize
       exercism
       gtypist
-      keepassxc
       mpv
       nautilus
       playerctl

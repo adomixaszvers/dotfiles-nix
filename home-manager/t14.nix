@@ -59,7 +59,6 @@
       exercism
       google-chrome
       gtypist
-      keepassxc
       libreoffice-stable
       mpv
       nautilus

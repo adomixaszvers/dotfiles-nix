@@ -17,7 +17,6 @@
   home.packages = [
     # keep-sorted start
     # glibc_multi
-    pkgs.keepassxc
     pkgs.xsel
     # keep-sorted end
   ];
@@ -26,6 +25,7 @@
   };
   manual.html.enable = true;
   programs = {
+    keepassxc.enable = true;
     gpg.enable = lib.mkForce false;
     bash.profileExtra = ''
       NIX_PATHS=""

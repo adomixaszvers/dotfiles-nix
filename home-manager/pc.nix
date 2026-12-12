@@ -8,7 +8,6 @@
     builtins.attrValues {
       inherit (pkgs)
         # keep-sorted start
-        keepassxc
         # gamescope
         libreoffice-stable
         mpv

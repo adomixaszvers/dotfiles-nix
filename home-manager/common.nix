@@ -7,5 +7,6 @@
   ];
   manual.html.enable = true;
   programs.home-manager.enable = true;
+  programs.keepassxc.enable = true;
   systemd.user.startServices = "sd-switch";
 }

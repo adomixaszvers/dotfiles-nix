@@ -87,7 +87,6 @@ in
         html-tidy
         jmeter
         jq
-        keepassxc
         keystore-explorer
         libreoffice-stable
         libsecret
