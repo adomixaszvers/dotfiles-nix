@@ -48,7 +48,6 @@
   networking = {
     hostName = "adomo-pc-nixos"; # Define your hostname.
     hostId = "92b8e669";
-    networkmanager.enable = true;
     hosts."127.0.0.1" = [ "sr3.hydra.agoragames.com" ];
   };
 
@@ -67,10 +66,6 @@
 
   hardware = {
     bluetooth.enable = true;
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
     nvidia = {
       open = true;
       prime = {
@@ -118,22 +113,12 @@
       '';
     };
     xserver = {
-      enable = true;
       deviceSection = ''
         Option "TearFree" "False"
         Option "VariableRefresh" "True"
         Option "AsyncFlipSecondaries" "true"
       '';
     };
-  };
-
-  environment.systemPackages = builtins.attrValues {
-    inherit (pkgs)
-      # keep-sorted start
-      vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-      wget
-      # keep-sorted end
-      ;
   };
 
   sops.secrets."adomas/password" = {

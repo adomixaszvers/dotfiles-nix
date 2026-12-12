@@ -57,10 +57,6 @@
   hardware = {
     bluetooth.enable = true;
     trackpoint.emulateWheel = false;
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
     usb-modeswitch.enable = true;
   };
 
@@ -82,17 +78,14 @@
   };
 
   programs = {
-    bash.completion.enable = true;
     localsend.enable = true;
     mosh.enable = true;
-    ssh.startAgent = false;
   };
   services = {
     blueman.enable = true;
     flatpak.enable = true;
     journald.settings.Journal.SystemMaxUse = "500M";
     atd.enable = true;
-    fstrim.enable = true;
     openssh = {
       enable = true;
       settings.PasswordAuthentication = false;

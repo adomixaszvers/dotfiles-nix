@@ -94,15 +94,12 @@
   };
 
   programs = {
-    bash.completion.enable = true;
     mosh.enable = true;
-    ssh.startAgent = false;
   };
   services = {
     flatpak.enable = true;
     journald.settings.Journal.SystemMaxUse = "500M";
     atd.enable = true;
-    fstrim.enable = true;
     xserver.deviceSection = ''
       option "tearfree" "true"
     '';
@@ -123,10 +120,6 @@
 
   hardware = {
     cpu.intel.updateMicrocode = true;
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
   };
 
   sops.secrets."adomas/password" = {

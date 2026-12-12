@@ -73,7 +73,6 @@
     domain = "x.insoft.lt";
     dhcpcd.enable = false;
     networkmanager = {
-      enable = true;
       dispatcherScripts = [
         {
           type = "basic";
@@ -120,17 +119,6 @@
     };
   };
 
-  environment = {
-    systemPackages = builtins.attrValues {
-      inherit (pkgs)
-        # keep-sorted start
-        vim
-        wget
-        # keep-sorted end
-        ;
-    };
-  };
-
   programs = {
     hyprlock.enable = false;
     nix-ld.enable = true;
@@ -156,7 +144,6 @@
       enable = true;
     };
     fstrim = {
-      enable = true;
       interval = "monthly";
     };
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
