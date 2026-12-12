@@ -5,7 +5,10 @@
   ...
 }:
 {
-  imports = [ ./imported-vars.nix ];
+  imports = [
+    ./imported-vars.nix
+    ./wireguard-psk.nix
+  ];
 
   nixpkgs.config.allowUnfree = true;
 

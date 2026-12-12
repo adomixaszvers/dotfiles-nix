@@ -1,20 +1,28 @@
 { config, lib, ... }:
 let
-  pskPeers = [
+  # Peers that are not clan machines (phone, routers, Steam Deck, and the PC's
+  # Windows install "windows-new", whose NixOS WireGuard client is disabled):
+  # their preshared key lives only on beelink.
+  externalPeers = [
     "telefonas"
     "rutosKompas"
     "pc"
-    "work"
-    "laptop"
     "samsung"
     "rycioKompas"
-    "t14"
     "steamdeck"
   ];
+  # Clan machines: one preshared key shared with the client (nixos/wireguard-psk.nix).
+  sharedPeers = [
+    "work"
+    "laptop"
+    "t14"
+  ];
   secrets = config.clan.core.vars.generators.wireguard.files;
+  sharedPsk = peer: config.clan.core.vars.generators."wireguard-psk-${peer}".files.psk.path;
 in
 {
-  # Values imported from the old sops-nix files; replace one with `clan vars set beelink <generator>/<file>`.
+  # Values imported from the old sops files; replace one with
+  # `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.wireguard.prompts = {
     private-key = {
       description = "WireGuard server (wg0) private key";
@@ -22,11 +30,12 @@ in
       persist = true;
     };
   }
-  // lib.genAttrs (map (name: "psk-${name}") pskPeers) (name: {
+  // lib.genAttrs (map (name: "psk-${name}") externalPeers) (name: {
     description = "WireGuard preshared key for peer ${lib.removePrefix "psk-" name}";
     type = "hidden";
     persist = true;
   });
+  custom.wireguardPsks = sharedPeers;
   custom.importedVars = [ "wireguard" ];
   networking = {
     nat = {
@@ -69,13 +78,13 @@ in
           {
             name = "work";
             publicKey = "C1PNVCRetK41/lxm3/lT5dZRzw+z8p99YNkroIilHEA=";
-            presharedKeyFile = secrets.psk-work.path;
+            presharedKeyFile = sharedPsk "work";
             allowedIPs = [ "10.6.0.6/32" ];
           }
           {
             name = "laptop";
             publicKey = "tINtePHKYYaoh+H3k9WTozeNcrWay7hZ3mq1HY0I+Fg=";
-            presharedKeyFile = secrets.psk-laptop.path;
+            presharedKeyFile = sharedPsk "laptop";
             allowedIPs = [ "10.6.0.7/32" ];
           }
           {
@@ -87,7 +96,7 @@ in
           {
             name = "t14";
             publicKey = "rnh9/k44jIP57tubQNBcMz35J4JuoP1AN7Az8St8cmk=";
-            presharedKeyFile = secrets.psk-t14.path;
+            presharedKeyFile = sharedPsk "t14";
             allowedIPs = [ "10.6.0.11/32" ];
           }
           {
