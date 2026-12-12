@@ -7,7 +7,7 @@ description: >-
   conflict resolution, undo/recovery, parallel-agent workspaces) go through
   `jj`; never run mutating `git` commands. Always run `jj fix` before
   `jj git push`. Non-interactive friendly. Verified
-  against jj 0.47.1. Full docs: https://docs.jj-vcs.dev
+  against jj 0.48.0. Full docs: https://docs.jj-vcs.dev
 ---
 
 # Jujutsu (jj) for agents
@@ -130,7 +130,8 @@ then `jj st` / `jj diff` to review the result, then `jj git push --dry-run`.
 name=@`); `jj bookmark advance` (+ `revsets.bookmark-advance-to`); `jj git
 push --all | --tracked | --deleted | --dry-run | --remote <r>`. Track:
 `jj bookmark track <name> --remote origin`. Delete: `jj bookmark delete` +
-`jj git push --deleted`. Move backwards needs `jj bookmark move --allow-backwards`.
+`jj git push --deleted`. `jj bookmark set|move` move
+backwards or sideways with a warning (0.48+; `--allow-backwards` is a deprecated no-op).
 
 **Push safety (jj refuses by default; do NOT blindly force):** on concurrent
 change, `jj git fetch` then retry (force-with-lease-like, not raw force);
@@ -207,6 +208,6 @@ others' work. When unsure, `jj st` + `jj op log` + `jj undo`.
 ## Help
 
 `jj <cmd> --help`, `jj help -k bookmarks|revsets|templates|filesets|glossary|
-config|tutorial`, `jj config list`, `jj --version`. Written for **jj 0.47.1**
+config|tutorial`, `jj config list`, `jj --version`. Written for **jj 0.48.0**
 (commands stable across recent versions; verify `jj --version`). Docs:
 <https://docs.jj-vcs.dev>.
