@@ -58,9 +58,6 @@
       # tray.enable = true;
     };
   };
-  xdg = {
-    enable = true;
-  };
   targets.genericLinux = {
     enable = true;
     nixGL = {

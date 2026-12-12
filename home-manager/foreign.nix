@@ -8,8 +8,5 @@
     # keep-sorted end
   ];
   services.gpg-agent.enable = false;
-  xdg = {
-    enable = true;
-  };
   targets.genericLinux.enable = true;
 }

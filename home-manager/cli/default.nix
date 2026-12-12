@@ -72,6 +72,7 @@
     };
     shellAliases.hcd = "cd ~/.config/nixpkgs";
   };
+  xdg.enable = true;
   nix.gc = {
     automatic = true;
     dates = "weekly";
