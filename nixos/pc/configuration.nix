@@ -11,10 +11,7 @@
     ../flakes.nix
     ../gc.nix
     ../nix-registry.nix
-    ../pipewire.nix
     ../realtime.nix
-    ../syncthing.nix
-    ../yubikey.nix
     ../zfs.nix
     ../steam.nix
     ../kde.nix

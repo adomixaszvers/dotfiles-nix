@@ -16,10 +16,7 @@
     ../flakes.nix
     ../gc.nix
     ../nix-registry.nix
-    ../pipewire.nix
-    ../syncthing.nix
     ../xdg-portal.nix
-    ../yubikey.nix
     ../zfs.nix
     ./bumblebee.nix
     ./hardware-configuration.nix

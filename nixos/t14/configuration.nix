@@ -17,10 +17,7 @@
     ../libvirtd.nix
     ../libreswan.nix
     ../nix-registry.nix
-    ../pipewire.nix
     ../realtime.nix
-    ../syncthing.nix
-    ../yubikey.nix
     ../zfs.nix
     ../xdg-portal.nix
     # ../thinkfan.nix

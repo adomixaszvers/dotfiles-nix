@@ -19,10 +19,7 @@
     ../libvirtd.nix
     ../libreswan.nix
     ../nix-registry.nix
-    ../pipewire.nix
     ../snx-rs.nix
-    ../syncthing.nix
-    ../yubikey.nix
     # ../thinkfan.nix
     # ./bitburner.nix
     ./dante.nix
