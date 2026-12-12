@@ -1,8 +1,12 @@
 { pkgs, config, ... }:
 {
-  sops = {
-    secrets."forgejo-runner/token".sopsFile = ./secrets/forgejo-runner.yaml;
+  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  clan.core.vars.generators.forgejo-runner.prompts.token = {
+    description = "forgejo runner registration token";
+    type = "hidden";
+    persist = true;
   };
+  custom.importedVars = [ "forgejo-runner" ];
   services.forgejo-runner = {
     instances.default = {
       enable = true;
@@ -21,7 +25,7 @@
         ];
       };
       secrets.server.connections.default = {
-        token_url = config.sops.secrets."forgejo-runner/token".path;
+        token_url = config.clan.core.vars.generators.forgejo-runner.files.token.path;
       };
       hostPackages = [
         config.nix.package
