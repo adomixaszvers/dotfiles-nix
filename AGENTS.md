@@ -35,8 +35,12 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   (excluded from statix); `nixos/keys`; `nixos/common-secrets`; `specialArgs = { inherit inputs; }`.
 - `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
   connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
+  Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
+  sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix`, the `workstation` tag: users, openssh,
+  flatpak, graphics, pipewire, yubikey, syncthing, password secrets; hosts only set `sops.defaultSopsFile`).
+  `nixos/zfs.nix` is imported by the ZFS hosts (asus, pc, t14). `system.stateVersion` stays in each host.
   Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
-  `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (workstation firewall + `iptables` shim),
+  `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
   `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
 - `vars/` and `sops/` — clan vars (encrypted values, public vars) and registered machines/users; see Secrets.
 - `pkgs/` — custom packages via `pkgs.callPackage`, exposed under `flake.packages.x86_64-linux` (`myPkgs`);
