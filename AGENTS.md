@@ -135,6 +135,9 @@ markdown indent 2, no hard line breaks.
   per secret: say how many before running it.
 - Values issued by other systems (tokens, OAuth secrets) are prompted vars checked by `custom.importedVars`;
   evaluation fails until the user sets them with `clan vars set <machine> <generator>/<file>`.
+- `clan vars set` on a terminal always opens a multiline hidden prompt (Ctrl-D to finish, entered twice),
+  whatever `type` the generator declares; the type only matters for `clan vars generate`. Pipe single-line
+  values instead, so no trailing newline is stored: `read -rs T && printf %s "$T" | clan vars set <machine> <generator>/<file>`.
 
 ## CI
 
