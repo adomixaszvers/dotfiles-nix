@@ -223,8 +223,6 @@
   # should.
   system.stateVersion = "25.05"; # Did you read the comment?
 
-  sops.defaultSopsFile = ./secrets/passwords.yaml;
-
   users = {
     extraGroups.vboxusers.members = [ "adomas" ];
     users = {

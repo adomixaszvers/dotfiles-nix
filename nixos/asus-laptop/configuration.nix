@@ -91,8 +91,6 @@
     cpu.intel.updateMicrocode = true;
   };
 
-  sops.defaultSopsFile = ./secrets/passwords.yaml;
-
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
       ../keys/juice_ed25519.pub

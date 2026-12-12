@@ -48,6 +48,24 @@
         roles.default.tags = [ "all" ];
         roles.default.extraModules = [ ./base.nix ];
       };
+      # Accounts of the workstations: clan creates the users and their password vars.
+      # The password hashes are imported (not generated), see custom.importedVars in common.nix.
+      user-adomas = {
+        module = {
+          name = "users";
+          input = "clan-core";
+        };
+        roles.default.tags = [ "workstation" ];
+        roles.default.settings.user = "adomas";
+      };
+      user-root = {
+        module = {
+          name = "users";
+          input = "clan-core";
+        };
+        roles.default.tags = [ "workstation" ];
+        roles.default.settings.user = "root";
+      };
       # Settings shared by every NetworkManager workstation.
       workstation-common = {
         module = {

@@ -21,15 +21,12 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
-  # The hashes live in each host's secrets/passwords.yaml (set sops.defaultSopsFile there).
-  sops.secrets = {
-    "adomas/password".neededForUsers = true;
-    "root/password".neededForUsers = true;
-  };
-  users.users = {
-    adomas.hashedPasswordFile = config.sops.secrets."adomas/password".path;
-    root.hashedPasswordFile = config.sops.secrets."root/password".path;
-  };
+  # The password hashes come from the clan users instances (user-adomas, user-root in
+  # default.nix); they were imported from the old sops files, never generated.
+  custom.importedVars = [
+    "user-password-adomas"
+    "user-password-root"
+  ];
 
   # Root can only log in with this key (PermitRootLogin = prohibit-password);
   # used by `clan machines update`.
