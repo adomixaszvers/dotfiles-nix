@@ -1,14 +1,12 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
-  sops = {
-    templates."acme.env".content = ''
-      NAMESILO_API_KEY=${config.sops.placeholder."acme/namesiloApiKey"}
-      NAMESILO_PROPAGATION_TIMEOUT=3600
-      NAMESILO_POLLING_INTERVAL=120
-      NAMESILO_TTL=3600
-    '';
-    secrets."acme/namesiloApiKey".sopsFile = ../common-secrets/acme.yaml;
+  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  clan.core.vars.generators.acme.prompts.namesilo-api-key = {
+    description = "NameSilo API key used for ACME DNS challenges";
+    type = "hidden";
+    persist = true;
   };
+  custom.importedVars = [ "acme" ];
   security.acme = {
     acceptTerms = true;
     defaults.email = "adomixaszvers@gmail.com";
@@ -16,7 +14,13 @@
       "bl.beastade.top" = {
         dnsProvider = "namesilo";
         dnsResolver = "ns1.dnsowl.com:53";
-        environmentFile = config.sops.templates."acme.env".path;
+        credentialFiles.NAMESILO_API_KEY_FILE =
+          config.clan.core.vars.generators.acme.files.namesilo-api-key.path;
+        environmentFile = pkgs.writeText "acme.env" ''
+          NAMESILO_PROPAGATION_TIMEOUT=3600
+          NAMESILO_POLLING_INTERVAL=120
+          NAMESILO_TTL=3600
+        '';
         extraDomainNames = [ "*.bl.beastade.top" ];
       };
     };
