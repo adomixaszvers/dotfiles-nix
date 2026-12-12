@@ -23,7 +23,6 @@
     # keep-sorted end
   ];
   home.sessionVariables = {
-    BROWSER = "firefox";
     SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/ssh-agent";
   };
   manual.html.enable = true;

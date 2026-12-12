@@ -1,5 +1,6 @@
 { config, ... }:
 {
+  home.sessionVariables.BROWSER = "firefox";
   programs.firefox = {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";

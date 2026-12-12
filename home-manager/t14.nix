@@ -76,9 +76,6 @@
       toggle-touchpad
       ;
   };
-  home.sessionVariables = {
-    BROWSER = "firefox";
-  };
   gui = {
     thermal-zone = 0;
     hasBattery = true;

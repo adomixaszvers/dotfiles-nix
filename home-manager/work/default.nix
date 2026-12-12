@@ -194,7 +194,6 @@ in
     };
     sessionPath = [ config.home.sessionVariables.PNPM_HOME ];
     sessionVariables = {
-      BROWSER = "firefox";
       PNPM_HOME = "${config.xdg.dataHome}/pnpm";
       # see https://github.com/skywind3000/z.lua?tab=readme-ov-file#options
       TESTCONTAINERS_RYUK_DISABLED = "true";

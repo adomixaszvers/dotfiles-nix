@@ -25,9 +25,6 @@
         cudaSupport = true;
       })
     ];
-  home.sessionVariables = {
-    BROWSER = "firefox";
-  };
 
   programs.emacs.package = pkgs.emacs-pgtk;
 

@@ -25,9 +25,6 @@
       # keep-sorted end
       ;
   };
-  home.sessionVariables = {
-    BROWSER = "firefox";
-  };
   gui.thermal-zone = 1;
   services = {
     polybar.config."module/disk" = {
