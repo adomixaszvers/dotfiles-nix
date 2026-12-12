@@ -3,7 +3,6 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
-  config,
   pkgs,
   lib,
   inputs,
@@ -246,22 +245,12 @@
   # should.
   system.stateVersion = "25.05"; # Did you read the comment?
 
-  sops.secrets = {
-    "adomas/password" = {
-      sopsFile = ./secrets/passwords.yaml;
-      neededForUsers = true;
-    };
-    "root/password" = {
-      sopsFile = ./secrets/passwords.yaml;
-      neededForUsers = true;
-    };
-  };
+  sops.defaultSopsFile = ./secrets/passwords.yaml;
 
   users = {
     extraGroups.vboxusers.members = [ "adomas" ];
     users = {
       adomas = {
-        hashedPasswordFile = config.sops.secrets."adomas/password".path;
         linger = true;
         extraGroups = [
           "docker"
@@ -279,7 +268,6 @@
           ../keys/t14.pub
         ];
       };
-      root.hashedPasswordFile = config.sops.secrets."root/password".path;
     };
   };
 

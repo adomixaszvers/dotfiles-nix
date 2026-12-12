@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   inputs,
   ...
@@ -121,25 +120,15 @@
     };
   };
 
-  sops.secrets."adomas/password" = {
-    sopsFile = ./secrets/passwords.yaml;
-    neededForUsers = true;
-  };
-  sops.secrets."root/password" = {
-    sopsFile = ./secrets/passwords.yaml;
-    neededForUsers = true;
-  };
+  sops.defaultSopsFile = ./secrets/passwords.yaml;
 
   users.users.adomas = {
-    hashedPasswordFile = config.sops.secrets."adomas/password".path;
     openssh.authorizedKeys.keyFiles = [
       ../keys/juice_ed25519.pub
       ../keys/yubikey.pub
       ../keys/t14.pub
     ];
   };
-
-  users.users.root.hashedPasswordFile = config.sops.secrets."root/password".path;
 
   system.stateVersion = "25.05"; # Did you read the comment?
 

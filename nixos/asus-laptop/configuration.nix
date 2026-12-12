@@ -3,7 +3,6 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
-  config,
   pkgs,
   inputs,
   ...
@@ -122,14 +121,7 @@
     cpu.intel.updateMicrocode = true;
   };
 
-  sops.secrets."adomas/password" = {
-    sopsFile = ./secrets/passwords.yaml;
-    neededForUsers = true;
-  };
-  sops.secrets."root/password" = {
-    sopsFile = ./secrets/passwords.yaml;
-    neededForUsers = true;
-  };
+  sops.defaultSopsFile = ./secrets/passwords.yaml;
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
@@ -141,9 +133,7 @@
       "libvirtd"
       "adbusers"
     ];
-    hashedPasswordFile = config.sops.secrets."adomas/password".path;
   };
-  users.users.root.hashedPasswordFile = config.sops.secrets."root/password".path;
 
   virtualisation = {
     libvirtd.enable = true;
