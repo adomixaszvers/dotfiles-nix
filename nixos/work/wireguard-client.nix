@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -43,7 +44,7 @@
     # nameservers = lib.mkBefore [ "10.6.0.1" ];
     wg-quick.interfaces.wg0 =
       let
-        publicKey = "FQV2434Wk2isZNZYDEr8R5yAf11B3K/tL//RIvW1qWw=";
+        publicKey = (import ../wireguard-public-key.nix { inherit config lib; }) "beelink";
       in
       {
         address = [ "10.6.0.6/24" ];

@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   imports = [ ../wireguard-public.nix ];
 
@@ -21,7 +21,7 @@
   networking.wg-quick = {
     interfaces.wg0 =
       let
-        publicKey = "FQV2434Wk2isZNZYDEr8R5yAf11B3K/tL//RIvW1qWw=";
+        publicKey = (import ../wireguard-public-key.nix { inherit config lib; }) "beelink";
       in
       {
         address = [ "10.6.0.11/24" ];
