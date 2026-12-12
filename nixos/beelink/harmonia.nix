@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, pkgs, ... }: {
   services.harmonia.cache = {
     enable = true;
     # FIXME: generate a public/private key pair like this:
@@ -14,6 +14,20 @@
     persist = true;
   };
   custom.importedVars = [ "harmonia" ];
+  # The matching public key, derived from the secret above. It is a public var, so
+  # other hosts can trust the cache without a copy-pasted key.
+  clan.core.vars.generators.harmonia-public = {
+    dependencies = [ "harmonia" ];
+    files.public-key = {
+      secret = false;
+      deploy = false;
+    };
+    runtimeInputs = [ pkgs.nix ];
+    script = ''
+      nix --extra-experimental-features nix-command key convert-secret-to-public \
+        < "$in/harmonia/signing-key" | tr -d '\n' > "$out/public-key"
+    '';
+  };
 
   # optional if you use allowed-users in other places
   #nix.settings.allowed-users = [ "harmonia" ];
