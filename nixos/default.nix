@@ -54,9 +54,28 @@
           name = "internet";
           input = "clan-core";
         };
-        roles.default.machines.beelink.settings = {
-          host = "192.168.1.150";
-          user = "adomas";
+        roles.default.machines = {
+          # LAN address; the others use their stable WireGuard (10.6.0.0/24) address.
+          beelink.settings = {
+            host = "192.168.1.150";
+            user = "adomas";
+          };
+          adomas-jatuzis-nixos.settings = {
+            host = "10.6.0.6";
+            user = "adomas";
+          };
+          adomo-nixos.settings = {
+            host = "10.6.0.7";
+            user = "adomas";
+          };
+          adomo-pc-nixos.settings = {
+            host = "10.6.0.5";
+            user = "adomas";
+          };
+          adomo-t14.settings = {
+            host = "10.6.0.11";
+            user = "adomas";
+          };
         };
       };
     };
