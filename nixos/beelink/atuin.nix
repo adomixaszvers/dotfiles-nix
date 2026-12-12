@@ -10,17 +10,8 @@ in
       openRegistration = true;
       host = "127.0.0.1";
     };
-    nginx.virtualHosts = {
-      "atuin.bl.beastade.top" = {
-        useACMEHost = "bl.beastade.top";
-        locations = {
-          "/" = {
-            proxyPass = "http://127.0.0.1:${toString port}";
-          };
-        };
-        forceSSL = true;
-      };
-    };
+    nginx.virtualHosts."atuin.bl.beastade.top".locations."/".proxyPass =
+      "http://127.0.0.1:${toString port}";
   };
   networking.firewall.interfaces = {
     enp2s0.allowedTCPPorts = [ port ];

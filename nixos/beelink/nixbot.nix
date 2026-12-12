@@ -128,16 +128,9 @@ in
     # allowUnauthenticatedControl = true;
   };
 
-  # Optional: Enable acme/TLS in nginx (recommended)
-  services.nginx.virtualHosts.${config.services.nixbot.domain} = {
-    forceSSL = true;
-    useACMEHost = "bl.beastade.top";
-  };
-  services.nginx.virtualHosts."buildbot.bl.beastade.top" = {
-    forceSSL = true;
-    useACMEHost = "bl.beastade.top";
-    locations."/".return = "301 https://nixbot.bl.beastade.top$request_uri";
-  };
+  # TLS comes from the vhost defaults in nixos/nginx.nix. Redirect the old name.
+  services.nginx.virtualHosts."buildbot.bl.beastade.top".locations."/".return =
+    "301 https://nixbot.bl.beastade.top$request_uri";
 
   # Optional: If buildbot is setup to run behind another proxy that does TLS
   # termination set this to true to have buildbot use https:// for its endpoint

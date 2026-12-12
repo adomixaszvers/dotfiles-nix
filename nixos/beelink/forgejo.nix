@@ -6,8 +6,6 @@ in
 {
   services.nginx = {
     virtualHosts.${cfg.settings.server.DOMAIN} = {
-      forceSSL = true;
-      useACMEHost = "bl.beastade.top";
       extraConfig = ''
         client_max_body_size 512M;
       '';

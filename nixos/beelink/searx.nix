@@ -99,8 +99,6 @@
   services.nginx = {
     virtualHosts = {
       "searx.bl.beastade.top" = {
-        useACMEHost = "bl.beastade.top";
-        forceSSL = true;
         locations = {
           "/" = {
             extraConfig = ''

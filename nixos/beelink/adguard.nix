@@ -10,17 +10,8 @@
       allowedUDPPorts = [ 53 ];
     };
   };
-  services.nginx.virtualHosts = {
-    "adguard.bl.beastade.top" = {
-      useACMEHost = "bl.beastade.top";
-      locations = {
-        "/" = {
-          proxyPass = "http://192.168.1.150:6080";
-        };
-      };
-      forceSSL = true;
-    };
-  };
+  services.nginx.virtualHosts."adguard.bl.beastade.top".locations."/".proxyPass =
+    "http://192.168.1.150:6080";
 
   services.adguardhome = {
     enable = true;

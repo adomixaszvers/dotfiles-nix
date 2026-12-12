@@ -16,7 +16,6 @@
   };
   services.nginx.virtualHosts = {
     "syncthing.bl.beastade.top" = {
-      useACMEHost = "bl.beastade.top";
       locations = {
         "/" = {
           proxyPass = "http://127.0.0.1:8384";
@@ -32,7 +31,6 @@
           '';
         };
       };
-      forceSSL = true;
     };
   };
 }
