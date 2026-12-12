@@ -41,6 +41,7 @@
     settings = {
       instructions = [
         "${config.xdg.configHome}/opencode/instructions/executable-search.md"
+        "${config.home.homeDirectory}/projektai/insoft/personal-instructions/task-files.md"
       ];
       skills = [
         "~/projektai/insoft/insoft-marketplace/plugins/core/"
