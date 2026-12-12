@@ -8,7 +8,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 
 - Flake outputs are wired in `flake.nix`, which imports:
   `./wrappers`, `./modules/nixbotJobs.nix`, `./pkgs`, `./devshells.nix`, `./nixos`, `./home-manager`, `./nixbotJobs.nix`
-  (plus `treefmt.flakeModule` from treefmt-nix).
+  (plus `treefmt.flakeModule` from treefmt-nix and `clan-core.flakeModules.default`).
 - `pkgs` is built per system:
   `pkgs = import nixpkgs { inherit system; config = import ./config.nix; }`.
 - Non-flake entry points: `default.nix` / `shell.nix` / `flakeCompat.nix` (flake-compat shims); `repl.nix` for `nix repl`.
@@ -18,8 +18,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 
 - `flake.nix` — flake inputs/outputs; treefmt (`nixfmt`, `statix`, `deadnix`, `keep-sorted`, `stylua`, `shellcheck`).
 - `home-manager/` — home-manager configuration.
-  - `home-manager/default.nix` — `flake.homeConfigurations`: `work`, `asus-laptop`, `t14`, `foreign`, `deck`
-    plus aliases `adomas@adomo-nixos`, `adomas@adomo-t14`, `adomas@arch-vm`, `adomas@adomas-jatuzis-nixos`, `deck@steamdeck`;
+  - `home-manager/default.nix` — `flake.homeConfigurations`: `work`, `asus-laptop`, `t14`, `pc`, `foreign`, `deck`
+    plus aliases `adomas@adomo-nixos`, `adomas@adomo-t14`, `adomas@adomo-pc-nixos`, `adomas@arch-vm`, `adomas@adomas-jatuzis-nixos`, `deck@steamdeck`;
     `home.stateVersion = "25.05"`; `extraSpecialArgs` = `inputs`, `system`, `myPkgs` (= `self'.packages`);
     per-config files (`t14.nix`, `steamdeck.nix`, `work/`, ...); `deck` uses `username = "deck"`.
     `home-manager/default.nix` itself imports `./modules` (+ nix-index-database); it does NOT set
@@ -33,6 +33,12 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 - `nixos/` — `flake.nixosConfigurations`: `adomo-nixos`, `adomas-jatuzis-nixos`, `adomo-pc-nixos`, `adomo-t14`, `beelink`
   (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `nixos/<host>/` incl. `hardware-configuration.nix`
   (excluded from statix); `nixos/keys`; `nixos/common-secrets`; `specialArgs = { inherit inputs; }`.
+- `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
+  connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
+  Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
+  `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (workstation firewall + `iptables` shim),
+  `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
+- `vars/` and `sops/` — clan vars (encrypted values, public vars) and registered machines/users; see Secrets.
 - `pkgs/` — custom packages via `pkgs.callPackage`, exposed under `flake.packages.x86_64-linux` (`myPkgs`);
   custom pkgs are hardcoded under `flake.packages.x86_64-linux`, while `he` and `hm-repl` are added `perSystem`;
   `pkgs/default.nix` lists the package set; unfree handling in `config.nix`.
@@ -78,7 +84,7 @@ without activating anything: `nix flake check`, `nh os build .#<host>`,
 Configuration names come from `home-manager/default.nix` / `nixos/default.nix`. The user applies with:
 
 ```sh
-nh home switch .#t14            # home-manager; or .#asus-laptop / .#work / .#foreign / .#deck / .#adomas@adomo-t14 ...
+nh home switch .#t14            # home-manager; or .#asus-laptop / .#work / .#pc / .#foreign / .#deck / .#adomas@adomo-t14 ...
 nh os switch .#adomo-t14        # NixOS; or .#adomo-nixos / .#adomas-jatuzis-nixos / .#adomo-pc-nixos / .#beelink
 nh os test .#<host>             # activate without making boot default (user-run only)
 ```
@@ -118,7 +124,8 @@ markdown indent 2, no hard line breaks.
 
 ## Secrets
 
-- Secrets are `sops-nix`-encrypted; recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
+- Secrets are `sops-nix`- or clan-vars-encrypted. beelink and the WireGuard keys of work, t14 and the asus laptop are clan vars
+  (see below); other host secrets are still sops-nix files. Recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
 - `hm-secrets/keys.yaml`, `nixos/common-secrets/`, `nixos/**/secrets` — encrypted; edit with `sops`, never print/leak key material.
 - `nixos/keys` — **public** keys (`*.pub`, e.g. `github.pub`, `yubikey.pub`, `harmonia.pub`, `laptop.pub`, `t14.pub`,
   `buildbot.key.pub`, `juice_ed25519.pub`, `work-build-scheduler.pub`); NOT encrypted secrets.
