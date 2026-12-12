@@ -11,11 +11,22 @@
       server=/wg/10.6.0.1
       rev-server=10.6.0.0/24,10.6.0.1
     '';
-  sops.secrets = {
-    "wireguard/privateKey".sopsFile = ./secrets/wireguard.yaml;
-    "wireguard/endpoint".sopsFile = ./secrets/wireguard.yaml;
-    "wireguard/presharedKeys/work".sopsFile = ../common-secrets/wireguard/work.yaml;
+  # Values imported from the old sops files; replace one with
+  # `clan vars set adomas-jatuzis-nixos wireguard/<file>`.
+  clan.core.vars.generators.wireguard.prompts = {
+    private-key = {
+      description = "WireGuard private key of this host (wg0)";
+      type = "hidden";
+      persist = true;
+    };
+    endpoint = {
+      description = "beelink's public WireGuard endpoint (host:port)";
+      type = "hidden";
+      persist = true;
+    };
   };
+  custom.wireguardPsks = [ "work" ];
+  custom.importedVars = [ "wireguard" ];
   networking = {
     networkmanager.dns = "dnsmasq";
     firewall = {
@@ -36,12 +47,12 @@
         address = [ "10.6.0.6/24" ];
         # listenPort = 51820;
         postUp = ''
-          wg set wg0 peer ${publicKey} endpoint $(<${config.sops.secrets."wireguard/endpoint".path})
+          wg set wg0 peer ${publicKey} endpoint $(<${config.clan.core.vars.generators.wireguard.files.endpoint.path})
         '';
         peers = [
           {
             inherit publicKey;
-            presharedKeyFile = config.sops.secrets."wireguard/presharedKeys/work".path;
+            presharedKeyFile = config.clan.core.vars.generators."wireguard-psk-work".files.psk.path;
             allowedIPs = [
               "10.6.0.0/24"
               "192.168.1.0/24"
@@ -49,7 +60,7 @@
             persistentKeepalive = 25;
           }
         ];
-        privateKeyFile = config.sops.secrets."wireguard/privateKey".path;
+        privateKeyFile = config.clan.core.vars.generators.wireguard.files.private-key.path;
       };
   };
   systemd.services.check-wg = {
