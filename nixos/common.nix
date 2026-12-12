@@ -7,6 +7,10 @@
 {
   nixpkgs.config.allowUnfree = true;
 
+  # Root can only log in with this key (PermitRootLogin = prohibit-password);
+  # used by `clan machines update`.
+  users.users.root.openssh.authorizedKeys.keyFiles = [ ./keys/yubikey.pub ];
+
   nix = {
     settings = {
       keep-outputs = true;

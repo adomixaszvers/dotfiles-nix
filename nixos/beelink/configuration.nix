@@ -111,7 +111,11 @@
         ../keys/t14.pub
       ];
     };
-    root.hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
+    root = {
+      hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
+      # Used by `clan machines update`; root can only log in with this key.
+      openssh.authorizedKeys.keyFiles = [ ../keys/yubikey.pub ];
+    };
   };
 
   # Allow unfree packages
