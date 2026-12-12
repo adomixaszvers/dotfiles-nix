@@ -36,6 +36,8 @@
           input = "clan-core";
         };
         roles.default.tags = [ "workstation" ];
+        # beelink also uses it as a real substituter (see beelink/configuration.nix).
+        roles.default.machines.beelink = { };
       };
       # Settings shared by every NetworkManager workstation.
       workstation-common = {

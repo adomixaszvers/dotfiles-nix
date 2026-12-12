@@ -167,6 +167,8 @@
         "https://nix-community.cachix.org"
         "https://cache.nixos-cuda.org"
         "https://adomixaszvers.cachix.org"
+        # signing key is trusted through the clan-cache instance (nixos/default.nix)
+        "https://cache.clan.lol"
       ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
