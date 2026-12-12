@@ -125,6 +125,7 @@
   };
   networking = {
     hostName = "raspberrypi-nixos";
+    nftables.enable = true;
   };
   services = {
     fstrim.enable = true;

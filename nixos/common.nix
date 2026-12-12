@@ -84,6 +84,7 @@
 
   networking = {
     # enableIPv6 = lib.mkDefault false;
+    nftables.enable = true;
     networkmanager = {
       enable = lib.mkDefault true;
       unmanaged = [

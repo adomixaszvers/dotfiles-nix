@@ -1,9 +1,4 @@
-{
-  pkgs,
-  config,
-  lib,
-  ...
-}:
+{ config, ... }:
 {
   sops.secrets = {
     "wireguard/privateKey".sopsFile = ./secrets/wireguard.yaml;
@@ -18,7 +13,11 @@
     "wireguard/presharedKeys/steamdeck".sopsFile = ../common-secrets/wireguard.yaml;
   };
   networking = {
-    nat.enable = true;
+    nat = {
+      enable = true;
+      externalInterface = "enp2s0";
+      internalIPs = [ "10.6.0.0/24" ];
+    };
     firewall.interfaces.enp2s0 = {
       allowedTCPPorts = [ 51820 ];
       allowedUDPPorts = [ 51820 ];
@@ -30,16 +29,8 @@
         listenPort = 51820;
         privateKeyFile = config.sops.secrets."wireguard/privateKey".path;
 
-        # This allows the wireguard server to route your traffic to the internet and hence be like a VPN
-        # For this to work you have to set the dnsserver IP of your router (or dnsserver of choice) in your clients
-        postSetup = ''
-          ${lib.getExe pkgs.iptables} -t nat -A POSTROUTING -s 10.6.0.0/24 -o enp2s0 -j MASQUERADE
-        '';
-
-        # This undoes the above command
-        postShutdown = ''
-          ${lib.getExe pkgs.iptables} -t nat -D POSTROUTING -s 10.6.0.0/24 -o enp2s0 -j MASQUERADE
-        '';
+        # Internet routing for clients (masquerade) is handled by networking.nat above.
+        # Clients must use the router/DNS server of choice as their DNS.
         peers = [
           {
             name = "adomo-telefonas";
