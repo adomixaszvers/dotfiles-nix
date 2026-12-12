@@ -212,10 +212,6 @@
   };
 
   hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
     usb-modeswitch.enable = true;
     acpilight.enable = true;
     bluetooth.enable = true;

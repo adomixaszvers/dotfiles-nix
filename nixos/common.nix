@@ -57,6 +57,11 @@ in
   documentation = {
     enable = true;
   };
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
   environment.systemPackages = builtins.attrValues {
     inherit (pkgs)
       # keep-sorted start
