@@ -4,16 +4,13 @@
 
 Personal NixOS + home-manager dotfiles, packaged as a single Nix flake ("My dotfiles").
 Flake description: `My dotfiles`. Systems: `x86_64-linux` only. Built with `flake-parts`.
-nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable`; `nixos-unstable` input has `nixos-unstable.follows = "nixpkgs"`
-(same flake/rev as `nixpkgs`, exposed as `unstable`).
+nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; there is no separate `unstable` set).
 
 - Flake outputs are wired in `flake.nix`, which imports:
   `./wrappers`, `./modules/nixbotJobs.nix`, `./pkgs`, `./devshells.nix`, `./nixos`, `./home-manager`, `./nixbotJobs.nix`
   (plus `treefmt.flakeModule` from treefmt-nix).
-- `pkgs` and `unstable` are built per system:
-  `pkgs = import nixpkgs { inherit system; config = import ./config.nix; }`;
-  `unstable = import nixos-unstable { inherit system; config = import ./config.nix; }`.
-  (`nixos-unstable` == `nixpkgs`, but the literal attribute name is `nixos-unstable`.)
+- `pkgs` is built per system:
+  `pkgs = import nixpkgs { inherit system; config = import ./config.nix; }`.
 - Non-flake entry points: `default.nix` / `shell.nix` / `flakeCompat.nix` (flake-compat shims); `repl.nix` for `nix repl`.
 - `.envrc` runs `use flake` (direnv); `.editorconfig` has `root = true`.
 
@@ -23,7 +20,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable`; `nixos-unstable` input has
 - `home-manager/` — home-manager configuration.
   - `home-manager/default.nix` — `flake.homeConfigurations`: `work`, `asus-laptop`, `t14`, `foreign`, `deck`
     plus aliases `adomas@adomo-nixos`, `adomas@adomo-t14`, `adomas@arch-vm`, `adomas@adomas-jatuzis-nixos`, `deck@steamdeck`;
-    `home.stateVersion = "25.05"`; `extraSpecialArgs` = `inputs`, `unstable`, `system`, `myPkgs` (= `self'.packages`);
+    `home.stateVersion = "25.05"`; `extraSpecialArgs` = `inputs`, `system`, `myPkgs` (= `self'.packages`);
     per-config files (`t14.nix`, `steamdeck.nix`, `work/`, ...); `deck` uses `username = "deck"`.
     `home-manager/default.nix` itself imports `./modules` (+ nix-index-database); it does NOT set
     `programs.home-manager.enable` or `systemd.user.startServices`.
@@ -66,7 +63,7 @@ nix-instantiate --parse # syntax check a .nix file (CI parses every .nix)
 nix build .#<package>   # build a package from `pkgs/` / wrappers outputs
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 nix develop             # dev shell
-nix repl                # repo flake attrset; `nix repl --file repl.nix` adds pkgs/unstable/lib
+nix repl                # repo flake attrset; `nix repl --file repl.nix` adds pkgs/lib
 nix flake update        # update flake.lock (CI does this weekly via Forgejo workflow, opens a PR)
 ```
 
@@ -103,7 +100,7 @@ Secrets tooling in the dev shell: `sops`, `age`. `.sops.yaml` defines PGP/age re
 - Custom packages: `pkgs.callPackage ./<name>.nix { }`; register in `pkgs/default.nix`. (Some use `pkgs.callPackage ./<dir> { }`,
   `./<name>/package.nix`, or `pkgs.<name>.overrideAttrs`; `he`/`hm-repl` are `perSystem`.)
 - New NixOS modules under `nixos/`; new home-manager modules under `home-manager/modules/`; shared WM stuff under `home-manager/wm/`.
-- `specialArgs`/`extraSpecialArgs` carry `inputs`; `myPkgs`, `unstable`, `system` in home-manager; don't re-import nixpkgs ad hoc — reuse `pkgs`/`unstable`.
+- `specialArgs`/`extraSpecialArgs` carry `inputs`; `myPkgs`, `system` in home-manager; don't re-import nixpkgs ad hoc — reuse `pkgs`.
 
 **Lua** (`wrappers/neovim`, `home-manager/wm/awesome`, ...): `stylua`; `.stylua.toml` / treefmt settings —
 column_width 100, Unix endings, spaces 2, `AutoPreferSingle` quotes, `call_parentheses = "Input"`; `.stylua.toml` at root.

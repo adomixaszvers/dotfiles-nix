@@ -44,7 +44,6 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-unstable.follows = "nixpkgs";
     # nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     sops-nix = {
@@ -69,7 +68,6 @@
     {
       clan-core,
       nixpkgs,
-      nixos-unstable,
       flake-parts,
       treefmt,
       ...
@@ -98,10 +96,6 @@
         {
           _module.args = {
             pkgs = import nixpkgs {
-              inherit system;
-              config = import ./config.nix;
-            };
-            unstable = import nixos-unstable {
               inherit system;
               config = import ./config.nix;
             };

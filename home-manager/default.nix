@@ -12,7 +12,6 @@ let
     withSystem system (
       {
         pkgs,
-        unstable,
         self',
         ...
       }:
@@ -31,7 +30,7 @@ let
           configuration
         ];
         extraSpecialArgs = {
-          inherit inputs unstable system;
+          inherit inputs system;
           myPkgs = self'.packages;
         };
       }

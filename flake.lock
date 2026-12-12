@@ -493,9 +493,6 @@
         "nixGL": "nixGL",
         "nixbot": "nixbot",
         "nixos-hardware": "nixos-hardware",
-        "nixos-unstable": [
-          "nixpkgs"
-        ],
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
