@@ -107,6 +107,19 @@
           };
         };
       };
+      # Fallback route to beelink by address over the WireGuard hub, for when the name above
+      # does not resolve. clan tries networks of equal priority by their export key, so the
+      # instance name has to sort after "internet" (check with `clan network list`).
+      wireguard-fallback = {
+        module = {
+          name = "internet";
+          input = "clan-core";
+        };
+        roles.default.machines.beelink.settings = {
+          host = "10.6.0.1";
+          user = "root";
+        };
+      };
     };
     machines = {
       adomo-nixos = {
