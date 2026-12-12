@@ -15,6 +15,20 @@
       adomo-t14.tags = [ "workstation" ];
     };
     inventory.instances = {
+      # Private ZeroTier network: beelink is the controller (admits members),
+      # the laptops/desktop join as peers. The network id is a public var.
+      beastade = {
+        module = {
+          name = "zerotier";
+          input = "clan-core";
+        };
+        roles.controller.machines.beelink = { };
+        roles.peer.machines = {
+          adomas-jatuzis-nixos = { };
+          adomo-pc-nixos = { };
+          adomo-t14 = { };
+        };
+      };
       # Let workstations opt into the clan cache for clan-cli / clan-core builds.
       clan-cache = {
         module = {
