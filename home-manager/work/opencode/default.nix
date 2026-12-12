@@ -82,6 +82,9 @@
           command = [
             (lib.getExe pkgs.playwright-mcp)
             "--headless"
+            # normal Chrome user agent instead of HeadlessChrome; some WAFs block the latter
+            "--device"
+            "Desktop Chrome"
           ];
         };
 
