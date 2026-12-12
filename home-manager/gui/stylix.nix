@@ -7,6 +7,7 @@
   imports = [ inputs.stylix.homeModules.stylix ];
   home.pointerCursor.enable = true;
   stylix = {
+    enable = true;
     autoEnable = false;
     enableReleaseChecks = false;
     image = pkgs.fetchurl {

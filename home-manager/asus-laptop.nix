@@ -34,7 +34,6 @@
       mount-1 = "/home";
     };
   };
-  stylix.enable = true;
   wayland.windowManager.sway = {
     config.input = {
       "1133:49948:Logitech_USB_Keyboard" = {

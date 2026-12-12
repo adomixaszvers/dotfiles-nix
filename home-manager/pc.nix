@@ -31,10 +31,7 @@
 
   programs.emacs.package = pkgs.emacs-pgtk;
 
-  stylix = {
-    enable = true;
-    targets.gtk.enable = false;
-  };
+  stylix.targets.gtk.enable = false;
   qt.enable = false;
   gui.thermal-zone = 2;
   services = {

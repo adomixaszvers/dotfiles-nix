@@ -25,7 +25,6 @@ in
     hasBattery = true;
     thermal-zone = 1;
   };
-  stylix.enable = true;
   xdg = {
     dataFile."dbus-1/services/org.freedesktop.secrets.service".text = ''
       [D-BUS Service]

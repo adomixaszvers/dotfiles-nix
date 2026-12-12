@@ -59,7 +59,6 @@
       # tray.enable = true;
     };
   };
-  stylix.enable = true;
   xdg = {
     enable = true;
   };
