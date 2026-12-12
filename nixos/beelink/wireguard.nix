@@ -21,6 +21,8 @@ let
   sharedPsk = peer: config.clan.core.vars.generators."wireguard-psk-${peer}".files.psk.path;
 in
 {
+  imports = [ ../wireguard-public.nix ];
+
   # Values imported from the old sops files; replace one with
   # `clan vars set beelink <generator>/<file>`.
   clan.core.vars.generators.wireguard.prompts = {

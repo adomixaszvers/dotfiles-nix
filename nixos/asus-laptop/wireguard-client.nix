@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  imports = [ ../wireguard-public.nix ];
+
   # Value imported from the old sops file; replace it with
   # `clan vars set adomo-nixos wireguard/private-key`.
   clan.core.vars.generators.wireguard.prompts.private-key = {

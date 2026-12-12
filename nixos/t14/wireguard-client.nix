@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  imports = [ ../wireguard-public.nix ];
+
   # Values imported from the old sops files; replace one with
   # `clan vars set adomo-t14 wireguard/<file>`.
   clan.core.vars.generators.wireguard.prompts = {

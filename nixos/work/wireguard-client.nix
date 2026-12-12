@@ -4,6 +4,8 @@
   ...
 }:
 {
+  imports = [ ../wireguard-public.nix ];
+
   environment.etc."NetworkManager/dnsmasq.d/wireguard".text = # ini
     ''
       addn-hosts=/etc/hosts
