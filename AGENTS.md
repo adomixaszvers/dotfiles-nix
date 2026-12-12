@@ -37,7 +37,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
   Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
   sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix`, the `workstation` tag: users, openssh,
-  flatpak, graphics, pipewire, yubikey, syncthing, password secrets; hosts only set `sops.defaultSopsFile`).
+  flatpak, graphics, pipewire, yubikey, syncthing). The `user-adomas` and `user-root` instances (clan `users` service,
+  same tag) create the accounts' password vars (`user-password-*`, imported from the old sops files).
   `nixos/zfs.nix` is imported by the ZFS hosts (asus, pc, t14). `system.stateVersion` stays in each host.
   Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
   `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
@@ -128,8 +129,9 @@ markdown indent 2, no hard line breaks.
 
 ## Secrets
 
-- Secrets are `sops-nix`- or clan-vars-encrypted. beelink and the WireGuard keys of work, t14 and the asus laptop are clan vars
-  (see below); other host secrets are still sops-nix files. Recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
+- Secrets are `sops-nix`- or clan-vars-encrypted. beelink, the WireGuard keys of work, t14 and the asus laptop, and the
+  adomas/root password hashes of the workstations are clan vars (see below); other host secrets are still sops-nix files
+  (for example the pi). Recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
 - `hm-secrets/keys.yaml`, `nixos/common-secrets/`, `nixos/**/secrets` — encrypted; edit with `sops`, never print/leak key material.
 - `nixos/keys` — **public** keys (`*.pub`, e.g. `github.pub`, `yubikey.pub`, `harmonia.pub`, `laptop.pub`, `t14.pub`,
   `buildbot.key.pub`, `juice_ed25519.pub`, `work-build-scheduler.pub`); NOT encrypted secrets.
