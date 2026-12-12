@@ -75,22 +75,31 @@
   # Configure console keymap
   # console.keyMap = "lt.baltic";
 
-  sops.secrets = {
-    "adomas/password" = {
-      sopsFile = ./secrets/passwords.yaml;
-      neededForUsers = true;
+  # Password hashes, imported from the old sops file by
+  # scripts/import-beelink-secrets.sh. Needed before users are created.
+  clan.core.vars.generators.passwords = {
+    prompts = {
+      adomas = {
+        description = "password hash of user adomas";
+        type = "hidden";
+        persist = true;
+      };
+      root = {
+        description = "password hash of root";
+        type = "hidden";
+        persist = true;
+      };
     };
-    "root/password" = {
-      sopsFile = ./secrets/passwords.yaml;
-      neededForUsers = true;
-    };
+    files.adomas.neededFor = "users";
+    files.root.neededFor = "users";
   };
+  custom.importedVars = [ "passwords" ];
 
   users.users = {
     # Define a user account. Don't forget to set a password with ‘passwd’.
     adomas = {
       isNormalUser = true;
-      hashedPasswordFile = config.sops.secrets."adomas/password".path;
+      hashedPasswordFile = config.clan.core.vars.generators.passwords.files.adomas.path;
       description = "Adomas Jatuzis";
       extraGroups = [
         "wheel"
@@ -102,7 +111,7 @@
         ../keys/t14.pub
       ];
     };
-    root.hashedPasswordFile = config.sops.secrets."root/password".path;
+    root.hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
   };
 
   # Allow unfree packages
