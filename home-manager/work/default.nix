@@ -12,7 +12,6 @@ in
   imports = [
     ../common.nix
     ../cli/atuin
-    ../cli/jujutsu.nix
     ../wm/xrdp.nix
     ../wm/niri
     ../wm/xmonad

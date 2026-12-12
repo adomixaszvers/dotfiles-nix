@@ -3,7 +3,6 @@
   imports = [
     ./common.nix
     ./cli/atuin
-    ./cli/jujutsu.nix
     # ./gui/lutris.nix
   ];
   home.packages =

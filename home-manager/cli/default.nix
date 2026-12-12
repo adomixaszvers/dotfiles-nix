@@ -20,6 +20,7 @@
     ./direnv
     ./git.nix
     ./gnupg.nix
+    ./jujutsu.nix
     ./registry.nix
     ./repack-nix-tarball-cache.nix
     ./ssh-agent.nix
