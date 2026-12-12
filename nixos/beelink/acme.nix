@@ -7,6 +7,8 @@
     persist = true;
   };
   custom.importedVars = [ "acme" ];
+  # The wildcard certificate below is used by every nginx virtual host.
+  custom.nginx.acmeHost = "bl.beastade.top";
   security.acme = {
     acceptTerms = true;
     defaults.email = "adomixaszvers@gmail.com";
