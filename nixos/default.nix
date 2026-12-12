@@ -82,9 +82,11 @@
           input = "clan-core";
         };
         roles.default.machines = {
-          # LAN address; the others use their stable WireGuard (10.6.0.0/24) address.
+          # beelink by name: AdGuard on beelink answers 192.168.1.150 on the LAN and 10.6.0.1
+          # over WireGuard (beelink/adguard.nix); the others use their stable WireGuard
+          # (10.6.0.0/24) address.
           beelink.settings = {
-            host = "192.168.1.150";
+            host = "bl.beastade.top";
             user = "root";
           };
           adomas-jatuzis-nixos.settings = {
