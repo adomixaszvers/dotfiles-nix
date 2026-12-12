@@ -20,6 +20,7 @@
     ../syncthing.nix
     ../xdg-portal.nix
     ../yubikey.nix
+    ../zfs.nix
     ./bumblebee.nix
     ./hardware-configuration.nix
     # ./remote-build.nix
@@ -42,12 +43,6 @@
         efiSysMountPoint = "/boot/efi";
       };
       systemd-boot.enable = true;
-    };
-    supportedFilesystems = [ "zfs" ];
-    zfs = {
-      forceImportAll = false;
-      forceImportRoot = false;
-      requestEncryptionCredentials = false;
     };
   };
   # it fails on zfs
@@ -103,13 +98,6 @@
     '';
     thermald.enable = true;
 
-    zfs = {
-      autoScrub = {
-        enable = true;
-        interval = "monthly";
-      };
-      trim.enable = true;
-    };
   };
 
   hardware = {

@@ -21,6 +21,7 @@
     ../realtime.nix
     ../syncthing.nix
     ../yubikey.nix
+    ../zfs.nix
     ../xdg-portal.nix
     # ../thinkfan.nix
     ./hardware-configuration.nix
@@ -42,11 +43,6 @@
         canTouchEfiVariables = true;
       };
       systemd-boot.enable = true;
-    };
-    supportedFilesystems = [ "zfs" ];
-    zfs = {
-      forceImportRoot = false;
-      requestEncryptionCredentials = false;
     };
   };
   # it fails on zfs
@@ -93,13 +89,6 @@
         ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60a9", ATTR{power/wakeup}="disabled"
       '';
 
-    zfs = {
-      autoScrub = {
-        enable = true;
-        interval = "monthly";
-      };
-      trim.enable = true;
-    };
   };
 
   sops.defaultSopsFile = ./secrets/passwords.yaml;
