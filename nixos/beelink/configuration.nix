@@ -38,10 +38,6 @@
   ];
   boot = {
 
-    # Bootloader.
-    loader.systemd-boot.enable = true;
-    loader.efi.canTouchEfiVariables = true;
-
     # Boot Kernel Modules
     kernelModules = [ "it87" ];
 

@@ -11,4 +11,9 @@
     ./wireguard-psk.nix
     inputs.sops-nix.nixosModules.sops
   ];
+
+  boot.loader = {
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
 }

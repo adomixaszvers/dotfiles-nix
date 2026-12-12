@@ -19,13 +19,9 @@
   ];
 
   boot = {
-    loader = {
-      systemd-boot = {
-        enable = true;
-        netbootxyz.enable = true;
-        memtest86.enable = true;
-      };
-      efi.canTouchEfiVariables = true;
+    loader.systemd-boot = {
+      netbootxyz.enable = true;
+      memtest86.enable = true;
     };
     kernel.sysctl."vm.max_map_count" = 2147483642;
     extraModprobeConfig = ''

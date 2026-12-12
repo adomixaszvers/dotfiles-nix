@@ -47,11 +47,7 @@
     kernelParams = [ "consoleblank=60" ];
     # kernelPackages = pkgs.linuxPackages_latest;
     # supportedFilesystems = [ "zfs" ];
-    loader.systemd-boot = {
-      enable = true;
-      consoleMode = "auto";
-    };
-    loader.efi.canTouchEfiVariables = true;
+    loader.systemd-boot.consoleMode = "auto";
     # leave 3 GB free for avoiding systemd-oomd
     # extraModprobeConfig = ''
     #   options zfs zfs_arc_sys_free=${toString (3 * 1024 * 1024 * 1024)}

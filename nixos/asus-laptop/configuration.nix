@@ -30,13 +30,7 @@
     blacklistedKernelModules = [ "ath9k" ];
     tmp.cleanOnBoot = true;
     kernelParams = [ "nohibernate" ];
-    loader = {
-      efi = {
-        canTouchEfiVariables = true;
-        efiSysMountPoint = "/boot/efi";
-      };
-      systemd-boot.enable = true;
-    };
+    loader.efi.efiSysMountPoint = "/boot/efi";
   };
   # it fails on zfs
   systemd.generators = {

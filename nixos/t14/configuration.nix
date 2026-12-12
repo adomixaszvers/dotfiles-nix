@@ -31,12 +31,6 @@
   boot = {
     tmp.cleanOnBoot = true;
     kernelParams = [ "nohibernate" ];
-    loader = {
-      efi = {
-        canTouchEfiVariables = true;
-      };
-      systemd-boot.enable = true;
-    };
   };
   # it fails on zfs
   systemd.generators = {
