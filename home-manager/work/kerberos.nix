@@ -1,11 +1,19 @@
-{ pkgs, config, ... }:
+{ pkgs, ... }:
+let
+  identity = import ../../nixos/work/kerberos-identity.nix;
+in
 {
   home = {
     packages = [ pkgs.krb5 ];
     file.".k5identity".text = ''
-      adomas.jatuzis@X.INSOFT.LT realm=X.INSOFT.LT
+      ${identity.principal} realm=${identity.realm}
     '';
-    sessionVariables.KRB5_CLIENT_KTNAME = "${config.xdg.stateHome}/insoft.keytab";
+    # credentials come from the root-owned keytab through gssproxy (see nixos/work/kerberos.nix)
+    sessionVariables = {
+      GSS_MECH_CONFIG = "${pkgs.gssproxy}/etc/gss/mech.d/proxymech.conf";
+      GSS_USE_PROXY = "yes";
+      GSSPROXY_SOCKET = identity.socket;
+    };
   };
   programs.firefox = {
     policies = {

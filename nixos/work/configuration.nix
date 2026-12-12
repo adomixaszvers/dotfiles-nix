@@ -33,7 +33,6 @@
     ./ltXkb.nix
     # ./prebuild-configs.nix
     # ./remote-build.nix
-    ./samba.nix
     # ./squid.nix
     ./xrdp
     # ./turbovnc.nix
