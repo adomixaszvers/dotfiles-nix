@@ -4,14 +4,16 @@
     # FIXME: generate a public/private key pair like this:
     # $ nix-store --generate-binary-cache-key cache.yourdomain.tld-1 /var/lib/secrets/harmonia.secret /var/lib/secrets/harmonia.pub
     # services.harmonia.signKeyPaths = [ "/var/lib/secrets/harmonia.secret" ];
-    # Example using sops-nix to store the signing key
-    signKeyPaths = [ config.sops.secrets.harmonia-key.path ];
+    signKeyPaths = [ config.clan.core.vars.generators.harmonia.files.signing-key.path ];
     settings.priority = 30;
   };
-  sops.secrets.harmonia-key = {
-    sopsFile = ./secrets/harmonia.secret;
-    format = "binary";
+  # Imported from the old sops file by scripts/import-beelink-secrets.sh.
+  clan.core.vars.generators.harmonia.prompts.signing-key = {
+    description = "harmonia binary cache signing key (name:base64)";
+    type = "hidden";
+    persist = true;
   };
+  custom.importedVars = [ "harmonia" ];
 
   # optional if you use allowed-users in other places
   #nix.settings.allowed-users = [ "harmonia" ];
