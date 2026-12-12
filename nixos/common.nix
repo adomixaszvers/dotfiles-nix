@@ -157,6 +157,7 @@ in
     };
     colord.enable = true;
     dbus.packages = [ pkgs.dconf ];
+    flatpak.enable = true;
     gnome.gnome-keyring.enable = lib.mkDefault true;
     udisks2.enable = true;
   };

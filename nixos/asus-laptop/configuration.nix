@@ -96,7 +96,6 @@
     mosh.enable = true;
   };
   services = {
-    flatpak.enable = true;
     journald.settings.Journal.SystemMaxUse = "500M";
     atd.enable = true;
     xserver.deviceSection = ''

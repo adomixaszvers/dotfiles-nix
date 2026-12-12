@@ -96,7 +96,6 @@
   };
 
   services = {
-    flatpak.enable = true;
     fwupd.enable = true;
     gnome.gnome-keyring.enable = false;
     pulseaudio = {

@@ -139,9 +139,6 @@
       gnome-keyring.enable = false;
     };
     gvfs.enable = true;
-    flatpak = {
-      enable = true;
-    };
     fstrim = {
       interval = "monthly";
     };

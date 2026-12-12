@@ -83,7 +83,6 @@
   };
   services = {
     blueman.enable = true;
-    flatpak.enable = true;
     journald.settings.Journal.SystemMaxUse = "500M";
     atd.enable = true;
     tuned.enable = true;
