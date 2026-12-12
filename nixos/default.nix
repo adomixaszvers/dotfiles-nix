@@ -58,23 +58,23 @@
           # LAN address; the others use their stable WireGuard (10.6.0.0/24) address.
           beelink.settings = {
             host = "192.168.1.150";
-            user = "adomas";
+            user = "root";
           };
           adomas-jatuzis-nixos.settings = {
             host = "10.6.0.6";
-            user = "adomas";
+            user = "root";
           };
           adomo-nixos.settings = {
             host = "10.6.0.7";
-            user = "adomas";
+            user = "root";
           };
           adomo-pc-nixos.settings = {
             host = "10.6.0.5";
-            user = "adomas";
+            user = "root";
           };
           adomo-t14.settings = {
             host = "10.6.0.11";
-            user = "adomas";
+            user = "root";
           };
         };
       };
