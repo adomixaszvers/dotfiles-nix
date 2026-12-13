@@ -5,16 +5,7 @@
 
 {
 
-  boot.initrd.availableKernelModules = [
-    "ehci_pci"
-    "ahci"
-    "xhci_pci"
-    "usbhid"
-    "sd_mod"
-  ];
-  boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
     device = "rpool/root/nixos";
@@ -75,5 +66,4 @@
 
   nix.settings.max-jobs = lib.mkDefault 8;
   # powerManagement.cpuFreqGovernor = lib.mkDefault "schedutil";
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

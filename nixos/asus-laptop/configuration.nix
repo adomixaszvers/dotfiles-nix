@@ -26,6 +26,11 @@
     inputs.nixpkgs.nixosModules.notDetected
   ];
 
+  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
+  hardware.facter.reportPath = ./facter.json;
+  # Bluetooth was never enabled here; remove this line to turn it on for the detected adapter.
+  hardware.facter.detected.bluetooth.enable = false;
+
   boot = {
     blacklistedKernelModules = [ "ath9k" ];
     tmp.cleanOnBoot = true;
@@ -88,7 +93,6 @@
   };
 
   hardware = {
-    cpu.intel.updateMicrocode = true;
   };
 
   users.users.adomas = {

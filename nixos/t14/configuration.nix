@@ -28,6 +28,9 @@
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen2
   ];
 
+  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
+  hardware.facter.reportPath = ./facter.json;
+
   boot = {
     tmp.cleanOnBoot = true;
     kernelParams = [ "nohibernate" ];
@@ -38,7 +41,6 @@
   };
   console.font = "${pkgs.terminus_font}/share/consolefonts/ter-v32n.psf.gz";
   hardware = {
-    bluetooth.enable = true;
     trackpoint.emulateWheel = false;
     usb-modeswitch.enable = true;
   };

@@ -18,6 +18,16 @@
     inputs.nixos-hardware.nixosModules.common-gpu-nvidia
   ];
 
+  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
+  hardware.facter.reportPath = ./facter.json;
+  # Leave the graphics stack alone: facter's AMD module sets videoDrivers = [ "modesetting" ] (no
+  # mkDefault), which drops the NVIDIA driver of this AMD iGPU + NVIDIA dGPU (PRIME sync) machine.
+  # It stays with nixos-hardware's common-gpu-nvidia and hardware.nvidia below.
+  hardware.facter.detected.graphics = {
+    enable = false;
+    amd.enable = false;
+  };
+
   boot = {
     loader.systemd-boot = {
       netbootxyz.enable = true;
@@ -49,7 +59,6 @@
   };
 
   hardware = {
-    bluetooth.enable = true;
     nvidia = {
       open = true;
       prime = {

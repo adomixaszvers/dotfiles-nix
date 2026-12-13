@@ -41,9 +41,14 @@
     inputs.nixpkgs.nixosModules.notDetected
   ];
 
+  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
+  hardware.facter.reportPath = ./facter.json;
+
   boot = {
     # Use the systemd-boot EFI boot loader.
     tmp.cleanOnBoot = true;
+    # Intel VMD can hide the NVMe drive from the initrd; facter does not detect it as storage.
+    initrd.availableKernelModules = [ "vmd" ];
     kernelParams = [ "consoleblank=60" ];
     # kernelPackages = pkgs.linuxPackages_latest;
     # supportedFilesystems = [ "zfs" ];
@@ -214,7 +219,6 @@
   hardware = {
     usb-modeswitch.enable = true;
     acpilight.enable = true;
-    bluetooth.enable = true;
   };
 
   # This value determines the NixOS release with which your system is to be
