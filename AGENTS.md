@@ -11,6 +11,9 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   (plus `treefmt.flakeModule` from treefmt-nix and `clan-core.flakeModules.default`).
 - `pkgs` is built per system:
   `pkgs = import nixpkgs { inherit system; config = import ./config.nix; }`.
+  The NixOS hosts use that same instance (`nixpkgs.pkgs = sharedPkgs` in `nixos/base.nix`, `sharedPkgs` comes from the clan `specialArgs`),
+  so set nixpkgs config (unfree allowlist, insecure packages) in `config.nix`, not with `nixpkgs.config` or `nixpkgs.overlays` in a host
+  (NixOS rejects `nixpkgs.config` next to `nixpkgs.pkgs`, and per-host overlays are ignored).
 - Non-flake entry points: `default.nix` / `shell.nix` / `flakeCompat.nix` (flake-compat shims); `repl.nix` for `nix repl`.
 - `.envrc` runs `use flake` (direnv); `.editorconfig` has `root = true`.
 
