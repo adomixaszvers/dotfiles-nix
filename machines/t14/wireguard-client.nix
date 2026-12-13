@@ -1,6 +1,10 @@
-{ config, lib, ... }:
 {
-  imports = [ ../../nixos/wireguard-public.nix ];
+  config,
+  inputs,
+  ...
+}:
+{
+  imports = [ inputs.self.nixosModules.wireguard-public ];
 
   # Values imported from the old sops files; replace one with
   # `clan vars set t14 wireguard/<file>`.
@@ -21,7 +25,7 @@
   networking.wg-quick = {
     interfaces.wg0 =
       let
-        publicKey = (import ../../nixos/wireguard-public-key.nix { inherit config lib; }) "beelink";
+        publicKey = config.custom.wireguardPublicKeys.beelink;
       in
       {
         address = [ "10.6.0.11/24" ];

@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 let
@@ -14,9 +15,9 @@ let
 in
 {
   imports = [
-    ./pipewire.nix
-    ./syncthing.nix
-    ./yubikey.nix
+    inputs.self.nixosModules.pipewire
+    inputs.self.nixosModules.syncthing
+    inputs.self.nixosModules.yubikey
   ];
 
   # The password hashes come from the clan users instances (user-adomas, user-root in
@@ -28,7 +29,7 @@ in
 
   # Root can only log in with this key (PermitRootLogin = prohibit-password);
   # used by `clan machines update`.
-  users.users.root.openssh.authorizedKeys.keyFiles = [ ./keys/yubikey.pub ];
+  users.users.root.openssh.authorizedKeys.keyFiles = [ ../keys/yubikey.pub ];
 
   nix = {
     settings = {

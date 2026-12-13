@@ -5,19 +5,20 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }:
 {
   imports = [
     ./filesystems.nix
-    # ../../nixos/aarch64.nix
-    ../../nixos/avahi.nix
+    # inputs.self.nixosModules.aarch64
+    inputs.self.nixosModules.avahi
     ./btrfs.nix
-    # ../../nixos/ld-link.nix
-    ../../nixos/libvirtd.nix
-    ../../nixos/libreswan.nix
-    ../../nixos/snx-rs.nix
-    # ../../nixos/thinkfan.nix
+    # inputs.self.nixosModules.ld-link
+    inputs.self.nixosModules.libvirtd
+    inputs.self.nixosModules.libreswan
+    inputs.self.nixosModules.snx-rs
+    # inputs.self.nixosModules.thinkfan
     # ./bitburner.nix
     ./dante.nix
     ./kerberos.nix
@@ -29,13 +30,13 @@
     # ./turbovnc.nix
     # ./unbound.nix
     # ./vnc.nix
-    ../../nixos/xdg-portal.nix
+    inputs.self.nixosModules.xdg-portal
     ./wireguard-client.nix
-    ../../nixos/fprintd.nix
-    ../../nixos/intel-gpu.nix
+    inputs.self.nixosModules.fprintd
+    inputs.self.nixosModules.intel-gpu
     # ./throttled
     # ./tlp.nix
-    ../../nixos/zerotier-hosts.nix
+    inputs.self.nixosModules.zerotier-hosts
   ];
 
   boot = {
@@ -236,10 +237,10 @@
           "wireshark"
         ];
         openssh.authorizedKeys.keyFiles = [
-          ../../nixos/keys/laptop.pub
-          ../../nixos/keys/juice_ed25519.pub
-          ../../nixos/keys/yubikey.pub
-          ../../nixos/keys/t14.pub
+          ../../keys/laptop.pub
+          ../../keys/juice_ed25519.pub
+          ../../keys/yubikey.pub
+          ../../keys/t14.pub
         ];
       };
     };

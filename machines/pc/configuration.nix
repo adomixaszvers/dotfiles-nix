@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 
@@ -7,11 +8,11 @@
   imports = [
     ./filesystems.nix
     # Include the results of the hardware scan.
-    ../../nixos/realtime.nix
-    ../../nixos/zfs.nix
-    ../../nixos/steam.nix
-    ../../nixos/kde.nix
-    ../../nixos/zerotier-hosts.nix
+    inputs.self.nixosModules.realtime
+    inputs.self.nixosModules.zfs
+    inputs.self.nixosModules.steam
+    inputs.self.nixosModules.kde
+    inputs.self.nixosModules.zerotier-hosts
     # ./wireguard-client.nix
   ];
 
@@ -99,9 +100,9 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../../nixos/keys/juice_ed25519.pub
-      ../../nixos/keys/yubikey.pub
-      ../../nixos/keys/t14.pub
+      ../../keys/juice_ed25519.pub
+      ../../keys/yubikey.pub
+      ../../keys/t14.pub
     ];
   };
 

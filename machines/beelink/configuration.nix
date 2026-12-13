@@ -6,6 +6,7 @@
   pkgs,
   config,
   lib,
+  inputs,
   ...
 }:
 
@@ -14,12 +15,12 @@
     ./filesystems.nix
     # Include the results of the hardware scan.
     ./static-ip.nix
-    ../../nixos/avahi.nix
-    ../../nixos/intel-gpu.nix
-    # ../../nixos/aarch64.nix
-    # ../../nixos/ld-link.nix
+    inputs.self.nixosModules.avahi
+    inputs.self.nixosModules.intel-gpu
+    # inputs.self.nixosModules.aarch64
+    # inputs.self.nixosModules.ld-link
     ./acme.nix
-    ../../nixos/nginx.nix
+    inputs.self.nixosModules.nginx
     ./searx.nix
     ./adguard.nix
     ./forgejo.nix
@@ -27,7 +28,7 @@
     ./atuin.nix
     ./nixbot.nix
     # ./forgejo-runner.nix
-    ../../nixos/zerotier-hosts.nix
+    inputs.self.nixosModules.zerotier-hosts
     ./wireguard.nix
     ./syncthing.nix
     ./home-manager.nix
@@ -96,16 +97,16 @@
         "wheel"
       ];
       openssh.authorizedKeys.keyFiles = [
-        ../../nixos/keys/laptop.pub
-        ../../nixos/keys/juice_ed25519.pub
-        ../../nixos/keys/yubikey.pub
-        ../../nixos/keys/t14.pub
+        ../../keys/laptop.pub
+        ../../keys/juice_ed25519.pub
+        ../../keys/yubikey.pub
+        ../../keys/t14.pub
       ];
     };
     root = {
       hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
       # Used by `clan machines update`; root can only log in with this key.
-      openssh.authorizedKeys.keyFiles = [ ../../nixos/keys/yubikey.pub ];
+      openssh.authorizedKeys.keyFiles = [ ../../keys/yubikey.pub ];
     };
   };
 

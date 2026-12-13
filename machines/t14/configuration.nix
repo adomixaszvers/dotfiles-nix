@@ -5,25 +5,26 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 {
   imports = [
     ./filesystems.nix
-    ../../nixos/avahi.nix
-    ../../nixos/fprintd.nix
-    ../../nixos/libvirtd.nix
-    ../../nixos/libreswan.nix
-    ../../nixos/realtime.nix
-    ../../nixos/zfs.nix
-    ../../nixos/xdg-portal.nix
-    # ../../nixos/thinkfan.nix
+    inputs.self.nixosModules.avahi
+    inputs.self.nixosModules.fprintd
+    inputs.self.nixosModules.libvirtd
+    inputs.self.nixosModules.libreswan
+    inputs.self.nixosModules.realtime
+    inputs.self.nixosModules.zfs
+    inputs.self.nixosModules.xdg-portal
+    # inputs.self.nixosModules.thinkfan
     # ./powermanagement.nix
-    ../../nixos/steam.nix
+    inputs.self.nixosModules.steam
     ./wifi.nix
     ./wireguard-client.nix
-    # ../../nixos/kde.nix
-    ../../nixos/zerotier-hosts.nix
+    # inputs.self.nixosModules.kde
+    inputs.self.nixosModules.zerotier-hosts
   ];
 
   boot = {
@@ -85,8 +86,8 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../../nixos/keys/juice_ed25519.pub
-      ../../nixos/keys/yubikey.pub
+      ../../keys/juice_ed25519.pub
+      ../../keys/yubikey.pub
     ];
     extraGroups = [
       "docker"

@@ -4,6 +4,7 @@
 
 {
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -11,11 +12,11 @@
     ./filesystems.nix
     # ./bumblebee.nix
     # ./gnome.nix
-    # ../../nixos/kde.nix
-    ../../nixos/avahi.nix
-    ../../nixos/intel-gpu.nix
-    ../../nixos/xdg-portal.nix
-    ../../nixos/zfs.nix
+    # inputs.self.nixosModules.kde
+    inputs.self.nixosModules.avahi
+    inputs.self.nixosModules.intel-gpu
+    inputs.self.nixosModules.xdg-portal
+    inputs.self.nixosModules.zfs
     ./bumblebee.nix
     # ./remote-build.nix
     # ./static-ip.nix
@@ -93,8 +94,8 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../../nixos/keys/juice_ed25519.pub
-      ../../nixos/keys/yubikey.pub
+      ../../keys/juice_ed25519.pub
+      ../../keys/yubikey.pub
     ];
     extraGroups = [
       "docker"

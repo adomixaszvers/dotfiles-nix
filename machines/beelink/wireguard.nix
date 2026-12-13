@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 let
   # Peers that are not clan machines (phone, routers, Steam Deck, and the PC's
   # Windows install "windows-new", whose NixOS WireGuard client is disabled):
@@ -18,11 +23,10 @@ let
     "t14"
   ];
   secrets = config.clan.core.vars.generators.wireguard.files;
-  publicKeyOf = import ../../nixos/wireguard-public-key.nix { inherit config lib; };
   sharedPsk = peer: config.clan.core.vars.generators."wireguard-psk-${peer}".files.psk.path;
 in
 {
-  imports = [ ../../nixos/wireguard-public.nix ];
+  imports = [ inputs.self.nixosModules.wireguard-public ];
 
   # Values imported from the old sops files; replace one with
   # `clan vars set beelink <generator>/<file>`.
@@ -80,13 +84,13 @@ in
           }
           {
             name = "work";
-            publicKey = publicKeyOf "adomas-jatuzis-nixos";
+            publicKey = config.custom.wireguardPublicKeys."adomas-jatuzis-nixos";
             presharedKeyFile = sharedPsk "work";
             allowedIPs = [ "10.6.0.6/32" ];
           }
           {
             name = "laptop";
-            publicKey = publicKeyOf "asus";
+            publicKey = config.custom.wireguardPublicKeys.asus;
             presharedKeyFile = sharedPsk "laptop";
             allowedIPs = [ "10.6.0.7/32" ];
           }
@@ -98,7 +102,7 @@ in
           }
           {
             name = "t14";
-            publicKey = publicKeyOf "t14";
+            publicKey = config.custom.wireguardPublicKeys.t14;
             presharedKeyFile = sharedPsk "t14";
             allowedIPs = [ "10.6.0.11/32" ];
           }

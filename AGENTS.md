@@ -35,15 +35,17 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   - `home-manager/modules/` — own home-manager modules; `home-manager/cli`, `home-manager/gui`, `home-manager/wm`, `home-manager/work`.
 - `nixos/` — `flake.nixosConfigurations`: `asus`, `adomas-jatuzis-nixos`, `pc`, `t14`, `beelink`
   (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `machines/<clan machine name>/` (clan imports `configuration.nix` and picks up `facter.json` itself;
-  `filesystems.nix` holds filesystems and swap); `nixos/keys`; `secrets/`; `specialArgs = { inherit inputs; }`.
+  `filesystems.nix` holds filesystems and swap); `keys/` (public ssh keys); `secrets/`; `specialArgs = { inherit inputs; }`.
 - `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
   connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
   Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
   sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix`, the `workstation` tag: users, openssh,
   flatpak, graphics, pipewire, yubikey, syncthing). The `user-adomas` and `user-root` instances (clan `users` service,
   same tag) create the accounts' password vars (`user-password-*`, imported from the old sops files).
-  `nixos/zfs.nix` is imported by the ZFS hosts (asus, pc, t14). `system.stateVersion` stays in each host.
-  Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
+  `nixos/modules/zfs.nix` is imported by the ZFS hosts (asus, pc, t14). `system.stateVersion` stays in each host.
+  Shared NixOS modules live in `nixos/modules/`; every file there is exposed as `flake.nixosModules.<file name>` and hosts import it
+  as `inputs.self.nixosModules.<name>` (`inputs` is a specialArg). `wireguard-public-key.nix` provides the option
+  `custom.wireguardPublicKeys` (attribute set: machine name -> WireGuard public key). Among them: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
   `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
   `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
   Hardware comes from `machines/<name>/facter.json` (nixos-facter reports, wired by clan; refresh with
@@ -62,8 +64,11 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   `nixbot.toml`: `attribute = "nixbotJobs"`, `flake_dir = "."`, `lock_file = "./flake.lock"`.
 - `config.nix` — nixpkgs `config`: `allowUnfreePredicate` allowlist (`# keep-sorted` sorted), `permittedInsecurePackages`,
   `joypixels.acceptLicense`, `vim.ftNix = false`.
-- `installers/` — NixOS installer flakes/configs (not secrets).
-- secrets: `hm-secrets/`, `nixos/keys`, `secrets/`, `machines/**/secrets`, `.sops.yaml`, `hm-secrets/keys.yaml` (see Secrets).
+- `installers/` — NixOS installer flake (`iso-minimal`, `iso-plasma6`; not secrets). A separate flake whose inputs follow the
+  parent; it is deliberately not part of the root flake outputs, `nixbotJobs` or `nix flake check`, because evaluating it makes nix
+  copy the nixpkgs input to the store again on every evaluation. Evaluate it only on purpose (`nix eval ./installers#nixosConfigurations`),
+  and never commit `installers/flake.lock` (it is gitignored). Its imports of `nixos/modules/*.nix` are by path.
+- secrets: `hm-secrets/`, `keys/`, `secrets/`, `machines/**/secrets`, `.sops.yaml`, `hm-secrets/keys.yaml` (see Secrets).
 - `flake.lock`, `repl.nix`, `flakeCompat.nix`, `default.nix`, `shell.nix`, `inputs.nix` — misc.
 - `.stylua.toml`, `.editorconfig`, `.dir-locals.el`, `.gitignore`, `.envrc`, `.sops.yaml`.
 
@@ -131,7 +136,7 @@ markdown indent 2, no hard line breaks.
 **Search**: use `rg` (ripgrep) for grepping file contents; it respects `.gitignore`; avoid `grep -r`.
 
 **VCS**: use `jj`, never `git`, in this colocated repo (`.jj/` + `.git/`; see `jujutsu` skill);
-`.gitignore` `result*`, `.direnv`, `.idea/`, `.luacheckcache`, `/.pre-commit-config.yaml`;
+`.gitignore` `result*`, `.direnv`, `installers/flake.lock`, `.idea/`, `.luacheckcache`, `/.pre-commit-config.yaml`;
 `flake.lock` is committed; don't commit `result*` symlinks.
 
 ## Secrets
@@ -140,7 +145,7 @@ markdown indent 2, no hard line breaks.
   adomas/root password hashes of the workstations are clan vars (see below); other host secrets are still sops-nix files
   (for example the pi). Recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
 - `hm-secrets/keys.yaml`, `secrets/`, `machines/**/secrets` — encrypted; edit with `sops`, never print/leak key material.
-- `nixos/keys` — **public** keys (`*.pub`, e.g. `github.pub`, `yubikey.pub`, `harmonia.pub`, `laptop.pub`, `t14.pub`,
+- `keys/` — **public** keys (`*.pub`, e.g. `github.pub`, `yubikey.pub`, `harmonia.pub`, `laptop.pub`, `t14.pub`,
   `buildbot.key.pub`, `juice_ed25519.pub`, `work-build-scheduler.pub`); NOT encrypted secrets.
 - `secrets/` and `machines/**/secrets` are sops-encrypted; `.sops.yaml` `path_regex` per host.
 - Never commit decrypted secrets, `.age` keys, or `result*`.

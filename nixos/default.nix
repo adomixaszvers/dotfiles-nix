@@ -1,5 +1,19 @@
-{ inputs, withSystem, ... }:
 {
+  inputs,
+  lib,
+  withSystem,
+  ...
+}:
+{
+  # Every file in ./modules is a NixOS module named after the file: hosts import them as
+  # inputs.self.nixosModules.<name> instead of by relative path.
+  flake.nixosModules =
+    lib.mapAttrs' (file: _: lib.nameValuePair (lib.removeSuffix ".nix" file) (./modules + "/${file}"))
+      (
+        lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
+          builtins.readDir ./modules
+        )
+      );
   flake.clan = {
     specialArgs = {
       inherit inputs;

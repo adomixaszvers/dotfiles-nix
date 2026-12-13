@@ -7,10 +7,10 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../flakes.nix
-    ../nix-registry.nix
-    ../gc.nix
-    # ../pg-upgrade.nix
+    ../modules/flakes.nix
+    ../modules/nix-registry.nix
+    ../modules/gc.nix
+    # ../modules/pg-upgrade.nix
     ./acme.nix
     ./atuin.nix
     ./home-manager.nix

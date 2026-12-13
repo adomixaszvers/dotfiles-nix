@@ -6,8 +6,8 @@
 }:
 {
   imports = [
-    ../nixos/flakes.nix
-    ../nixos/nix-registry.nix
+    ../nixos/modules/flakes.nix
+    ../nixos/modules/nix-registry.nix
   ];
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   boot = {
@@ -24,5 +24,5 @@
       ;
     inherit (myPkgs) neovim;
   };
-  users.users.nixos.openssh.authorizedKeys.keyFiles = [ ../nixos/keys/yubikey.pub ];
+  users.users.nixos.openssh.authorizedKeys.keyFiles = [ ../keys/yubikey.pub ];
 }

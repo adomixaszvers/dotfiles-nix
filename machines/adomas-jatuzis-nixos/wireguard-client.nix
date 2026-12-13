@@ -1,11 +1,11 @@
 {
   config,
-  lib,
   pkgs,
+  inputs,
   ...
 }:
 {
-  imports = [ ../../nixos/wireguard-public.nix ];
+  imports = [ inputs.self.nixosModules.wireguard-public ];
 
   environment.etc."NetworkManager/dnsmasq.d/wireguard".text = # ini
     ''
@@ -44,7 +44,7 @@
     # nameservers = lib.mkBefore [ "10.6.0.1" ];
     wg-quick.interfaces.wg0 =
       let
-        publicKey = (import ../../nixos/wireguard-public-key.nix { inherit config lib; }) "beelink";
+        publicKey = config.custom.wireguardPublicKeys.beelink;
       in
       {
         address = [ "10.6.0.6/24" ];
