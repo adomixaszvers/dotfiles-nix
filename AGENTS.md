@@ -46,6 +46,10 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
   `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
   `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
+  Hardware comes from `nixos/<host>/facter.json` (`hardware.facter.reportPath`, nixos-facter reports; regenerate as root on the host
+  with `nix run nixpkgs#nixos-facter` after hardware changes). Facter does not do filesystems, swap, kvm-* modules, Intel VMD, the
+  NVIDIA driver (pc sets `videoDrivers = [ "nvidia" ]` and turns facter's graphics off, its AMD module would force `modesetting`) or
+  userspace GPU drivers (`intel-gpu.nix`). There is no nixos-hardware input any more.
 - `vars/` and `sops/` — clan vars (encrypted values, public vars) and registered machines/users; see Secrets.
 - `pkgs/` — custom packages via `pkgs.callPackage`, exposed under `flake.packages.x86_64-linux` (`myPkgs`);
   custom pkgs are hardcoded under `flake.packages.x86_64-linux`, while `he` and `hm-repl` are added `perSystem`;

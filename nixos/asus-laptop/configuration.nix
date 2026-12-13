@@ -4,7 +4,6 @@
 
 {
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -13,6 +12,7 @@
     # ./gnome.nix
     # ../kde.nix
     ../avahi.nix
+    ../intel-gpu.nix
     ../xdg-portal.nix
     ../zfs.nix
     ./bumblebee.nix
@@ -22,8 +22,6 @@
     ./steam.nix
     ./wakeonlan.nix
     ./wireguard-client.nix
-    inputs.nixos-hardware.nixosModules.common-cpu-intel
-    inputs.nixpkgs.nixosModules.notDetected
   ];
 
   # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...

@@ -5,7 +5,6 @@
 {
   pkgs,
   lib,
-  inputs,
   ...
 }:
 {
@@ -33,12 +32,10 @@
     ../xdg-portal.nix
     ./wireguard-client.nix
     ../fprintd.nix
+    ../intel-gpu.nix
     # ./throttled
     # ./tlp.nix
     ../zerotier-hosts.nix
-    inputs.nixos-hardware.nixosModules.common-cpu-intel
-    inputs.nixos-hardware.nixosModules.common-gpu-intel
-    inputs.nixpkgs.nixosModules.notDetected
   ];
 
   # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...

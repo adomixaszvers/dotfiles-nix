@@ -4,7 +4,6 @@
 
 {
   pkgs,
-  inputs,
   config,
   lib,
   ...
@@ -16,6 +15,7 @@
     ./hardware-configuration.nix
     ./static-ip.nix
     ../avahi.nix
+    ../intel-gpu.nix
     # ../aarch64.nix
     # ../ld-link.nix
     ./acme.nix
@@ -32,9 +32,6 @@
     ./syncthing.nix
     ./home-manager.nix
     ./harmonia.nix
-    inputs.nixos-hardware.nixosModules.common-cpu-intel
-    inputs.nixos-hardware.nixosModules.common-gpu-intel
-    inputs.nixpkgs.nixosModules.notDetected
   ];
   # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
   hardware.facter.reportPath = ./facter.json;

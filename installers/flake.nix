@@ -3,7 +3,6 @@
     parent.url = "path:..";
     nixpkgs.follows = "parent/nixpkgs";
     sops-nix.follows = "parent/sops-nix";
-    nixos-hardware.follows = "parent/nixos-hardware";
   };
   outputs =
     { nixpkgs, ... }@inputs:
