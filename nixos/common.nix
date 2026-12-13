@@ -19,8 +19,6 @@ in
     ./yubikey.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
-
   # The password hashes come from the clan users instances (user-adomas, user-root in
   # default.nix); they were imported from the old sops files, never generated.
   custom.importedVars = [

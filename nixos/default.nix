@@ -1,8 +1,11 @@
-{ inputs, ... }:
+{ inputs, withSystem, ... }:
 {
   flake.clan = {
     specialArgs = {
       inherit inputs;
+      # The flake's pkgs (config.nix), shared by every machine through base.nix instead of each
+      # host instantiating nixpkgs again.
+      sharedPkgs = withSystem "x86_64-linux" ({ pkgs, ... }: pkgs);
     };
     meta = {
       name = "beastade";
