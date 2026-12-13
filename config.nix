@@ -10,6 +10,7 @@
       "intellij-idea"
       "jdk"
       "liquibase"
+      "nvidia-x11"
       "oraclejdk"
       "sonarqube-cli"
       "sqldeveloper"
