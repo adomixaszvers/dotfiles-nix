@@ -95,6 +95,8 @@
           command = [ (lib.getExe pkgs.mcp-nixos) ];
         };
       };
+      # LLM-written commands are far more often bash than zsh
+      shell = lib.getExe pkgs.bash;
     };
     skills = {
       caveman = inputs.caveman.outPath;
