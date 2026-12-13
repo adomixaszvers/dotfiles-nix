@@ -7,7 +7,11 @@
     description = "Public ssh key files from keys/, by file name without .pub.";
   };
 
-  config.custom.sshKeys = lib.mapAttrs' (
-    file: _: lib.nameValuePair (lib.removeSuffix ".pub" file) (../../keys + "/${file}")
-  ) (builtins.readDir ../../keys);
+  config.custom.sshKeys =
+    lib.mapAttrs' (file: _: lib.nameValuePair (lib.removeSuffix ".pub" file) (../../keys + "/${file}"))
+      (
+        lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".pub" name) (
+          builtins.readDir ../../keys
+        )
+      );
 }
