@@ -4,6 +4,26 @@
   withSystem,
   ...
 }:
+let
+  # Shared modules used by several machines: the machine gets the tag of the same name (see
+  # inventory.machines below) and an importer instance adds inputs.self.nixosModules.<tag>.
+  # A module used by one or two hosts is imported in the host's configuration.nix instead.
+  sharedModuleTags = [
+    "avahi"
+    "intel-gpu"
+    "xdg-portal"
+    "zerotier-hosts"
+    "zfs"
+  ];
+  sharedModuleInstances = lib.genAttrs sharedModuleTags (tag: {
+    module = {
+      name = "importer";
+      input = "clan-core";
+    };
+    roles.default.tags = [ tag ];
+    roles.default.extraModules = [ inputs.self.nixosModules.${tag} ];
+  });
+in
 {
   # Every file in ./modules is a NixOS module named after the file: hosts import them as
   # inputs.self.nixosModules.<name> instead of by relative path.
@@ -26,12 +46,39 @@
       domain = "beastade.top";
     };
     inventory.machines = {
-      adomas-jatuzis-nixos.tags = [ "workstation" ];
-      asus.tags = [ "workstation" ];
-      pc.tags = [ "workstation" ];
-      t14.tags = [ "workstation" ];
+      beelink.tags = [
+        "avahi"
+        "intel-gpu"
+        "zerotier-hosts"
+      ];
+      adomas-jatuzis-nixos.tags = [
+        "workstation"
+        "avahi"
+        "intel-gpu"
+        "xdg-portal"
+        "zerotier-hosts"
+      ];
+      asus.tags = [
+        "workstation"
+        "avahi"
+        "intel-gpu"
+        "xdg-portal"
+        "zfs"
+      ];
+      pc.tags = [
+        "workstation"
+        "zerotier-hosts"
+        "zfs"
+      ];
+      t14.tags = [
+        "workstation"
+        "avahi"
+        "xdg-portal"
+        "zerotier-hosts"
+        "zfs"
+      ];
     };
-    inventory.instances = {
+    inventory.instances = sharedModuleInstances // {
       # Private ZeroTier network: beelink is the controller (admits members),
       # the laptops/desktop join as peers. The network id is a public var.
       beastade = {

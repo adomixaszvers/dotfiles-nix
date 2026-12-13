@@ -4,7 +4,6 @@
 
 {
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -13,10 +12,6 @@
     # ./bumblebee.nix
     # ./gnome.nix
     # inputs.self.nixosModules.kde
-    inputs.self.nixosModules.avahi
-    inputs.self.nixosModules.intel-gpu
-    inputs.self.nixosModules.xdg-portal
-    inputs.self.nixosModules.zfs
     ./bumblebee.nix
     # ./remote-build.nix
     # ./static-ip.nix

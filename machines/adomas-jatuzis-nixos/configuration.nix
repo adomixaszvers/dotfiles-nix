@@ -12,7 +12,6 @@
   imports = [
     ./filesystems.nix
     # inputs.self.nixosModules.aarch64
-    inputs.self.nixosModules.avahi
     ./btrfs.nix
     # inputs.self.nixosModules.ld-link
     inputs.self.nixosModules.libvirtd
@@ -30,13 +29,10 @@
     # ./turbovnc.nix
     # ./unbound.nix
     # ./vnc.nix
-    inputs.self.nixosModules.xdg-portal
     ./wireguard-client.nix
     inputs.self.nixosModules.fprintd
-    inputs.self.nixosModules.intel-gpu
     # ./throttled
     # ./tlp.nix
-    inputs.self.nixosModules.zerotier-hosts
   ];
 
   boot = {

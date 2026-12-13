@@ -9,10 +9,8 @@
     ./filesystems.nix
     # Include the results of the hardware scan.
     inputs.self.nixosModules.realtime
-    inputs.self.nixosModules.zfs
     inputs.self.nixosModules.steam
     inputs.self.nixosModules.kde
-    inputs.self.nixosModules.zerotier-hosts
     # ./wireguard-client.nix
   ];
 

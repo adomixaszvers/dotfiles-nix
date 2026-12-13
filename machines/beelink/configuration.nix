@@ -15,8 +15,6 @@
     ./filesystems.nix
     # Include the results of the hardware scan.
     ./static-ip.nix
-    inputs.self.nixosModules.avahi
-    inputs.self.nixosModules.intel-gpu
     # inputs.self.nixosModules.aarch64
     # inputs.self.nixosModules.ld-link
     ./acme.nix
@@ -28,7 +26,6 @@
     ./atuin.nix
     ./nixbot.nix
     # ./forgejo-runner.nix
-    inputs.self.nixosModules.zerotier-hosts
     ./wireguard.nix
     ./syncthing.nix
     ./home-manager.nix

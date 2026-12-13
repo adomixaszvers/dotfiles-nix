@@ -11,20 +11,16 @@
 {
   imports = [
     ./filesystems.nix
-    inputs.self.nixosModules.avahi
     inputs.self.nixosModules.fprintd
     inputs.self.nixosModules.libvirtd
     inputs.self.nixosModules.libreswan
     inputs.self.nixosModules.realtime
-    inputs.self.nixosModules.zfs
-    inputs.self.nixosModules.xdg-portal
     # inputs.self.nixosModules.thinkfan
     # ./powermanagement.nix
     inputs.self.nixosModules.steam
     ./wifi.nix
     ./wireguard-client.nix
     # inputs.self.nixosModules.kde
-    inputs.self.nixosModules.zerotier-hosts
   ];
 
   boot = {
