@@ -53,7 +53,7 @@ if vim.fn.executable('nixd') == 1 then
         },
         options = {
           nixos = {
-            expr = '(builtins.getFlake ("git+file://" + toString ./.)).nixosConfigurations.adomo-t14.options',
+            expr = '(builtins.getFlake ("git+file://" + toString ./.)).nixosConfigurations.t14.options',
           },
           home_manager = {
             expr = '(builtins.getFlake ("git+file://" + toString ./.)).homeConfigurations.t14.options',

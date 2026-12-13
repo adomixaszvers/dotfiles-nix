@@ -5,8 +5,8 @@ let
   # clan machine name -> short name used as <name>.zt
   machines = {
     adomas-jatuzis-nixos = "work";
-    adomo-pc-nixos = "pc";
-    adomo-t14 = "t14";
+    pc = "pc";
+    t14 = "t14";
     beelink = "beelink";
   };
   # Public var written by the clan zerotier service.

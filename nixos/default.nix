@@ -13,9 +13,9 @@
     };
     inventory.machines = {
       adomas-jatuzis-nixos.tags = [ "workstation" ];
-      adomo-nixos.tags = [ "workstation" ];
-      adomo-pc-nixos.tags = [ "workstation" ];
-      adomo-t14.tags = [ "workstation" ];
+      asus.tags = [ "workstation" ];
+      pc.tags = [ "workstation" ];
+      t14.tags = [ "workstation" ];
     };
     inventory.instances = {
       # Private ZeroTier network: beelink is the controller (admits members),
@@ -28,8 +28,8 @@
         roles.controller.machines.beelink = { };
         roles.peer.machines = {
           adomas-jatuzis-nixos = { };
-          adomo-pc-nixos = { };
-          adomo-t14 = { };
+          pc = { };
+          t14 = { };
         };
       };
       # Let workstations opt into the clan cache for clan-cli / clan-core builds.
@@ -96,15 +96,15 @@
             host = "10.6.0.6";
             user = "root";
           };
-          adomo-nixos.settings = {
+          asus.settings = {
             host = "10.6.0.7";
             user = "root";
           };
-          adomo-pc-nixos.settings = {
+          pc.settings = {
             host = "10.6.0.5";
             user = "root";
           };
-          adomo-t14.settings = {
+          t14.settings = {
             host = "10.6.0.11";
             user = "root";
           };

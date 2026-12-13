@@ -33,7 +33,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
     `systemd.user.startServices` defaults to `true` in home-manager; `"sd-switch"` is applied as `true` (sd-switch);
     `"legacy"` no longer exists in this home-manager.
   - `home-manager/modules/` — own home-manager modules; `home-manager/cli`, `home-manager/gui`, `home-manager/wm`, `home-manager/work`.
-- `nixos/` — `flake.nixosConfigurations`: `adomo-nixos`, `adomas-jatuzis-nixos`, `adomo-pc-nixos`, `adomo-t14`, `beelink`
+- `nixos/` — `flake.nixosConfigurations`: `asus`, `adomas-jatuzis-nixos`, `pc`, `t14`, `beelink`
   (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `machines/<clan machine name>/` (clan imports `configuration.nix` and picks up `facter.json` itself;
   `filesystems.nix` holds filesystems and swap); `nixos/keys`; `nixos/common-secrets`; `specialArgs = { inherit inputs; }`.
 - `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
@@ -97,7 +97,7 @@ Configuration names come from `home-manager/default.nix` / `nixos/default.nix`. 
 
 ```sh
 nh home switch .#t14            # home-manager; or .#asus-laptop / .#work / .#pc / .#foreign / .#deck / .#adomas@adomo-t14 ...
-nh os switch .#adomo-t14        # NixOS; or .#adomo-nixos / .#adomas-jatuzis-nixos / .#adomo-pc-nixos / .#beelink
+nh os switch .#t14        # NixOS; or .#asus / .#adomas-jatuzis-nixos / .#pc / .#beelink
 nh os test .#<host>             # activate without making boot default (user-run only)
 ```
 

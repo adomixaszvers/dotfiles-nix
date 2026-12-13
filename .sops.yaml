@@ -69,13 +69,13 @@ creation_rules:
           - *adomas
         age:
           - *laptop
-  - path_regex: machines/adomo-pc-nixos/secrets/[^/]+\.yaml$
+  - path_regex: machines/pc/secrets/[^/]+\.yaml$
     key_groups:
       - pgp:
           - *adomas
         age:
           - *pc
-  - path_regex: machines/adomo-t14/secrets/[^/]+\.yaml$
+  - path_regex: machines/t14/secrets/[^/]+\.yaml$
     key_groups:
       - pgp:
           - *adomas

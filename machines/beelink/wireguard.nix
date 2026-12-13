@@ -86,7 +86,7 @@ in
           }
           {
             name = "laptop";
-            publicKey = publicKeyOf "adomo-nixos";
+            publicKey = publicKeyOf "asus";
             presharedKeyFile = sharedPsk "laptop";
             allowedIPs = [ "10.6.0.7/32" ];
           }
@@ -98,7 +98,7 @@ in
           }
           {
             name = "t14";
-            publicKey = publicKeyOf "adomo-t14";
+            publicKey = publicKeyOf "t14";
             presharedKeyFile = sharedPsk "t14";
             allowedIPs = [ "10.6.0.11/32" ];
           }

@@ -1,5 +1,5 @@
 # The WireGuard public key of a clan machine, read from its wireguard-public var.
-#   let publicKey = import ../wireguard-public-key.nix { inherit config lib; }; in publicKey "adomo-t14"
+#   let publicKey = import ../wireguard-public-key.nix { inherit config lib; }; in publicKey "t14"
 { config, lib }:
 machine:
 lib.trim (
