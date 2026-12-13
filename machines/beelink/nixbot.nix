@@ -128,7 +128,7 @@ in
     # allowUnauthenticatedControl = true;
   };
 
-  # TLS comes from the vhost defaults in nixos/nginx.nix. Redirect the old name.
+  # TLS comes from the vhost defaults in nixos/modules/nginx.nix. Redirect the old name.
   services.nginx.virtualHosts."buildbot.bl.beastade.top".locations."/".return =
     "301 https://nixbot.bl.beastade.top$request_uri";
 

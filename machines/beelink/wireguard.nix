@@ -16,7 +16,7 @@ let
     "rycioKompas"
     "steamdeck"
   ];
-  # Clan machines: one preshared key shared with the client (nixos/wireguard-psk.nix).
+  # Clan machines: one preshared key shared with the client (nixos/modules/wireguard-psk.nix).
   sharedPeers = [
     "work"
     "laptop"

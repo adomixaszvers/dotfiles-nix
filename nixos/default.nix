@@ -100,7 +100,7 @@ in
           input = "clan-core";
         };
         roles.default.tags = [ "workstation" ];
-        # beelink also uses it as a real substituter (see beelink/configuration.nix).
+        # beelink also uses it as a real substituter (see machines/beelink/configuration.nix).
         roles.default.machines.beelink = { };
       };
       # Modules every machine uses (workstations and beelink).
@@ -185,7 +185,7 @@ in
         };
       };
     };
-    # machines/<name>/configuration.nix, hardware-configuration.nix and facter.json are picked up by clan.
+    # clan picks up machines/<name>/configuration.nix and facter.json itself.
     machines = {
       # raspberrypi-nixos = nixpkgs.lib.nixosSystem {
       #   inherit specialArgs;
