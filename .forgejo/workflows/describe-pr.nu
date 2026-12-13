@@ -339,13 +339,14 @@ def closure-diffs [base: string, head: string, built: string, eval_memory: files
   | transpose job new
   | each {|r|
       let old = ($old_paths | get --optional $r.job)
-      # Remember the head's closure for the next run, changed or not.
-      ensure-snapshot $head $r.job $r.new | ignore
+      # Remember the head's closure for the next run, changed or not. Key it by
+      # the pushed head: a re-run's local commit has a new id but the same content.
+      ensure-snapshot $built $r.job $r.new | ignore
       if $old == null or $old == $r.new {
         null
       } else {
         let old_ref = (closure-ref $base $r.job $old)
-        let new_ref = (closure-ref $head $r.job $r.new)
+        let new_ref = (closure-ref $built $r.job $r.new)
         if $old_ref == null or $new_ref == null {
           let which = if $old_ref == null { "base" } else { "head" }
           {job: $r.job, ok: false, bumps: [], text: $"the ($which) closure is not available: not in the local store and no snapshot"}
@@ -411,11 +412,21 @@ def per-job-details [diffs: table]: nothing -> string {
   if $blocks == "" { "" } else { $"<details><summary>Per-configuration diffs \(dix\)</summary>\n\n($blocks)</details>" }
 }
 
+# All open pull requests, page by page (the API returns a page at a time).
+def open-prs [api: string]: nothing -> list {
+  mut page = 1
+  mut prs = []
+  loop {
+    let batch = (http get --headers (forgejo-headers) $"($api)/pulls?state=open&limit=50&page=($page)")
+    $prs = ($prs ++ $batch)
+    if ($batch | length) < 50 { break }
+    $page += 1
+  }
+  $prs
+}
+
 def find-open-pr [api: string]: nothing -> string {
-  let open = (
-    http get --headers (forgejo-headers) $"($api)/pulls?state=open"
-    | where {|p| $p.head.ref == $branch and $p.base.ref == "main" }
-  )
+  let open = (open-prs $api | where {|p| $p.head.ref == $branch and $p.base.ref == "main" })
   if ($open | is-empty) { "" } else { $open | first | get number | into string }
 }
 
