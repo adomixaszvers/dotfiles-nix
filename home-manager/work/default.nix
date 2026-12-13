@@ -89,6 +89,7 @@ in
         jmeter
         jq
         keystore-explorer
+        kubectl
         libreoffice-stable
         libsecret
         liquibase
@@ -96,6 +97,7 @@ in
         mercurial
         nemo
         numlockx
+        openshift
         openssl
         playerctl
         pnpm_12
