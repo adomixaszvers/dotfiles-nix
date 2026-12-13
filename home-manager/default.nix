@@ -44,6 +44,12 @@ let
 in
 {
   flake = {
+    # Home-manager modules that NixOS configs (and the work config) import by name.
+    modules.homeManager = {
+      beelink = ./beelink.nix;
+      pi = ./pi.nix;
+      kerberos = ../machines/adomas-jatuzis-nixos/kerberos/home-manager.nix;
+    };
     homeConfigurations = {
       inherit
         work

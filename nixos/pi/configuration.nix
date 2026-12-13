@@ -10,6 +10,7 @@
     ../modules/flakes.nix
     ../modules/nix-registry.nix
     ../modules/gc.nix
+    ../modules/ssh-keys.nix
     # ../modules/pg-upgrade.nix
     ./acme.nix
     ./atuin.nix

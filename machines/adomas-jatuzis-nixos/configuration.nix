@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
+  config,
   pkgs,
   lib,
   inputs,
@@ -232,12 +233,14 @@
           "podman"
           "wireshark"
         ];
-        openssh.authorizedKeys.keyFiles = [
-          ../../keys/laptop.pub
-          ../../keys/juice_ed25519.pub
-          ../../keys/yubikey.pub
-          ../../keys/t14.pub
-        ];
+        openssh.authorizedKeys.keyFiles = builtins.attrValues {
+          inherit (config.custom.sshKeys)
+            # keep-sorted start
+            laptop
+            t14
+            # keep-sorted end
+            ;
+        };
       };
     };
   };

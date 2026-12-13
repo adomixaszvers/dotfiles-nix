@@ -1,7 +1,8 @@
+{ config, ... }:
 {
   programs.ssh.knownHostsFiles = [
     (builtins.path {
-      path = ../../keys/github.pub;
+      path = config.custom.sshKeys.github;
       name = "github-hosts";
     })
   ];

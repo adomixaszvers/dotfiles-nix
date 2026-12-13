@@ -47,7 +47,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   `system.stateVersion` stays in each host.
   Shared NixOS modules live in `nixos/modules/`; every file there is exposed as `flake.nixosModules.<file name>` and hosts import it
   as `inputs.self.nixosModules.<name>` (`inputs` is a specialArg). `wireguard-public-key.nix` provides the option
-  `custom.wireguardPublicKeys` (attribute set: machine name -> WireGuard public key). Among them: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
+  `custom.wireguardPublicKeys` (attribute set: machine name -> WireGuard public key). `ssh-keys.nix` provides `custom.sshKeys.<name>` (the files of `keys/`); home-manager modules that NixOS imports are
+  `inputs.self.modules.homeManager.<name>` (`home-manager/default.nix`). Among them: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
   `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
   `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
   Hardware comes from `machines/<name>/facter.json` (nixos-facter reports, wired by clan; refresh with

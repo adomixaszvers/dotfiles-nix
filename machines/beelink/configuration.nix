@@ -93,17 +93,19 @@
       extraGroups = [
         "wheel"
       ];
-      openssh.authorizedKeys.keyFiles = [
-        ../../keys/laptop.pub
-        ../../keys/juice_ed25519.pub
-        ../../keys/yubikey.pub
-        ../../keys/t14.pub
-      ];
+      openssh.authorizedKeys.keyFiles = builtins.attrValues {
+        inherit (config.custom.sshKeys)
+          # keep-sorted start
+          juice_ed25519
+          laptop
+          t14
+          yubikey
+          # keep-sorted end
+          ;
+      };
     };
     root = {
       hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
-      # Used by `clan machines update`; root can only log in with this key.
-      openssh.authorizedKeys.keyFiles = [ ../../keys/yubikey.pub ];
     };
   };
 

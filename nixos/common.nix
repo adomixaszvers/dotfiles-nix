@@ -27,9 +27,14 @@ in
     "user-password-root"
   ];
 
-  # Root can only log in with this key (PermitRootLogin = prohibit-password);
-  # used by `clan machines update`.
-  users.users.root.openssh.authorizedKeys.keyFiles = [ ../keys/yubikey.pub ];
+  users.users.adomas.openssh.authorizedKeys.keyFiles = builtins.attrValues {
+    inherit (config.custom.sshKeys)
+      # keep-sorted start
+      juice_ed25519
+      yubikey
+      # keep-sorted end
+      ;
+  };
 
   nix = {
     settings = {

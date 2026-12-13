@@ -1,4 +1,8 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  ...
+}:
 {
   sops.secrets."pi/password" = {
     sopsFile = ./secrets/passwords.yaml;
@@ -13,7 +17,7 @@
     # put your own configuration here, for example ssh keys:
     users.root = {
       hashedPasswordFile = config.sops.secrets."root/password".path;
-      openssh.authorizedKeys.keyFiles = [ ../../keys/yubikey.pub ];
+      openssh.authorizedKeys.keyFiles = [ config.custom.sshKeys.yubikey ];
     };
     extraUsers.pi = {
       hashedPasswordFile = config.sops.secrets."pi/password".path;
@@ -25,12 +29,16 @@
         "wheel"
       ];
       shell = pkgs.zsh;
-      openssh.authorizedKeys.keyFiles = [
-        ../../keys/juice_ed25519.pub
-        ../../keys/laptop.pub
-        ../../keys/yubikey.pub
-        ../../keys/t14.pub
-      ];
+      openssh.authorizedKeys.keyFiles = builtins.attrValues {
+        inherit (config.custom.sshKeys)
+          # keep-sorted start
+          juice_ed25519
+          laptop
+          t14
+          yubikey
+          # keep-sorted end
+          ;
+      };
     };
   };
 }

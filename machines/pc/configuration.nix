@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -97,11 +98,7 @@
   };
 
   users.users.adomas = {
-    openssh.authorizedKeys.keyFiles = [
-      ../../keys/juice_ed25519.pub
-      ../../keys/yubikey.pub
-      ../../keys/t14.pub
-    ];
+    openssh.authorizedKeys.keyFiles = [ config.custom.sshKeys.t14 ];
   };
 
   system.stateVersion = "25.05"; # Did you read the comment?
