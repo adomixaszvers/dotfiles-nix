@@ -34,8 +34,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
     `"legacy"` no longer exists in this home-manager.
   - `home-manager/modules/` — own home-manager modules; `home-manager/cli`, `home-manager/gui`, `home-manager/wm`, `home-manager/work`.
 - `nixos/` — `flake.nixosConfigurations`: `adomo-nixos`, `adomas-jatuzis-nixos`, `adomo-pc-nixos`, `adomo-t14`, `beelink`
-  (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `nixos/<host>/` incl. `hardware-configuration.nix`
-  (excluded from statix); `nixos/keys`; `nixos/common-secrets`; `specialArgs = { inherit inputs; }`.
+  (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `machines/<clan machine name>/` (clan imports `configuration.nix` and picks up `facter.json` itself;
+  `filesystems.nix` holds filesystems and swap); `nixos/keys`; `nixos/common-secrets`; `specialArgs = { inherit inputs; }`.
 - `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
   connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
   Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
@@ -46,8 +46,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   Shared NixOS modules next to it: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
   `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
   `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
-  Hardware comes from `nixos/<host>/facter.json` (`hardware.facter.reportPath`, nixos-facter reports; regenerate as root on the host
-  with `nix run nixpkgs#nixos-facter` after hardware changes). Facter does not do filesystems, swap, kvm-* modules, Intel VMD, the
+  Hardware comes from `machines/<name>/facter.json` (nixos-facter reports, wired by clan; refresh with
+  `clan machines update-hardware-config <name>` or `nix run nixpkgs#nixos-facter` as root on the host). Facter does not do filesystems, swap, kvm-* modules, Intel VMD, the
   NVIDIA driver (pc sets `videoDrivers = [ "nvidia" ]` and turns facter's graphics off, its AMD module would force `modesetting`) or
   userspace GPU drivers (`intel-gpu.nix`). There is no nixos-hardware input any more.
 - `vars/` and `sops/` — clan vars (encrypted values, public vars) and registered machines/users; see Secrets.
@@ -63,7 +63,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 - `config.nix` — nixpkgs `config`: `allowUnfreePredicate` allowlist (`# keep-sorted` sorted), `permittedInsecurePackages`,
   `joypixels.acceptLicense`, `vim.ftNix = false`.
 - `installers/` — NixOS installer flakes/configs (not secrets).
-- secrets: `hm-secrets/`, `nixos/keys`, `nixos/common-secrets`, `nixos/**/secrets`, `.sops.yaml`, `hm-secrets/keys.yaml` (see Secrets).
+- secrets: `hm-secrets/`, `nixos/keys`, `nixos/common-secrets`, `machines/**/secrets`, `.sops.yaml`, `hm-secrets/keys.yaml` (see Secrets).
 - `flake.lock`, `repl.nix`, `flakeCompat.nix`, `default.nix`, `shell.nix`, `inputs.nix` — misc.
 - `.stylua.toml`, `.editorconfig`, `.dir-locals.el`, `.gitignore`, `.envrc`, `.sops.yaml`.
 
@@ -139,10 +139,10 @@ markdown indent 2, no hard line breaks.
 - Secrets are `sops-nix`- or clan-vars-encrypted. beelink, the WireGuard keys of work, t14 and the asus laptop, and the
   adomas/root password hashes of the workstations are clan vars (see below); other host secrets are still sops-nix files
   (for example the pi). Recipients in `.sops.yaml` (PGP `C120E76F...`, age keys per host), `sops` + `age` in dev shell.
-- `hm-secrets/keys.yaml`, `nixos/common-secrets/`, `nixos/**/secrets` — encrypted; edit with `sops`, never print/leak key material.
+- `hm-secrets/keys.yaml`, `nixos/common-secrets/`, `machines/**/secrets` — encrypted; edit with `sops`, never print/leak key material.
 - `nixos/keys` — **public** keys (`*.pub`, e.g. `github.pub`, `yubikey.pub`, `harmonia.pub`, `laptop.pub`, `t14.pub`,
   `buildbot.key.pub`, `juice_ed25519.pub`, `work-build-scheduler.pub`); NOT encrypted secrets.
-- `nixos/common-secrets/` and `nixos/**/secrets` are sops-encrypted; `.sops.yaml` `path_regex` per host.
+- `nixos/common-secrets/` and `machines/**/secrets` are sops-encrypted; `.sops.yaml` `path_regex` per host.
 - Never commit decrypted secrets, `.age` keys, or `result*`.
 
 **clan vars** (`vars/`, `sops/`; sops backend)

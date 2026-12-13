@@ -8,15 +8,15 @@
 }:
 {
   imports = [
+    ./filesystems.nix
     # ./bumblebee.nix
     # ./gnome.nix
-    # ../kde.nix
-    ../avahi.nix
-    ../intel-gpu.nix
-    ../xdg-portal.nix
-    ../zfs.nix
+    # ../../nixos/kde.nix
+    ../../nixos/avahi.nix
+    ../../nixos/intel-gpu.nix
+    ../../nixos/xdg-portal.nix
+    ../../nixos/zfs.nix
     ./bumblebee.nix
-    ./hardware-configuration.nix
     # ./remote-build.nix
     # ./static-ip.nix
     ./steam.nix
@@ -24,8 +24,6 @@
     ./wireguard-client.nix
   ];
 
-  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
-  hardware.facter.reportPath = ./facter.json;
   # Bluetooth was never enabled here; remove this line to turn it on for the detected adapter.
   hardware.facter.detected.bluetooth.enable = false;
 
@@ -95,8 +93,8 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../keys/juice_ed25519.pub
-      ../keys/yubikey.pub
+      ../../nixos/keys/juice_ed25519.pub
+      ../../nixos/keys/yubikey.pub
     ];
     extraGroups = [
       "docker"

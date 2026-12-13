@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  identity = import ../../nixos/work/kerberos-identity.nix;
+  identity = import ../../machines/adomas-jatuzis-nixos/kerberos-identity.nix;
 in
 {
   home = {
@@ -8,7 +8,7 @@ in
     file.".k5identity".text = ''
       ${identity.principal} realm=${identity.realm}
     '';
-    # credentials come from the root-owned keytab through gssproxy (see nixos/work/kerberos.nix)
+    # credentials come from the root-owned keytab through gssproxy (see machines/adomas-jatuzis-nixos/kerberos.nix)
     sessionVariables = {
       GSS_MECH_CONFIG = "${pkgs.gssproxy}/etc/gss/mech.d/proxymech.conf";
       GSS_USE_PROXY = "yes";

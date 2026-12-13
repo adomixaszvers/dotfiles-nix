@@ -5,18 +5,16 @@
 
 {
   imports = [
+    ./filesystems.nix
     # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-    ../realtime.nix
-    ../zfs.nix
-    ../steam.nix
-    ../kde.nix
-    ../zerotier-hosts.nix
+    ../../nixos/realtime.nix
+    ../../nixos/zfs.nix
+    ../../nixos/steam.nix
+    ../../nixos/kde.nix
+    ../../nixos/zerotier-hosts.nix
     # ./wireguard-client.nix
   ];
 
-  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
-  hardware.facter.reportPath = ./facter.json;
   # Leave the graphics stack alone: facter's AMD module sets videoDrivers = [ "modesetting" ] (no
   # mkDefault), which drops the NVIDIA driver of this AMD iGPU + NVIDIA dGPU (PRIME sync) machine.
   # The NVIDIA driver is selected by services.xserver.videoDrivers and hardware.nvidia below.
@@ -101,9 +99,9 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../keys/juice_ed25519.pub
-      ../keys/yubikey.pub
-      ../keys/t14.pub
+      ../../nixos/keys/juice_ed25519.pub
+      ../../nixos/keys/yubikey.pub
+      ../../nixos/keys/t14.pub
     ];
   };
 

@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  imports = [ ../wireguard-public.nix ];
+  imports = [ ../../nixos/wireguard-public.nix ];
 
   # Value imported from the old sops file; replace it with
   # `clan vars set adomo-nixos wireguard/private-key`.
@@ -17,7 +17,7 @@
       privateKeyFile = config.clan.core.vars.generators.wireguard.files.private-key.path;
       peers = [
         {
-          publicKey = (import ../wireguard-public-key.nix { inherit config lib; }) "beelink";
+          publicKey = (import ../../nixos/wireguard-public-key.nix { inherit config lib; }) "beelink";
           presharedKeyFile = config.clan.core.vars.generators."wireguard-psk-laptop".files.psk.path;
           endpoint = "192.168.1.150:51820";
           allowedIPs = [ "10.6.0.0/24" ];

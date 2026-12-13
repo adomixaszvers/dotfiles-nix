@@ -11,15 +11,15 @@
 
 {
   imports = [
+    ./filesystems.nix
     # Include the results of the hardware scan.
-    ./hardware-configuration.nix
     ./static-ip.nix
-    ../avahi.nix
-    ../intel-gpu.nix
-    # ../aarch64.nix
-    # ../ld-link.nix
+    ../../nixos/avahi.nix
+    ../../nixos/intel-gpu.nix
+    # ../../nixos/aarch64.nix
+    # ../../nixos/ld-link.nix
     ./acme.nix
-    ../nginx.nix
+    ../../nixos/nginx.nix
     ./searx.nix
     ./adguard.nix
     ./forgejo.nix
@@ -27,14 +27,12 @@
     ./atuin.nix
     ./nixbot.nix
     # ./forgejo-runner.nix
-    ../zerotier-hosts.nix
+    ../../nixos/zerotier-hosts.nix
     ./wireguard.nix
     ./syncthing.nix
     ./home-manager.nix
     ./harmonia.nix
   ];
-  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
-  hardware.facter.reportPath = ./facter.json;
   # A server: no bluetooth stack, although the adapter is detected.
   hardware.facter.detected.bluetooth.enable = false;
 
@@ -98,16 +96,16 @@
         "wheel"
       ];
       openssh.authorizedKeys.keyFiles = [
-        ../keys/laptop.pub
-        ../keys/juice_ed25519.pub
-        ../keys/yubikey.pub
-        ../keys/t14.pub
+        ../../nixos/keys/laptop.pub
+        ../../nixos/keys/juice_ed25519.pub
+        ../../nixos/keys/yubikey.pub
+        ../../nixos/keys/t14.pub
       ];
     };
     root = {
       hashedPasswordFile = config.clan.core.vars.generators.passwords.files.root.path;
       # Used by `clan machines update`; root can only log in with this key.
-      openssh.authorizedKeys.keyFiles = [ ../keys/yubikey.pub ];
+      openssh.authorizedKeys.keyFiles = [ ../../nixos/keys/yubikey.pub ];
     };
   };
 

@@ -18,11 +18,11 @@ let
     "t14"
   ];
   secrets = config.clan.core.vars.generators.wireguard.files;
-  publicKeyOf = import ../wireguard-public-key.nix { inherit config lib; };
+  publicKeyOf = import ../../nixos/wireguard-public-key.nix { inherit config lib; };
   sharedPsk = peer: config.clan.core.vars.generators."wireguard-psk-${peer}".files.psk.path;
 in
 {
-  imports = [ ../wireguard-public.nix ];
+  imports = [ ../../nixos/wireguard-public.nix ];
 
   # Values imported from the old sops files; replace one with
   # `clan vars set beelink <generator>/<file>`.

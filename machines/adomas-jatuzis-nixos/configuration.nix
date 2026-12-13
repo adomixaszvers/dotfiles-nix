@@ -9,17 +9,17 @@
 }:
 {
   imports = [
-    # ../aarch64.nix
-    ../avahi.nix
+    ./filesystems.nix
+    # ../../nixos/aarch64.nix
+    ../../nixos/avahi.nix
     ./btrfs.nix
-    # ../ld-link.nix
-    ../libvirtd.nix
-    ../libreswan.nix
-    ../snx-rs.nix
-    # ../thinkfan.nix
+    # ../../nixos/ld-link.nix
+    ../../nixos/libvirtd.nix
+    ../../nixos/libreswan.nix
+    ../../nixos/snx-rs.nix
+    # ../../nixos/thinkfan.nix
     # ./bitburner.nix
     ./dante.nix
-    ./hardware-configuration.nix
     ./kerberos.nix
     ./ltXkb.nix
     # ./prebuild-configs.nix
@@ -29,17 +29,14 @@
     # ./turbovnc.nix
     # ./unbound.nix
     # ./vnc.nix
-    ../xdg-portal.nix
+    ../../nixos/xdg-portal.nix
     ./wireguard-client.nix
-    ../fprintd.nix
-    ../intel-gpu.nix
+    ../../nixos/fprintd.nix
+    ../../nixos/intel-gpu.nix
     # ./throttled
     # ./tlp.nix
-    ../zerotier-hosts.nix
+    ../../nixos/zerotier-hosts.nix
   ];
-
-  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
-  hardware.facter.reportPath = ./facter.json;
 
   boot = {
     # Use the systemd-boot EFI boot loader.
@@ -239,10 +236,10 @@
           "wireshark"
         ];
         openssh.authorizedKeys.keyFiles = [
-          ../keys/laptop.pub
-          ../keys/juice_ed25519.pub
-          ../keys/yubikey.pub
-          ../keys/t14.pub
+          ../../nixos/keys/laptop.pub
+          ../../nixos/keys/juice_ed25519.pub
+          ../../nixos/keys/yubikey.pub
+          ../../nixos/keys/t14.pub
         ];
       };
     };

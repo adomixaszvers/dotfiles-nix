@@ -14,7 +14,7 @@ in
 {
   imports = [
     inputs.nixbot.nixosModules.nixbot
-    ../github-hosts.nix
+    ../../nixos/github-hosts.nix
   ];
 
   # Value imported from the old sops-nix file; replace it with `clan vars set beelink <generator>/<file>`.

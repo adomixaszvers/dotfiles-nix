@@ -6,7 +6,7 @@
   ...
 }:
 let
-  identity = import ../../nixos/work/kerberos-identity.nix;
+  identity = import ../../machines/adomas-jatuzis-nixos/kerberos-identity.nix;
 in
 {
   imports = [

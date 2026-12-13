@@ -11,7 +11,7 @@
       NAMESILO_POLLING_INTERVAL=120
       NAMESILO_TTL=3600
     '';
-    secrets."acme/namesiloApiKey".sopsFile = ../common-secrets/acme.yaml;
+    secrets."acme/namesiloApiKey".sopsFile = ../../nixos/common-secrets/acme.yaml;
   };
   security.acme = {
     acceptTerms = true;

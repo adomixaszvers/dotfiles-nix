@@ -4,7 +4,7 @@
     secrets =
       let
         secretConf = {
-          sopsFile = ../common-secrets/wifi.yaml;
+          sopsFile = ../../nixos/common-secrets/wifi.yaml;
         };
       in
       {

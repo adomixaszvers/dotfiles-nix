@@ -9,25 +9,22 @@
 }:
 {
   imports = [
-    ../avahi.nix
-    ../fprintd.nix
-    ../libvirtd.nix
-    ../libreswan.nix
-    ../realtime.nix
-    ../zfs.nix
-    ../xdg-portal.nix
-    # ../thinkfan.nix
-    ./hardware-configuration.nix
+    ./filesystems.nix
+    ../../nixos/avahi.nix
+    ../../nixos/fprintd.nix
+    ../../nixos/libvirtd.nix
+    ../../nixos/libreswan.nix
+    ../../nixos/realtime.nix
+    ../../nixos/zfs.nix
+    ../../nixos/xdg-portal.nix
+    # ../../nixos/thinkfan.nix
     # ./powermanagement.nix
-    ../steam.nix
+    ../../nixos/steam.nix
     ./wifi.nix
     ./wireguard-client.nix
-    # ../kde.nix
-    ../zerotier-hosts.nix
+    # ../../nixos/kde.nix
+    ../../nixos/zerotier-hosts.nix
   ];
-
-  # Detected by nixos-facter (facter.json, see AGENTS.md): drivers, firmware, microcode, ...
-  hardware.facter.reportPath = ./facter.json;
 
   boot = {
     tmp.cleanOnBoot = true;
@@ -88,8 +85,8 @@
 
   users.users.adomas = {
     openssh.authorizedKeys.keyFiles = [
-      ../keys/juice_ed25519.pub
-      ../keys/yubikey.pub
+      ../../nixos/keys/juice_ed25519.pub
+      ../../nixos/keys/yubikey.pub
     ];
     extraGroups = [
       "docker"
