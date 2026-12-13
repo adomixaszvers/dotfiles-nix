@@ -13,18 +13,7 @@ keys:
   - &laptophm age14m9cxe9vtt87dwm3u37cy50vk5yla7tcvsruez24v05yr5yuhvksvpjunw
   - &beelinkhm age1tr5hgpkptqx8klahzryq749l3tkyp2gwjc4s9uzfjwfj2l80fpjqvcsps9
 creation_rules:
-  - path_regex: nixos/common-secrets/atuin\.yaml$
-    key_groups:
-      - pgp:
-          - *adomas
-        age:
-          - *laptop
-          - *pc
-          - *pi
-          - *t14
-          - *work
-          - *beelink
-  - path_regex: nixos/common-secrets/acme\.yaml$
+  - path_regex: secrets/acme\.yaml$
     key_groups:
       - pgp:
           - *adomas
@@ -32,14 +21,14 @@ creation_rules:
           - *pi
           - *work
           - *beelink
-  - path_regex: nixos/common-secrets/buildbot/work\.yaml$
+  - path_regex: secrets/buildbot/work\.yaml$
     key_groups:
       - pgp:
           - *adomas
         age:
           - *pi
           - *work
-  - path_regex: nixos/common-secrets/wireguard/pc\.yaml$
+  - path_regex: secrets/wireguard/pc\.yaml$
     key_groups:
       - pgp:
           - *adomas
@@ -47,7 +36,7 @@ creation_rules:
           - *pc
           - *pi
           - *beelink
-  - path_regex: nixos/common-secrets/wifi\.yaml$
+  - path_regex: secrets/wifi\.yaml$
     key_groups:
       - pgp:
           - *adomas
@@ -56,37 +45,19 @@ creation_rules:
           - *work
           - *laptop
           - *beelink
-  - path_regex: nixos/common-secrets/vpnc\.conf$
+  - path_regex: secrets/vpnc\.conf$
     key_groups:
       - pgp:
           - *adomas
         age:
           - *pi
           - *t14
-  - path_regex: nixos/home/secrets/[^/]+\.yaml$
-    key_groups:
-      - pgp:
-          - *adomas
-        age:
-          - *laptop
   - path_regex: machines/pc/secrets/[^/]+\.yaml$
     key_groups:
       - pgp:
           - *adomas
         age:
           - *pc
-  - path_regex: machines/t14/secrets/[^/]+\.yaml$
-    key_groups:
-      - pgp:
-          - *adomas
-        age:
-          - *t14
-  - path_regex: machines/adomas-jatuzis-nixos/secrets/[^/]+\.yaml$
-    key_groups:
-      - pgp:
-          - *adomas
-        age:
-          - *work
   - path_regex: nixos/pi/secrets/[^/]+\.(yaml|env)$
     key_groups:
       - pgp:

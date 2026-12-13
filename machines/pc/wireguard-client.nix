@@ -1,7 +1,7 @@
 { config, ... }:
 {
   sops.secrets = {
-    "wireguard/presharedKeys/pc".sopsFile = ../../nixos/common-secrets/wireguard/pc.yaml;
+    "wireguard/presharedKeys/pc".sopsFile = ../../secrets/wireguard/pc.yaml;
     "wireguard/privateKey".sopsFile = ./secrets/wireguard.yaml;
   };
   networking.wg-quick = {
