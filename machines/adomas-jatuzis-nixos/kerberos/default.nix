@@ -74,7 +74,9 @@ in
   # which acquires root's credentials from the keytab when no ccache exists.
   environment = {
     systemPackages = [ pkgs.keyutils ];
-    etc."request-key.conf".text = ''
+    # request-key.d, not request-key.conf: the NFS module owns that file when it
+    # is enabled, and request-key reads both (the best match wins).
+    etc."request-key.d/insoft.conf".text = ''
       create cifs.spnego * * ${lib.getBin pkgs.cifs-utils}/bin/cifs.upcall --keytab=${identity.keytab} %k
       create dns_resolver * * ${lib.getBin pkgs.keyutils}/bin/key.dns_resolver %k
     '';

@@ -3,11 +3,10 @@
   lib,
   myPkgs,
   config,
-  inputs,
   ...
 }:
 let
-  inherit (config.custom.kerberos) identity;
+  identity = import ../../machines/adomas-jatuzis-nixos/kerberos/identity.nix;
 in
 {
   imports = [
@@ -16,7 +15,7 @@ in
     ../wm/niri
     ../wm/xmonad
     ../wm/xinitrc.nix
-    inputs.self.modules.homeManager.kerberos
+    ../../machines/adomas-jatuzis-nixos/kerberos/home-manager.nix
     ./opencode
     # ./legacy.nix
   ];
