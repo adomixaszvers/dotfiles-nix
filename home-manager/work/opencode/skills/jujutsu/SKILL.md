@@ -62,13 +62,17 @@ repo (no `.jj/`), use git.
 ## Agent / non-interactive rules (IMPORTANT)
 
 - **Never open an editor.** Always pass `-m/--message`. `jj describe` without
-  `-m` opens `$EDITOR`. No `--editor`.
+  `-m` opens `$EDITOR`. No `--editor`. Some setups preset `JJ_EDITOR=true`; there
+  a forgotten `-m` does not hang, it silently leaves the description unchanged,
+  so still always pass `-m` and check the result with `jj st`.
 - **Avoid interactive/TUI commands:** no `-i/--interactive`, no `jj diffedit`,
   no `jj arrange`, no `jj resolve` (TUI; edit files instead), no `jj commit
   -i`. `jj split <filesets> -m`, `jj squash [filesets]`, `jj restore <paths>`
   are non-interactive.
-- **Disable pager & color:** prefix `jj --no-pager --color=never` (or
-  `JJ_PAGER=cat`, `--color=never`; pager only on TTYs anyway).
+- **Disable pager & color:** prefix `jj --no-pager --color=never` (pager only
+  on TTYs anyway). Some setups already do this through `JJ_CONFIG` (an extra
+  config file with `ui.paginate = "never"`, `ui.color = "never"`); the flags
+  are then redundant but harmless.
 - **Check state before & after:** `jj st`, then `jj diff` / `jj diff -r <rev>`.
 - **Commit style, pick one:** `jj commit -m "msg"` (commit + fresh `@` on
   top; accepts filesets) OR `jj describe -m "msg"` then `jj new`. Recommended
