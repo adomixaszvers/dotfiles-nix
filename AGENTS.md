@@ -159,5 +159,13 @@ markdown indent 2, no hard line breaks.
 
 - `.github/workflows/flake-check.yml`: `nix-instantiate --parse` every `.nix`, then `nix flake check`
   (extra substituters: `nix-community`, `adomixaszvers`, `cache.nixos-cuda` cachix).
-- `.forgejo/workflows/flake-updates.yaml`: weekly `nix flake update --commit-lock-file`, opens PR (`create-pr.sh`).
+- `.forgejo/workflows/flake-updates.yaml`: weekly `nix flake update --commit-lock-file`, opens PR (`create-pr.sh`), then
+  `describe-pr.nu` (Nushell, `nix-shell` shebang with nix-eval-jobs and dix) writes the PR description: moved inputs with upstream
+  commits, and (after nixbot succeeds) the package bumps per configuration, compared with dix on the local store. Test it with
+  `./.forgejo/workflows/describe-pr.nu --dry-run --api-url … --repository … --base-rev … --head-rev …` (`--help` lists the flags;
+  only the tokens are environment variables). It runs on beelink (four slow cores, shared with forgejo and nixbot), so CPU is what
+  matters: the store paths come from nixbot's API (`/api/repos/gitea/<owner>/<repo>/builds?commit=…`, what it built, no evaluation;
+  nix-eval-jobs with one worker is only the fallback for a commit nixbot never built), dix snapshots of the closures are remembered per
+  revision in `~/.cache/describe-pr` (a base closure that was garbage collected is still diffed from its snapshot), and nothing queries
+  the cache. A re-run on an unchanged lock update recognises the pushed PR head by nixbot's tree hash and exits (`--force` redoes it).
 - nixbot builds `nixbotJobs` (`nixbot.toml`); `.github/dependabot.yaml`.
