@@ -39,8 +39,9 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 - `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
   connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
   Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
-  sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix`, the `workstation` tag: users, openssh,
-  flatpak, graphics, pipewire, yubikey, syncthing). The `user-adomas` and `user-root` instances (clan `users` service,
+  sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix` (plain, usable during installation) +
+  `nixos/workstation.nix` (clan bits), the `workstation` tag: users, openssh, flatpak, graphics, pipewire, yubikey, syncthing).
+  The `user-adomas` and `user-root` instances (clan `users` service,
   same tag) create the accounts' password vars (`user-password-*`, imported from the old sops files).
   Shared modules used by 3+ machines are imported by clan tag: add the tag in `inventory.machines` (`sharedModuleTags` in
   `nixos/default.nix`), no import in the host.

@@ -113,7 +113,7 @@ in
         roles.default.extraModules = [ ./base.nix ];
       };
       # Accounts of the workstations: clan creates the users and their password vars.
-      # The password hashes are imported (not generated), see custom.importedVars in common.nix.
+      # The password hashes are imported (not generated), see custom.importedVars in workstation.nix.
       user-adomas = {
         module = {
           name = "users";
@@ -130,14 +130,18 @@ in
         roles.default.tags = [ "workstation" ];
         roles.default.settings.user = "root";
       };
-      # Settings shared by every NetworkManager workstation.
+      # Settings shared by every NetworkManager workstation: common.nix is a plain
+      # NixOS module, workstation.nix adds the clan-specific bits.
       workstation-common = {
         module = {
           name = "importer";
           input = "clan-core";
         };
         roles.default.tags = [ "workstation" ];
-        roles.default.extraModules = [ ./common.nix ];
+        roles.default.extraModules = [
+          ./common.nix
+          ./workstation.nix
+        ];
       };
       # How `clan machines update` / `clan ssh` reach machines over the internet.
       internet = {

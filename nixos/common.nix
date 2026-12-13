@@ -2,40 +2,9 @@
   config,
   pkgs,
   lib,
-  inputs,
   ...
 }:
-let
-  # Public key of beelink's harmonia cache, derived from its signing key.
-  harmoniaPublicKey = lib.trim (
-    builtins.readFile (
-      config.clan.core.settings.directory + "/vars/per-machine/beelink/harmonia-public/public-key/value"
-    )
-  );
-in
 {
-  imports = [
-    inputs.self.nixosModules.pipewire
-    inputs.self.nixosModules.syncthing
-    inputs.self.nixosModules.yubikey
-  ];
-
-  # The password hashes come from the clan users instances (user-adomas, user-root in
-  # default.nix); they were imported from the old sops files, never generated.
-  custom.importedVars = [
-    "user-password-adomas"
-    "user-password-root"
-  ];
-
-  users.users.adomas.openssh.authorizedKeys.keyFiles = builtins.attrValues {
-    inherit (config.custom.sshKeys)
-      # keep-sorted start
-      juice_ed25519
-      yubikey
-      # keep-sorted end
-      ;
-  };
-
   nix = {
     settings = {
       keep-outputs = true;
@@ -49,7 +18,7 @@ in
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         "adomixaszvers.cachix.org-1:r3/lrlbDE7o/Vjk/muEU2iLIiCEZMbC09ZqiwAs64so="
-        harmoniaPublicKey
+        "cache.bl.beastade.top:OTIZaJes4OQCs0HBX+nQtDFQpBadQQpS81f358hQPRE="
       ];
       auto-optimise-store = true;
     };
@@ -119,7 +88,7 @@ in
 
   networking = {
     # enableIPv6 = lib.mkDefault false;
-    # clan-core defaults to networkd; hosts managed by NetworkManager must not run both.
+    # NetworkManager and networkd must not manage interfaces at the same time.
     useNetworkd = lib.mkIf config.networking.networkmanager.enable false;
     networkmanager = {
       enable = lib.mkDefault true;
