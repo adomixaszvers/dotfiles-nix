@@ -1,5 +1,5 @@
 # Single source of truth for the work Kerberos identity.
-# Plain attrset (not a module) so both NixOS and home-manager configs can import it.
+# Plain attrset (not a module) shared by default.nix (NixOS) and home-manager.nix (home-manager, `nh home switch .#work`).
 let
   user = "adomas.jatuzis";
   realm = "X.INSOFT.LT";

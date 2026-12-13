@@ -6,7 +6,7 @@
   ...
 }:
 let
-  identity = import ../../machines/adomas-jatuzis-nixos/kerberos-identity.nix;
+  identity = import ../../machines/adomas-jatuzis-nixos/kerberos/identity.nix;
 in
 {
   imports = [
@@ -15,7 +15,7 @@ in
     ../wm/niri
     ../wm/xmonad
     ../wm/xinitrc.nix
-    ./kerberos.nix
+    ../../machines/adomas-jatuzis-nixos/kerberos/home-manager.nix
     ./opencode
     # ./legacy.nix
   ];

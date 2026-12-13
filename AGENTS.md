@@ -42,7 +42,9 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix`, the `workstation` tag: users, openssh,
   flatpak, graphics, pipewire, yubikey, syncthing). The `user-adomas` and `user-root` instances (clan `users` service,
   same tag) create the accounts' password vars (`user-password-*`, imported from the old sops files).
-  `nixos/modules/zfs.nix` is imported by the ZFS hosts (asus, pc, t14). `system.stateVersion` stays in each host.
+  Shared modules used by 3+ machines are imported by clan tag: add the tag in `inventory.machines` (`sharedModuleTags` in
+  `nixos/default.nix`), no import in the host.
+  `system.stateVersion` stays in each host.
   Shared NixOS modules live in `nixos/modules/`; every file there is exposed as `flake.nixosModules.<file name>` and hosts import it
   as `inputs.self.nixosModules.<name>` (`inputs` is a specialArg). `wireguard-public-key.nix` provides the option
   `custom.wireguardPublicKeys` (attribute set: machine name -> WireGuard public key). Among them: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
@@ -64,10 +66,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
   `nixbot.toml`: `attribute = "nixbotJobs"`, `flake_dir = "."`, `lock_file = "./flake.lock"`.
 - `config.nix` — nixpkgs `config`: `allowUnfreePredicate` allowlist (`# keep-sorted` sorted), `permittedInsecurePackages`,
   `joypixels.acceptLicense`, `vim.ftNix = false`.
-- `installers/` — NixOS installer flake (`iso-minimal`, `iso-plasma6`; not secrets). A separate flake whose inputs follow the
-  parent; it is deliberately not part of the root flake outputs, `nixbotJobs` or `nix flake check`, because evaluating it makes nix
-  copy the nixpkgs input to the store again on every evaluation. Evaluate it only on purpose (`nix eval ./installers#nixosConfigurations`),
-  and never commit `installers/flake.lock` (it is gitignored). Its imports of `nixos/modules/*.nix` are by path.
+- `installers/` — separate NixOS installer flake, deliberately outside `nixbotJobs` and `nix flake check` (evaluating it re-copies
+  nixpkgs to the store each time); evaluate on purpose only, and never commit its `flake.lock` (gitignored).
 - secrets: `hm-secrets/`, `keys/`, `secrets/`, `machines/**/secrets`, `.sops.yaml`, `hm-secrets/keys.yaml` (see Secrets).
 - `flake.lock`, `repl.nix`, `flakeCompat.nix`, `default.nix`, `shell.nix`, `inputs.nix` — misc.
 - `.stylua.toml`, `.editorconfig`, `.dir-locals.el`, `.gitignore`, `.envrc`, `.sops.yaml`.

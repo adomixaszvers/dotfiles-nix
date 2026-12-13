@@ -5,7 +5,7 @@
   ...
 }:
 let
-  identity = import ./kerberos-identity.nix;
+  identity = import ./identity.nix;
   # the nixpkgs build hardcodes the default socket path inside the store
   inherit (identity) socket;
   # this line prevents hanging on network split
@@ -33,7 +33,7 @@ in
         default_realm = identity.realm;
         default_ccache_name = "KEYRING:persistent:%{uid}";
       };
-      realms.${identity.realm}.pkinit_anchors = "FILE:${./insoft-ca.crt}";
+      realms.${identity.realm}.pkinit_anchors = "FILE:${../insoft-ca.crt}";
     };
   };
 

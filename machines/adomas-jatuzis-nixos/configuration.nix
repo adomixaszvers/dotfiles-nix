@@ -20,7 +20,7 @@
     # inputs.self.nixosModules.thinkfan
     # ./bitburner.nix
     ./dante.nix
-    ./kerberos.nix
+    ./kerberos
     ./ltXkb.nix
     # ./prebuild-configs.nix
     # ./remote-build.nix
