@@ -136,18 +136,47 @@ in
           inputs.self.nixosModules.workstation
         ];
       };
-      # How `clan machines update` / `clan ssh` reach machines over the internet.
+      # How `clan machines update` / `clan ssh` reach machines: try the LAN first
+      # (only reachable at home), then fall back to WireGuard (reachable anywhere).
+      # Every internet instance has the same priority, so clan tries the peers in
+      # the order of their export key: the instance name decides ("internet" sorts
+      # before "wireguard-fallback"; check with `clan network list`).
       internet = {
         module = {
           name = "internet";
           input = "clan-core";
         };
         roles.default.machines = {
-          # beelink by name: AdGuard on beelink answers 192.168.1.150 on the LAN and 10.6.0.1
-          # over WireGuard (beelink/adguard.nix); the others use their stable WireGuard
-          # (10.6.0.0/24) address.
+          adomas-jatuzis-nixos.settings = {
+            host = "192.168.33.105";
+            user = "root";
+          };
+          asus.settings = {
+            host = "192.168.1.105";
+            user = "root";
+          };
           beelink.settings = {
-            host = "bl.beastade.top";
+            host = "192.168.1.150";
+            user = "root";
+          };
+          pc.settings = {
+            host = "192.168.1.108";
+            user = "root";
+          };
+          t14.settings = {
+            host = "192.168.1.184";
+            user = "root";
+          };
+        };
+      };
+      wireguard-fallback = {
+        module = {
+          name = "internet";
+          input = "clan-core";
+        };
+        roles.default.machines = {
+          beelink.settings = {
+            host = "10.6.0.1";
             user = "root";
           };
           adomas-jatuzis-nixos.settings = {
@@ -166,19 +195,6 @@ in
             host = "10.6.0.11";
             user = "root";
           };
-        };
-      };
-      # Fallback route to beelink by address over the WireGuard hub, for when the name above
-      # does not resolve. clan tries networks of equal priority by their export key, so the
-      # instance name has to sort after "internet" (check with `clan network list`).
-      wireguard-fallback = {
-        module = {
-          name = "internet";
-          input = "clan-core";
-        };
-        roles.default.machines.beelink.settings = {
-          host = "10.6.0.1";
-          user = "root";
         };
       };
     };
