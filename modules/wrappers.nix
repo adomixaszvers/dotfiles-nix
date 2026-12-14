@@ -22,22 +22,4 @@
         };
       };
     };
-  flake.wrappers = {
-
-    neovim = {
-      imports = [
-        ./neovim/default.nix
-        ./neovim/general.nix
-        ./neovim/extra.nix
-        ./neovim/treesitter-full.nix
-      ];
-    };
-    neovim-nix = {
-      imports = [
-        ./neovim/default.nix
-        ./neovim/general.nix
-        ./neovim/treesitter-small.nix
-      ];
-    };
-  };
 }

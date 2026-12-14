@@ -32,7 +32,7 @@ let
             };
           }
           inputs.nix-index-database.homeModules.nix-index
-          inputs.sops-nix.homeManagerModules.sops
+          self.homeModules.sops
           configuration
         ];
         extraSpecialArgs = {

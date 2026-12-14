@@ -18,7 +18,7 @@
         inputs.self.nixosModules.ssh-keys
         inputs.self.nixosModules.wireguard-psk
         inputs.self.nixosModules.wireguard-public-key
-        inputs.sops-nix.nixosModules.sops
+        inputs.self.nixosModules.sops
       ];
 
       # One nixpkgs instance for all machines; its config (unfree allowlist, ...) is in ../config.nix.

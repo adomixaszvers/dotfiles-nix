@@ -1,4 +1,7 @@
 { inputs, ... }:
+let
+  inherit (inputs) nixpkgs sops-nix;
+in
 {
   flake.homeModules.nix-registry =
     { config, ... }:
@@ -8,7 +11,7 @@
           type = "git";
           url = "file://${config.home.homeDirectory}/.config/nixpkgs";
         };
-        nixpkgs.flake = inputs.nixpkgs;
+        nixpkgs.flake = nixpkgs;
         master.to = {
           type = "github";
           owner = "NixOS";
@@ -16,4 +19,16 @@
         };
       };
     };
+  flake.nixosModules.nix-registry = {
+    nix = {
+      settings.nix-path = [
+        "nixpkgs=${nixpkgs}"
+        "sops-nix=${sops-nix}"
+      ];
+      registry = {
+        nixpkgs.flake = nixpkgs;
+        sops-nix.flake = sops-nix;
+      };
+    };
+  };
 }

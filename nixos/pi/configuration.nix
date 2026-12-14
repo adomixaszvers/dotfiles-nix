@@ -21,7 +21,7 @@
     ./zsh.nix
     ./dante.nix
     # inputs.nixos-hardware.nixosModules.raspberry-pi-4
-    inputs.sops-nix.nixosModules.sops
+    inputs.self.nixosModules.sops
   ];
 
   nixpkgs = {

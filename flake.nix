@@ -80,9 +80,6 @@
         treefmt.flakeModule
         clan-core.flakeModules.default
         inputs.home-manager.flakeModules.home-manager
-        ./wrappers
-        ./pkgs
-        ./devshells.nix
         (inputs.import-tree ./modules)
         ./nixbotJobs.nix
       ];
