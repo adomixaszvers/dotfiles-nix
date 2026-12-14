@@ -160,10 +160,6 @@ in
           input = "clan-core";
         };
         roles.default.machines = {
-          adomas-jatuzis-nixos.settings = {
-            host = "192.168.33.105";
-            user = "root";
-          };
           asus.settings = {
             host = "192.168.1.105";
             user = "root";
