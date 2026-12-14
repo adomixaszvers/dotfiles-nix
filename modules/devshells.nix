@@ -3,7 +3,6 @@
     {
       pkgs,
       inputs',
-      config,
       lib,
       self',
       ...
@@ -16,7 +15,7 @@
           inputs'.clan-core.packages.clan-cli
           pkgs.sops
           pkgs.age
-          config.treefmt.build.wrapper
+          self'.formatter
         ];
         # clan commits the vars/secrets files it generates; in a jj checkout that
         # moves git HEAD off jj's working-copy parent. With CLAN_NO_COMMIT clan only

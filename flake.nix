@@ -11,7 +11,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         sops-nix.follows = "sops-nix";
-        treefmt-nix.follows = "treefmt";
       };
     };
     flake-compat.url = "github:edolstra/flake-compat";
@@ -58,17 +57,12 @@
         flake-parts.follows = "flake-parts";
       };
     };
-    treefmt = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   outputs =
     {
       clan-core,
       nixpkgs,
       flake-parts,
-      treefmt,
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -77,7 +71,6 @@
         # "aarch64-linux"
       ];
       imports = [
-        treefmt.flakeModule
         clan-core.flakeModules.default
         inputs.home-manager.flakeModules.home-manager
         (inputs.import-tree ./modules)
@@ -97,30 +90,6 @@
             };
           };
           nixbotJobs = lib.mapAttrs' (name: lib.nameValuePair "check-${name}") self'.checks;
-          treefmt = {
-            programs = {
-              keep-sorted.enable = true;
-              nixfmt.enable = true;
-              statix = {
-                enable = true;
-                excludes = [ "hardware-configuration.nix" ];
-              };
-              stylua = {
-                enable = true;
-                settings = {
-                  # like in https://github.com/neovim/neovim/blob/5d3df1c41afec9e0dd4609ae3dfbccbf3ccd3241/.stylua.toml
-                  column_width = 100;
-                  line_endings = "Unix";
-                  indent_type = "Spaces";
-                  indent_width = 2;
-                  quote_style = "AutoPreferSingle";
-                  call_parentheses = "Input";
-                };
-              };
-              deadnix.enable = true;
-              shellcheck.enable = true;
-            };
-          };
         };
     };
 }

@@ -100,9 +100,7 @@
           "sops-nix"
         ],
         "systems": "systems",
-        "treefmt-nix": [
-          "treefmt"
-        ]
+        "treefmt-nix": "treefmt-nix"
       },
       "locked": {
         "lastModified": 1797074445,
@@ -490,8 +488,7 @@
         "nixbot": "nixbot",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
-        "stylix": "stylix",
-        "treefmt": "treefmt"
+        "stylix": "stylix"
       }
     },
     "sops-nix": {
@@ -661,9 +658,10 @@
         "type": "github"
       }
     },
-    "treefmt": {
+    "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
+          "clan-core",
           "nixpkgs"
         ]
       },

@@ -7,8 +7,7 @@ Flake description: `My dotfiles`. Systems: `x86_64-linux` only. Built with `flak
 nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 
 - Flake outputs are wired in `flake.nix`, which imports:
-  `treefmt.flakeModule`, `clan-core.flakeModules.default`, `inputs.home-manager.flakeModules.home-manager`,
-  `(inputs.import-tree ./modules)`.
+  `clan-core.flakeModules.default`, `inputs.home-manager.flakeModules.home-manager`, `(inputs.import-tree ./modules)`.
 - Everything under `modules/` is a flake-parts module (the dendritic pattern): a file sets its outputs
   under `flake.*` (or `perSystem.*`), and import-tree imports every `.nix` file below `modules/`.
   `_`-prefixed files and directories are skipped, so they can hold plain modules or assets.
@@ -22,7 +21,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 
 ## Repository layout
 
-- `flake.nix` — flake inputs/outputs; treefmt (`nixfmt`, `statix`, `deadnix`, `keep-sorted`, `stylua`, `shellcheck`).
+- `flake.nix` — flake inputs/outputs. The formatter (`nixfmt`, `statix`, `deadnix`, `keep-sorted`, `stylua`,
+  `shellcheck`) is `pkgs.treefmt.withConfig` in `modules/treefmt.nix`.
 - `modules/` — the dendritic root, imported by import-tree:
   - `modules/features/` — home-manager features, one flake-parts module per file defining `flake.homeModules.<name>`
     (`cli/`, `gui/`, `wm/`, `common.nix`, `nixbotJobs.nix`, ...).
@@ -34,6 +34,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
     a multi-file package is a directory with `default.nix` as the module. `myPkgs` in home-manager is `self'.packages`.
   - `modules/shared/` — concerns shared by home-manager and NixOS (`gc`, `nix-registry`, `sops`), each defining both
     `flake.homeModules.<name>` and `flake.nixosModules.<name>`.
+  - `modules/treefmt.nix` — the formatter (`pkgs.treefmt.withConfig`) and `checks.treefmt`; the dev shell uses
+    `self'.formatter`.
 - `nixos/` — what is still host-level plain NixOS: `common.nix` (plain module, usable during installation) and
   `pi/` (legacy non-clan config, not in `flake.nixosConfigurations`).
 - `machines/<clan machine name>/` — per-host configuration (clan imports `configuration.nix` and picks up
