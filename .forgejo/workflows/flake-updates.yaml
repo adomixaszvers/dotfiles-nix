@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 2 * * 5'  # At 02:00 on Friday
   workflow_dispatch:
+    inputs:
+      overrides:
+        description: 'Input overrides, whitespace-separated name=flake-url pairs (e.g. nixpkgs=github:NixOS/nixpkgs/nixos-unstable)'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   update:
@@ -11,7 +17,15 @@ jobs:
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
     - name: update flake
-      run: nix flake update --commit-lock-file --option access-tokens github.com=${{ secrets.UPDATES_TOKEN }}
+      shell: bash
+      env:
+        OVERRIDES: ${{ inputs.overrides }}
+      run: |
+        args=()
+        for override in $OVERRIDES; do
+          args+=(--override-input "${override%%=*}" "${override#*=}")
+        done
+        nix flake update --commit-lock-file "${args[@]}" --option access-tokens github.com=${{ secrets.UPDATES_TOKEN }}
     - name: Create Pull Request
       run: bash ./.forgejo/workflows/create-pr.sh
       env:
