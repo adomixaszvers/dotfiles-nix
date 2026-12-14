@@ -11,11 +11,13 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
+          # keep-sorted start
           cli
-          stylix
           firefox
           fonts
           kitty
+          stylix
+          # keep-sorted end
           ;
       };
       fonts.fontconfig.enable = true;

@@ -14,8 +14,10 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
-          picom
+          # keep-sorted start
           dunst
+          picom
+          # keep-sorted end
           ;
       };
       stylix.targets.i3.enable = true;

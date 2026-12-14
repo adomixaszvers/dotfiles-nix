@@ -4,10 +4,12 @@ let
     hs:
     builtins.attrValues {
       inherit (hs)
+        # keep-sorted start
+        hostname
         xmonad
         xmonad-contrib
-        hostname
         xmonad-dbus
+        # keep-sorted end
         ;
     };
 in
@@ -53,7 +55,14 @@ in
       '';
     in
     {
-      imports = builtins.attrValues { inherit (self.homeModules) polybar dunst; };
+      imports = builtins.attrValues {
+        inherit (self.homeModules)
+          # keep-sorted start
+          dunst
+          polybar
+          # keep-sorted end
+          ;
+      };
       home.packages = [
         # keep-sorted start
         pkgs.pamixer

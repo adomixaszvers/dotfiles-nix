@@ -4,31 +4,35 @@
     general = {
       data = builtins.attrValues {
         inherit (pkgs.vimPlugins)
-          vim-commentary
+          # keep-sorted start
           conform-nvim
-          vim-fugitive
           fzf-lua
           gitsigns-nvim
           lazydev-nvim
           nvim-sops
+          vim-commentary
+          vim-fugitive
           # rainbow-delimiters-nvim
           vim-repeat
+          vim-sneak
           vim-suda
           vim-surround
-          vim-sneak
           vim-unimpaired
           vim-vinegar
           which-key-nvim
           yuck-vim
+          # keep-sorted end
           ;
       };
       runtimePkgs = builtins.attrValues {
         inherit (pkgs)
+          # keep-sorted start
+          deadnix
           nixfmt
           ripgrep
-          deadnix
           statix
           stylua
+          # keep-sorted end
           ;
       };
     };
@@ -36,17 +40,21 @@
       lazy = true;
       data = builtins.attrValues {
         inherit (pkgs.vimPlugins)
-          lualine-nvim
+          # keep-sorted start
           fidget-nvim
+          lualine-nvim
           nvim-web-devicons
+          # keep-sorted end
           ;
       };
     };
     themer = {
       data = builtins.attrValues {
         inherit (pkgs.vimPlugins)
+          # keep-sorted start
           catppuccin-nvim
           vim-colors-solarized
+          # keep-sorted end
           ;
       };
     };

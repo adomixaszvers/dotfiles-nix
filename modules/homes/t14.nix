@@ -9,6 +9,7 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
+          # keep-sorted start
           common
           # ./wm/xsession-common
           # ./wm/xmonad
@@ -16,6 +17,7 @@
           niri
           opencode
           # ./gui/lutris
+          # keep-sorted end
           ;
       };
       # imports = [ ./common.nix ];

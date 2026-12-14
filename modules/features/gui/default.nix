@@ -11,6 +11,7 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
+          # keep-sorted start
           alacritty
           brave
           doom-emacs
@@ -19,6 +20,7 @@
           # ghostty
           kitty
           stylix
+          # keep-sorted end
           ;
       };
       home = {

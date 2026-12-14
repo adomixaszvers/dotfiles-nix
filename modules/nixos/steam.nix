@@ -13,15 +13,17 @@
               pkgs:
               builtins.attrValues {
                 inherit (pkgs)
+                  # keep-sorted start
+                  keyutils
+                  libXScrnSaver
                   libXcursor
                   libXi
                   libXinerama
-                  libXScrnSaver
+                  libkrb5
                   libpng
                   libvorbis
-                  libkrb5
-                  keyutils
                   mangohud
+                  # keep-sorted end
                   ;
               }
               ++ [

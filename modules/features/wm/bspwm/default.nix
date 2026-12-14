@@ -10,10 +10,12 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
-          polybar
+          # keep-sorted start
           dunst
           picom
+          polybar
           sxhkd
+          # keep-sorted end
           ;
       };
       home.packages = builtins.attrValues {

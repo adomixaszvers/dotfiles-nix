@@ -11,8 +11,10 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
-          waybar
+          # keep-sorted start
           dunst
+          waybar
+          # keep-sorted end
           ;
       };
       home = {

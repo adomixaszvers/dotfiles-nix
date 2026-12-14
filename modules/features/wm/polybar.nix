@@ -194,13 +194,15 @@
             lib.makeBinPath (
               builtins.attrValues {
                 inherit (pkgs)
+                  # keep-sorted start
                   coreutils
                   gawk
                   gnugrep
                   procps
                   psmisc
-                  xrandr
                   xdotool
+                  xrandr
+                  # keep-sorted end
                   ;
               }
             )

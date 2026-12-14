@@ -3,10 +3,12 @@
   flake.homeModules.common = {
     imports = builtins.attrValues {
       inherit (self.homeModules)
-        cli
+        # keep-sorted start
         atuin
+        cli
         gui
         wm-common
+        # keep-sorted end
         ;
     };
     manual.html.enable = true;

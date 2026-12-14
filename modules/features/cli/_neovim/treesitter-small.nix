@@ -4,11 +4,13 @@
     p:
     builtins.attrValues {
       inherit (p)
+        # keep-sorted start
         bash
         c
         lua
         nix
         vim
+        # keep-sorted end
         ;
     }
   );

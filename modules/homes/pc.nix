@@ -5,9 +5,11 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
+          # keep-sorted start
           common
           opencode
           # ./gui/lutris
+          # keep-sorted end
           ;
       };
       home.packages = builtins.attrValues {

@@ -3,8 +3,10 @@
   flake.homeModules.pi = {
     imports = builtins.attrValues {
       inherit (self.homeModules)
-        cli
+        # keep-sorted start
         atuin
+        cli
+        # keep-sorted end
         ;
     };
     services.gpg-agent.enable = false;

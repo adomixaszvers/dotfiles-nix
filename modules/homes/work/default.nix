@@ -13,6 +13,7 @@
       imports =
         builtins.attrValues {
           inherit (self.homeModules)
+            # keep-sorted start
             common
             niri
             opencode-work
@@ -23,6 +24,7 @@
             xinitrc
             xmonad
             xrdp
+            # keep-sorted end
             ;
         }
         ++ [

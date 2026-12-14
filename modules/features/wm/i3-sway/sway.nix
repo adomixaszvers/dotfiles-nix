@@ -36,9 +36,11 @@
               lib.makeBinPath (
                 builtins.attrValues {
                   inherit (pkgs)
-                    sway
+                    # keep-sorted start
                     jq
                     rofi
+                    sway
+                    # keep-sorted end
                     ;
                 }
               )
@@ -71,8 +73,10 @@
     {
       imports = builtins.attrValues {
         inherit (self.homeModules)
+          # keep-sorted start
           dunst
           waybar
+          # keep-sorted end
           ;
       };
       home.packages = builtins.attrValues {

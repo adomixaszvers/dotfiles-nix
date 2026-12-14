@@ -3,6 +3,7 @@
   flake.homeModules.cli = {
     imports = builtins.attrValues {
       inherit (self.homeModules)
+        # keep-sorted start
         bash
         broot
         cli-env
@@ -24,6 +25,7 @@
         tmux
         z-lua
         zsh
+        # keep-sorted end
         ;
     };
   };

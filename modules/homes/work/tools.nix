@@ -11,6 +11,7 @@
     in
     {
       home.packages = builtins.attrValues {
+        # keep-sorted start block=yes
         insoft-keytab-update =
           pkgs.writers.writeDashBin "insoft-keytab-update"
             {
@@ -75,6 +76,7 @@
               LDAP="$(echo "$LDAP_SEARCH"| grep msDS-UserPasswordExpiryTimeComputed| cut -d' ' -f2)"
               date -d @"$(echo "($LDAP / 10000000) - 11644473600" | bc)" '+%Y-%m-%d %H:%M'
             '';
+        # keep-sorted end
       };
     };
 }
