@@ -15,6 +15,7 @@
           inherit (self.homeModules)
             common
             niri
+            opencode-work
             work-identity
             work-packages
             work-tools
@@ -27,7 +28,6 @@
         ++ [
           # ./_legacy.nix
           inputs.self.modules.homeManager.kerberos
-          ./_opencode
         ];
       gui = {
         hasBattery = true;

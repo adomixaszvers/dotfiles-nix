@@ -14,6 +14,7 @@
           # ./wm/xmonad
           # ./wm/hyprland
           niri
+          opencode
           # ./gui/lutris
           ;
       };

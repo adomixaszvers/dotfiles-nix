@@ -1,0 +1,61 @@
+{ self, ... }:
+{
+  flake.homeModules.opencode-work =
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    {
+      imports = [ self.homeModules.opencode ];
+      home.packages = [ pkgs.claude-code ];
+      programs.opencode = {
+        extraPackages = [
+          pkgs.openssh # insoft-dev-vssa:netais-availability
+          pkgs.pandoc # insoft-dev-vssa:change-proposal
+          (pkgs.python3.withPackages (ps: [ ps.pyyaml ])) # insoft-project-context resolve.py
+        ];
+        settings = {
+          instructions = [
+            "${config.home.homeDirectory}/projektai/insoft/personal-instructions/task-files.md"
+          ];
+          skills = [
+            "~/projektai/insoft/insoft-marketplace/plugins/core/"
+            "~/projektai/insoft/insoft-marketplace/plugins/dev/insoft-dev/skills/"
+            "~/projektai/insoft/personal-skills/"
+          ];
+          mcp.servers = {
+            # Figma remote MCP server (OAuth by default; nothing secret in config)
+            figma = {
+              type = "remote";
+              url = "https://mcp.figma.com/mcp";
+            };
+            intellij = {
+              type = "remote";
+              url = "http://127.0.0.1:64342/stream";
+              oauth = false;
+            };
+            mcpgw = {
+              type = "remote";
+              url = "https://mcpgw.x.insoft.lt/mcp";
+              oauth = {
+                client_id = "mcpgw-cli";
+              };
+            };
+            playwright = {
+              type = "local";
+              command = [
+                (lib.getExe pkgs.playwright-mcp)
+                "--headless"
+                # normal Chrome user agent instead of HeadlessChrome; some WAFs block the latter
+                "--device"
+                "Desktop Chrome"
+              ];
+            };
+          };
+        };
+        skills.intellij = ./skills/intellij;
+      };
+    };
+}

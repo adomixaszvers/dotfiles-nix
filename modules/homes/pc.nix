@@ -6,6 +6,7 @@
       imports = builtins.attrValues {
         inherit (self.homeModules)
           common
+          opencode
           # ./gui/lutris
           ;
       };
