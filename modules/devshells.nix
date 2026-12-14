@@ -4,9 +4,12 @@
       pkgs,
       inputs',
       config,
+      lib,
+      self',
       ...
     }:
     {
+      nixbotJobs = lib.mapAttrs' (name: lib.nameValuePair "devShell-${name}") self'.devShells;
       devShells.default = pkgs.mkShellNoCC {
         packages = [
           inputs'.home-manager.packages.home-manager

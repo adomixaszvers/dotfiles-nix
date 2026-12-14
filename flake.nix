@@ -81,10 +81,11 @@
         clan-core.flakeModules.default
         inputs.home-manager.flakeModules.home-manager
         (inputs.import-tree ./modules)
-        ./nixbotJobs.nix
       ];
       perSystem =
         {
+          lib,
+          self',
           system,
           ...
         }:
@@ -95,6 +96,7 @@
               config = import ./config.nix;
             };
           };
+          nixbotJobs = lib.mapAttrs' (name: lib.nameValuePair "check-${name}") self'.checks;
           treefmt = {
             programs = {
               keep-sorted.enable = true;

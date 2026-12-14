@@ -8,7 +8,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 
 - Flake outputs are wired in `flake.nix`, which imports:
   `treefmt.flakeModule`, `clan-core.flakeModules.default`, `inputs.home-manager.flakeModules.home-manager`,
-  `(inputs.import-tree ./modules)`, `./nixbotJobs.nix`.
+  `(inputs.import-tree ./modules)`.
 - Everything under `modules/` is a flake-parts module (the dendritic pattern): a file sets its outputs
   under `flake.*` (or `perSystem.*`), and import-tree imports every `.nix` file below `modules/`.
   `_`-prefixed files and directories are skipped, so they can hold plain modules or assets.
@@ -44,7 +44,10 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 - `pkgs/` — packages commented out of the output set; active ones live in `modules/packages/`.
 - `modules/wrappers.nix` (`nix-wrapper-modules`), `modules/devshells.nix` (default dev shell; WM shells live in their
   WM modules).
-- `nixbotJobs.nix` + `nixbot.toml` — CI job set under attribute `nixbotJobs`.
+- `nixbot.toml` — CI selects the `nixbotJobs` attribute; jobs are contributed by the module that owns
+  the concern via `perSystem.nixbotJobs` (option declared in `modules/features/nixbotJobs.nix`):
+  `modules/nixos/default.nix` (machines), `modules/features/packages/ci.nix`, `modules/devshells.nix`,
+  `modules/homes/default.nix`, and `flake.nix` (checks).
 - `config.nix` — nixpkgs `config`: `allowUnfreePredicate` allowlist (`# keep-sorted`), `permittedInsecurePackages`,
   `vim.ftNix = false`.
 - `installers/` — separate NixOS installer flake, deliberately outside `nixbotJobs` and `nix flake check`;

@@ -72,15 +72,16 @@ in
       "adomas@adomo-pc-nixos" = pc;
       "deck@steamdeck" = deck;
     };
+  };
+
+  perSystem = _: {
     nixbotJobs = {
-      "x86_64-linux" = {
-        home-manager-work = work.activationPackage;
-        home-manager-home = asus-laptop.activationPackage;
-        home-manager-t14 = t14.activationPackage;
-        home-manager-foreign = foreign.activationPackage;
-        home-manager-pc = pc.activationPackage;
-        home-manager-deck = deck.activationPackage;
-      };
+      home-manager-work = work.activationPackage;
+      home-manager-home = asus-laptop.activationPackage;
+      home-manager-t14 = t14.activationPackage;
+      home-manager-foreign = foreign.activationPackage;
+      home-manager-pc = pc.activationPackage;
+      home-manager-deck = deck.activationPackage;
     };
   };
 }

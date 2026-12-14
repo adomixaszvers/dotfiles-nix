@@ -1,6 +1,7 @@
 {
   inputs,
   lib,
+  self,
   withSystem,
   ...
 }:
@@ -27,6 +28,18 @@ in
 {
   # Every shared NixOS module lives in this directory as a flake module named after the
   # file: hosts import them as inputs.self.nixosModules.<name> instead of by relative path.
+  perSystem =
+    { system, ... }:
+    {
+      nixbotJobs =
+        lib.mapAttrs'
+          (name: machine: lib.nameValuePair "nixos-${name}" machine.config.system.build.toplevel)
+          (
+            lib.filterAttrs (
+              _: machine: machine.pkgs.stdenv.hostPlatform.system == system
+            ) self.nixosConfigurations
+          );
+    };
   flake.clan = {
     specialArgs = {
       inherit inputs;
