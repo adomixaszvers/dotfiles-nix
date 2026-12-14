@@ -7,11 +7,14 @@ Flake description: `My dotfiles`. Systems: `x86_64-linux` only. Built with `flak
 nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; there is no separate `unstable` set).
 
 - Flake outputs are wired in `flake.nix`, which imports:
-  `./wrappers`, `./modules/nixbotJobs.nix`, `./pkgs`, `./devshells.nix`, `./nixos`, `./home-manager`, `./nixbotJobs.nix`
-  (plus `treefmt.flakeModule` from treefmt-nix and `clan-core.flakeModules.default`).
+  `treefmt.flakeModule`, `clan-core.flakeModules.default`, `inputs.home-manager.flakeModules.home-manager`,
+  `(inputs.import-tree ./modules)`, `./nixbotJobs.nix`.
+- Everything under `modules/` is a flake-parts module (the dendritic pattern): a file sets its outputs
+  under `flake.*` (or `perSystem.*`), and import-tree imports every `.nix` file below `modules/`.
+  `_`-prefixed files and directories are skipped, so they can hold plain modules or assets.
 - `pkgs` is built per system:
   `pkgs = import nixpkgs { inherit system; config = import ./config.nix; }`.
-  The NixOS hosts use that same instance (`nixpkgs.pkgs = sharedPkgs` in `nixos/base.nix`, `sharedPkgs` comes from the clan `specialArgs`),
+  The NixOS hosts use that same instance (`nixpkgs.pkgs = sharedPkgs` in `modules/nixos/base.nix`, `sharedPkgs` comes from the clan `specialArgs`),
   so set nixpkgs config (unfree allowlist, insecure packages) in `config.nix`, not with `nixpkgs.config` or `nixpkgs.overlays` in a host
   (NixOS rejects `nixpkgs.config` next to `nixpkgs.pkgs`, and per-host overlays are ignored).
 - Non-flake entry points: `default.nix` / `shell.nix` / `flakeCompat.nix` (flake-compat shims); `repl.nix` for `nix repl`.
@@ -20,50 +23,54 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it; the
 ## Repository layout
 
 - `flake.nix` — flake inputs/outputs; treefmt (`nixfmt`, `statix`, `deadnix`, `keep-sorted`, `stylua`, `shellcheck`).
-- `home-manager/` — home-manager configuration.
-  - `home-manager/default.nix` — `flake.homeConfigurations`: `work`, `asus-laptop`, `t14`, `pc`, `foreign`, `deck`
-    plus aliases `adomas@adomo-nixos`, `adomas@adomo-t14`, `adomas@adomo-pc-nixos`, `adomas@arch-vm`, `adomas@adomas-jatuzis-nixos`, `deck@steamdeck`;
-    `home.stateVersion = "25.05"`; `extraSpecialArgs` = `inputs`, `system`, `myPkgs` (= `self'.packages`);
-    per-config files (`t14.nix`, `steamdeck.nix`, `work/`, ...); `deck` uses `username = "deck"`.
-    `home-manager/default.nix` itself imports `./modules` (+ nix-index-database); it does NOT set
-    `programs.home-manager.enable` or `systemd.user.startServices`.
-  - `home-manager/common.nix` — shared imports (`./cli`, `./gui`, `./wm/common.nix`); `systemd.user.startServices = "sd-switch"`;
-    `programs.home-manager.enable = true`. `programs.home-manager.enable` **defaults to `false`**;
-    `foreign` (`foreign.nix`) and `deck` (`steamdeck.nix`) do NOT import `common.nix`, so it is not enabled for them.
-    `systemd.user.startServices` defaults to `true` in home-manager; `"sd-switch"` is applied as `true` (sd-switch);
-    `"legacy"` no longer exists in this home-manager.
-  - `home-manager/modules/` — own home-manager modules; `home-manager/cli`, `home-manager/gui`, `home-manager/wm`, `home-manager/work`.
-- `nixos/` — `flake.nixosConfigurations`: `asus`, `adomas-jatuzis-nixos`, `pc`, `t14`, `beelink`
-  (`nixos/pi/` exists; a `raspberrypi-nixos` entry is commented out); machine configs under `machines/<clan machine name>/` (clan imports `configuration.nix` and picks up `facter.json` itself;
-  `filesystems.nix` holds filesystems and swap); `keys/` (public ssh keys); `secrets/`; `specialArgs = { inherit inputs; }`.
-- `nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses `clan machines update`
-  connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
-  Two importer instances add shared modules: `base` (`nixos/base.nix`, every clan machine: flakes, gc, nix-registry,
+- `modules/` — the dendritic root, imported by import-tree:
+  - `modules/features/` — home-manager features, one flake-parts module per file defining `flake.homeModules.<name>`:
+    `cli/`, `gui/`, `wm/`, `common.nix` (the `common` profile), `nixbotJobs.nix` (the transposed `nixbotJobs` option),
+    `polybar-program.nix`, `thermal-zone.nix`.
+  - `modules/homes/` — home profiles. `modules/homes/default.nix` builds `flake.homeConfigurations`:
+    `work`, `asus-laptop`, `t14`, `pc`, `foreign`, `deck` plus aliases `adomas@adomo-nixos`, `adomas@adomo-t14`,
+    `adomas@adomo-pc-nixos`, `adomas@arch-vm`, `adomas@adomas-jatuzis-nixos`, `deck@steamdeck`;
+    `home.stateVersion = "25.05"`; `extraSpecialArgs` = `inputs`, `system`, `myPkgs` (= `self'.packages`); `deck` uses `username = "deck"`.
+    It also exports `flake.modules.homeManager.<name>` (`beelink`, `pi`, `kerberos`) for NixOS configs and the work config to import by name.
+    `work/` is split by concern (`packages`, `tools`, `identity`, `wayland`, ...).
+  - `modules/nixos/` — the NixOS side. `modules/nixos/default.nix` holds the clan inventory (`flake.clan`, see below);
+    every other file is a shared NixOS module exposed as `flake.nixosModules.<name>` (the output is derived from the
+    files, there is no manual list). Hosts import them as `inputs.self.nixosModules.<name>` (`inputs` is a specialArg).
+  - `modules/packages/` — custom packages, one flake module per package:
+    `perSystem.packages.<name> = pkgs.callPackage (...) { };`. A multi-file package is a directory with
+    `default.nix` as the flake module (`sxhkd/`, `tail-volume/`). `myPkgs` in home-manager is `self'.packages`.
+  - `modules/shared/` — concerns shared by home-manager and NixOS (`gc`, `nix-registry`, `sops`); each file defines
+    both `flake.homeModules.<name>` and `flake.nixosModules.<name>`.
+- `nixos/` — what is still host-level plain NixOS:
+  - `nixos/common.nix` — plain NixOS module (usable during installation), imported by the `workstation-common` clan instance.
+  - `nixos/pi/` — legacy non-clan pi config (`raspberrypi-nixos` is commented out of `flake.nixosConfigurations`).
+- `machines/<clan machine name>/` — per-host configuration (clan imports `configuration.nix` and picks up `facter.json` itself;
+  `filesystems.nix` holds filesystems and swap). Hardware comes from `facter.json` (nixos-facter reports, wired by clan; refresh with
+  `clan machines update-hardware-config <name>` or `nix run nixpkgs#nixos-facter` as root on the host). Facter does not do filesystems, swap,
+  kvm-* modules, Intel VMD, the NVIDIA driver (pc sets `videoDrivers = [ "nvidia" ]` and turns facter's graphics off, its AMD module would
+  force `modesetting`) or userspace GPU drivers (`intel-gpu.nix`). There is no nixos-hardware input any more.
+- `modules/nixos/default.nix` also holds the clan inventory (`clan.inventory`): the `internet` service (addresses
+  `clan machines update` connects to), the `beastade` ZeroTier network (controller beelink), `clan-cache`, and machine tags.
+  Two importer instances add shared modules: `base` (`inputs.self.nixosModules.base`, every clan machine: flakes, gc, nix-registry,
   sops-nix, nftables, systemd-boot) and `workstation-common` (`nixos/common.nix` (plain, usable during installation) +
-  `nixos/workstation.nix` (clan bits), the `workstation` tag: users, openssh, flatpak, graphics, pipewire, yubikey, syncthing).
-  The `user-adomas` and `user-root` instances (clan `users` service,
-  same tag) create the accounts' password vars (`user-password-*`, imported from the old sops files).
+  `inputs.self.nixosModules.workstation`, the `workstation` tag: users, openssh, flatpak, graphics, pipewire, yubikey, syncthing).
+  The `user-adomas` and `user-root` instances (clan `users` service, same tag) create the accounts' password vars
+  (`user-password-*`, imported from the old sops files).
   Shared modules used by 3+ machines are imported by clan tag: add the tag in `inventory.machines` (`sharedModuleTags` in
-  `nixos/default.nix`), no import in the host.
+  `modules/nixos/default.nix`), no import in the host.
   `system.stateVersion` stays in each host.
-  Shared NixOS modules live in `nixos/modules/`; every file there is exposed as `flake.nixosModules.<file name>` and hosts import it
-  as `inputs.self.nixosModules.<name>` (`inputs` is a specialArg). `wireguard-public-key.nix` provides the option
-  `custom.wireguardPublicKeys` (attribute set: machine name -> WireGuard public key). `ssh-keys.nix` provides `custom.sshKeys.<name>` (the files of `keys/`); home-manager modules that NixOS imports are
-  `inputs.self.modules.homeManager.<name>` (`home-manager/default.nix`). Among them: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
-  `wireguard-public.nix`, `wireguard-public-key.nix`, `nftables.nix` (firewall + `iptables` shim, every machine),
-  `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts). beelink uses networkd; workstations stay on NetworkManager.
-  Hardware comes from `machines/<name>/facter.json` (nixos-facter reports, wired by clan; refresh with
-  `clan machines update-hardware-config <name>` or `nix run nixpkgs#nixos-facter` as root on the host). Facter does not do filesystems, swap, kvm-* modules, Intel VMD, the
-  NVIDIA driver (pc sets `videoDrivers = [ "nvidia" ]` and turns facter's graphics off, its AMD module would force `modesetting`) or
-  userspace GPU drivers (`intel-gpu.nix`). There is no nixos-hardware input any more.
+  `modules/nixos/default.nix`'s `flake.clan.specialArgs` passes `inputs` and `sharedPkgs` to every machine.
+  Among the shared modules: `imported-vars.nix` (`custom.importedVars` assertions), `wireguard-psk.nix`,
+  `wireguard-public.nix`, `wireguard-public-key.nix` (option `custom.wireguardPublicKeys`: machine name -> WireGuard public key),
+  `nftables.nix` (firewall + `iptables` shim, every machine), `nginx.nix` (`custom.nginx.acmeHost`, HTTPS-by-default vhosts),
+  `ssh-keys.nix` (`custom.sshKeys.<name>`: the files of `keys/`). beelink uses networkd; workstations stay on NetworkManager.
 - `vars/` and `sops/` — clan vars (encrypted values, public vars) and registered machines/users; see Secrets.
-- `pkgs/` — custom packages via `pkgs.callPackage`, exposed under `flake.packages.x86_64-linux` (`myPkgs`);
-  custom pkgs are hardcoded under `flake.packages.x86_64-linux`, while `he` and `hm-repl` are added `perSystem`;
-  `pkgs/default.nix` lists the package set; unfree handling in `config.nix`.
-- `wrappers/` — `nix-wrapper-modules`; `wrappers.neovim` / `wrappers.neovim-nix`; `control_type = "exclude"`.
-- `modules/` — custom flake-parts modules (`modules/nixbotJobs.nix` defines transposed `nixbotJobs` option).
-- `devshells.nix` — `devShells.default` (`mkShellNoCC` with home-manager, sops, age, `treefmt` wrapper);
-  `devShells.x86_64-linux.xmonad` / `awesomewm`.
+- `pkgs/` — packages that are commented out of the output set (`dokobit-plugin`, `jj-jr-nu`, `mcard-toolbox`).
+  Active packages live in `modules/packages/`; unfree handling in `config.nix`.
+- `modules/wrappers.nix` — `nix-wrapper-modules` flake module (`control_type = "exclude"`, per-system wrapper packages).
+  The neovim wrapper modules are defined in `modules/features/cli/neovim.nix`, their sources in `modules/features/cli/_neovim/`.
+- `modules/devshells.nix` — `devShells.default` (`mkShellNoCC` with home-manager, clan, sops, age, `treefmt` wrapper);
+  the WM dev shells (`xmonad`, `awesomewm`, `qtile`) are defined in their `modules/features/wm/*` modules.
 - `nixbotJobs.nix` + `nixbot.toml` — CI job set under attribute `nixbotJobs` (nixos machines, packages, checks, devShells);
   `nixbot.toml`: `attribute = "nixbotJobs"`, `flake_dir = "."`, `lock_file = "./flake.lock"`.
 - `config.nix` — nixpkgs `config`: `allowUnfreePredicate` allowlist (`# keep-sorted` sorted), `permittedInsecurePackages`,
@@ -85,7 +92,7 @@ nix fmt -- --fail-on-change # fail if formatting changes anything; `nix flake ch
 nix flake check         # evaluate + build flake checks; `nix flake check` runs `checks.x86_64-linux.treefmt`;
                         # GitHub CI runs it, and nixbot separately builds `nixbotJobs`
 nix-instantiate --parse # syntax check a .nix file (CI parses every .nix)
-nix build .#<package>   # build a package from `pkgs/` / wrappers outputs
+nix build .#<package>   # build a package from `modules/packages/` / wrappers outputs
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 nix develop             # dev shell
 nix repl                # repo flake attrset; `nix repl --file repl.nix` adds pkgs/lib
@@ -100,7 +107,7 @@ the user, not by agents: no `nh os switch`, `nh home switch`, `nh os test`,
 without activating anything: `nix flake check`, `nh os build .#<host>`,
 `nh home build .#<name>`, `nix-instantiate --parse`, `nix fmt`.
 
-Configuration names come from `home-manager/default.nix` / `nixos/default.nix`. The user applies with:
+Configuration names come from `modules/homes/default.nix` / `modules/nixos/default.nix`. The user applies with:
 
 ```sh
 nh home switch .#t14            # home-manager; or .#asus-laptop / .#work / .#pc / .#foreign / .#deck / .#adomas@adomo-t14 ...
@@ -122,12 +129,13 @@ Secrets tooling in the dev shell: `sops`, `age`. `.sops.yaml` defines PGP/age re
 - Must be `statix`-clean and `deadnix`-clean; `hardware-configuration.nix` files are exempt from statix.
 - Keep lists sorted; wrap sortable regions in keep-sorted marker comments (see `config.nix` for the marker syntax).
 - Unfree packages go in `config.nix` `allowUnfreePredicate` allowlist (keep it `keep-sorted` sorted); insecure ones in `permittedInsecurePackages`.
-- Custom packages: `pkgs.callPackage ./<name>.nix { }`; register in `pkgs/default.nix`. (Some use `pkgs.callPackage ./<dir> { }`,
-  `./<name>/package.nix`, or `pkgs.<name>.overrideAttrs`; `he`/`hm-repl` are `perSystem`.)
-- New NixOS modules under `nixos/`; new home-manager modules under `home-manager/modules/`; shared WM stuff under `home-manager/wm/`.
+- Custom packages: one flake module per package under `modules/packages/<name>.nix` (a directory with `default.nix` when it
+  has more files), setting `perSystem.packages.<name>`; packages commented out of the set stay in `pkgs/`.
+- New NixOS modules under `modules/nixos/`; new home-manager modules under `modules/features/`; concerns shared by both
+  under `modules/shared/`; shared WM stuff in the WM feature (`modules/features/wm/<wm>/`).
 - `specialArgs`/`extraSpecialArgs` carry `inputs`; `myPkgs`, `system` in home-manager; don't re-import nixpkgs ad hoc — reuse `pkgs`.
 
-**Lua** (`wrappers/neovim`, `home-manager/wm/awesome`, ...): `stylua`; `.stylua.toml` / treefmt settings —
+**Lua** (`modules/features/cli/_neovim`, `modules/features/wm/awesome`, ...): `stylua`; `.stylua.toml` / treefmt settings —
 column_width 100, Unix endings, spaces 2, `AutoPreferSingle` quotes, `call_parentheses = "Input"`; `.stylua.toml` at root.
 
 **Shell**: `shellcheck`-clean; 2-space indent via `.editorconfig`; keep scripts `#!/usr/bin/env bash` where applicable.
