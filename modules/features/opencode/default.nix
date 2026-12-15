@@ -31,6 +31,39 @@
       home.packages = [
         pkgs.ccusage
         pkgs.codegraph
+        (pkgs.writers.writeNuBin "ccusage-sessions" ''
+          # Join ccusage's OpenCode session report with session titles from the OpenCode API.
+          def opencode-session-titles [] {
+            mut cursor = ""
+            mut sessions = []
+            loop {
+              let url = if ($cursor | is-empty) { "/api/session" } else { $"/api/session?cursor=($cursor)" }
+              let page = (^opencode api get $url | from json)
+              $sessions = ($sessions | append $page.data)
+              let next = ($page.cursor.next? | default "")
+              if ($next | is-empty) { break }
+              $cursor = $next
+            }
+            $sessions | reduce -f {} {|it, acc| $acc | insert $it.id $it.title }
+          }
+
+          def ccusage-sessions [] {
+            let usage = (^ccusage opencode session --json -O | from json)
+            let titles = (opencode-session-titles)
+            $usage.sessions
+            | each {|s|
+                {
+                  session: ($titles | get -o $s.sessionId | default $s.sessionId),
+                  models: ($s.modelsUsed | str join ", "),
+                  tokens: $s.totalTokens,
+                  cost: $s.totalCost,
+                }
+              }
+            | sort-by cost tokens --reverse
+          }
+
+          ccusage-sessions
+        '')
       ];
       programs.opencode = {
         enable = true;
