@@ -74,8 +74,11 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 **Never switch configurations.** Applying a NixOS or Home Manager configuration is done by
 the user, not by agents: no `nh os switch`, `nh home switch`, `nh os test`,
 `nixos-rebuild switch`, `home-manager switch`, or equivalent. Verify changes safely
-without activating anything: `nix flake check`, `nh os build .#<host>`,
-`nh home build .#<name>`, `nix-instantiate --parse`, `nix fmt`.
+without activating anything: `nix flake check`, `nix-instantiate --parse`, `nix fmt`, and
+`nh os build` / `nh home build` **only for the host you are running on**. Do not build another
+host's configuration: it copies that host's whole closure (many GiB) into the local store for no
+benefit. For other hosts use evaluation only (e.g. `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`)
+or leave the build to CI/nixbot.
 
 Configuration names come from `modules/homes/default.nix` / `modules/nixos/default.nix`;
 the user applies them with `nh home switch .#<name>` / `nh os switch .#<host>` (nh handles
