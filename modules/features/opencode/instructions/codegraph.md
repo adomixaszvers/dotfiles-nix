@@ -11,6 +11,6 @@ Use the `codegraph` MCP tools when a project has a `.codegraph/` index; they rep
 
 ## Rules
 
-- Never run `codegraph init` or index a project yourself; indexing is the user's decision.
+- Do not run `codegraph init` (or otherwise index a project) without asking the user first; indexing is the user's decision.
 - Do not re-read files CodeGraph already returned: its output is the verbatim, current source.
 - Do not point CodeGraph at sensitive directories such as `~/.config`, `~/.ssh`, `~/.gnupg`, or `~/.aws`; it refuses them by design.

@@ -38,6 +38,18 @@
             "${config.xdg.configHome}/opencode/instructions/codegraph.md"
             "${config.xdg.configHome}/opencode/instructions/executable-search.md"
           ];
+          permissions = [
+            {
+              action = "shell";
+              resource = "codegraph init *";
+              effect = "ask";
+            }
+            {
+              action = "shell";
+              resource = "codegraph init --help";
+              effect = "allow";
+            }
+          ];
           plugins = [
             {
               package = "${config.xdg.configHome}/opencode/agent-env";
