@@ -15,6 +15,7 @@
           inherit (self.homeModules)
             # keep-sorted start
             common
+            keepassxc-polkit
             niri
             opencode-work
             work-identity

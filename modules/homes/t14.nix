@@ -11,6 +11,7 @@
         inherit (self.homeModules)
           # keep-sorted start
           common
+          keepassxc-polkit
           # ./wm/xsession-common
           # ./wm/xmonad
           # ./wm/hyprland

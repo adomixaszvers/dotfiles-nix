@@ -12,6 +12,7 @@
   imports = [
     ./filesystems.nix
     inputs.self.nixosModules.fprintd
+    inputs.self.nixosModules.keepassxc-polkit
     inputs.self.nixosModules.libvirtd
     inputs.self.nixosModules.libreswan
     inputs.self.nixosModules.realtime

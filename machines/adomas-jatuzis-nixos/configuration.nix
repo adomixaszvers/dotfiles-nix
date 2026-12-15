@@ -15,6 +15,7 @@
     # inputs.self.nixosModules.aarch64
     ./btrfs.nix
     # inputs.self.nixosModules.ld-link
+    inputs.self.nixosModules.keepassxc-polkit
     inputs.self.nixosModules.libvirtd
     inputs.self.nixosModules.libreswan
     inputs.self.nixosModules.snx-rs
