@@ -28,7 +28,10 @@
         };
       };
 
-      home.packages = [ pkgs.codegraph ];
+      home.packages = [
+        pkgs.ccusage
+        pkgs.codegraph
+      ];
       programs.opencode = {
         enable = true;
         enableMcpIntegration = false;
