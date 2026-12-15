@@ -47,5 +47,8 @@
           ];
         };
       };
+      xdg.configFile."git/ignore".text = ''
+        .codegraph/
+      '';
     };
 }

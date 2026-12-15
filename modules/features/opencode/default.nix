@@ -9,6 +9,7 @@
       ...
     }:
     {
+      xdg.configFile."opencode/instructions/codegraph.md".source = ./instructions/codegraph.md;
       xdg.configFile."opencode/instructions/executable-search.md".source =
         ./instructions/executable-search.md;
       xdg.configFile."opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
@@ -27,12 +28,14 @@
         };
       };
 
+      home.packages = [ pkgs.codegraph ];
       programs.opencode = {
         enable = true;
         enableMcpIntegration = false;
         extraPackages = [ pkgs.curl ];
         settings = {
           instructions = [
+            "${config.xdg.configHome}/opencode/instructions/codegraph.md"
             "${config.xdg.configHome}/opencode/instructions/executable-search.md"
           ];
           plugins = [
@@ -51,6 +54,15 @@
             }
           ];
           mcp.servers = {
+            codegraph = {
+              type = "local";
+              command = [
+                (lib.getExe pkgs.codegraph)
+                "serve"
+                "--mcp"
+              ];
+              codemode = false;
+            };
             context7 = {
               type = "remote";
               url = "https://mcp.context7.com/mcp";

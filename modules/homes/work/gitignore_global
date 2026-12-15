@@ -11,3 +11,4 @@ shell.nix
 .envrc
 .direnv
 secrets.yaml
+.codegraph/
