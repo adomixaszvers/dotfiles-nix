@@ -102,6 +102,12 @@
             }
           ];
           mcp.servers = {
+            agentsview = {
+              type = "remote";
+              url = "http://127.0.0.1:18085/";
+              oauth = false;
+              headers.Authorization = "Bearer {file:~/containers/agentsview/agentsview-token}";
+            };
             codegraph = {
               type = "local";
               command = [
