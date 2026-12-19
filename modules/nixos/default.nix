@@ -24,8 +24,21 @@ let
     roles.default.tags = [ tag ];
     roles.default.extraModules = [ inputs.self.nixosModules.${tag} ];
   });
+  # Extra nixosConfigurations names for an existing machine (aliases, not machines):
+  # the machines' hostnames, so plain `nh os switch` resolves without -H/--hostname.
+  # beelink and adomas-jatuzis-nixos already have hostname == clan name.
+  machineAliases = {
+    adomo-nixos = "asus";
+    adomo-pc-nixos = "pc";
+    adomo-t14 = "t14";
+  };
 in
 {
+  # Alias outputs so a machine is reachable by its hostname as well as its clan name.
+  # nixbotJobs below skips the aliases, so CI still has one job per machine.
+  flake.nixosConfigurations = lib.mapAttrs' (
+    alias: machine: lib.nameValuePair alias self.nixosConfigurations.${machine}
+  ) machineAliases;
   # Every shared NixOS module lives in this directory as a flake module named after the
   # file: hosts import them as inputs.self.nixosModules.<name> instead of by relative path.
   perSystem =
@@ -36,7 +49,7 @@ in
           (name: machine: lib.nameValuePair "nixos-${name}" machine.config.system.build.toplevel)
           (
             lib.filterAttrs (
-              _: machine: machine.pkgs.stdenv.hostPlatform.system == system
+              name: machine: !(machineAliases ? ${name}) && machine.pkgs.stdenv.hostPlatform.system == system
             ) self.nixosConfigurations
           );
     };
