@@ -52,7 +52,7 @@ creation_rules:
         age:
           - *pi
           - *t14
-  - path_regex: machines/pc/secrets/[^/]+\.yaml$
+  - path_regex: machines/dionysus/secrets/[^/]+\.yaml$
     key_groups:
       - pgp:
           - *adomas

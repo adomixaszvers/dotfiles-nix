@@ -65,11 +65,11 @@ in
         pc
         deck
         ;
-      "adomas@adomo-nixos" = asus-laptop;
-      "adomas@adomo-t14" = t14;
-      "adomas@arch-vm" = foreign;
       "adomas@adomas-jatuzis-nixos" = work;
-      "adomas@adomo-pc-nixos" = pc;
+      "adomas@arch-vm" = foreign;
+      "adomas@athena" = t14;
+      "adomas@dionysus" = pc;
+      "adomas@kronos" = asus-laptop;
       "deck@steamdeck" = deck;
     };
   };

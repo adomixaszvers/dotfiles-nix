@@ -15,13 +15,13 @@ machine's key and for my GPG key), and the machine decrypts its own secrets at b
 It is enough to have this checkout and a dev shell that was built before
 (`nix develop --offline`).
 
-| Machine (`clan` name) | Hostname | Hash var |
+| Machine | Role | Hash var |
 |---|---|---|
-| `t14` | t14 laptop | `user-password-adomas/user-password-hash`, `user-password-root/user-password-hash` |
-| `asus` | asus laptop | same |
-| `pc` | pc | same |
+| `athena` | t14 laptop | `user-password-adomas/user-password-hash`, `user-password-root/user-password-hash` |
+| `kronos` | asus laptop | same |
+| `dionysus` | pc | same |
 | `adomas-jatuzis-nixos` | work laptop | same |
-| `beelink` | server | `passwords/adomas`, `passwords/root` (no clan users service there) |
+| `hermes` | server | `passwords/adomas`, `passwords/root` (no clan users service there) |
 
 1. Enter the dev shell in this repository: `nix develop --offline`.
 2. Hash the new password and store it (the value must be one line without a newline;
@@ -30,7 +30,7 @@ It is enough to have this checkout and a dev shell that was built before
    ```sh
    read -rs P && printf %s "$P" | mkpasswd -s | tr -d '\n' \
      | SOPS_PGP_FP=C120E76F97BBAB21F04B0B11F299EE66602E7FD1 \
-       clan vars set t14 user-password-adomas/user-password-hash
+       clan vars set athena user-password-adomas/user-password-hash
    unset P
    ```
 
@@ -38,8 +38,8 @@ It is enough to have this checkout and a dev shell that was built before
    machine has its own var, so passwords can differ.
 3. Commit the changed files under `vars/` (`jj commit -m "..."`).
 4. Apply it **on that machine** (it has to run there when offline), keeping a
-   second root shell open: `nh os test .#t14`, check you can log in (`su -`
-   or another TTY), then `nh os switch .#t14`.
+   second root shell open: `nh os test .#athena`, check you can log in (`su -`
+   or another TTY), then `nh os switch .#athena`.
 
 Notes:
 

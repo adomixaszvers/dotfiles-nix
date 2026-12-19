@@ -1,0 +1,104 @@
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running ‘nixos-help’).
+
+{
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ./filesystems.nix
+    # ./bumblebee.nix
+    # ./gnome.nix
+    # inputs.self.nixosModules.kde
+    ./bumblebee.nix
+    # ./remote-build.nix
+    # ./static-ip.nix
+    ./steam.nix
+    ./wakeonlan.nix
+    ./wireguard-client.nix
+  ];
+
+  # Bluetooth was never enabled here; remove this line to turn it on for the detected adapter.
+  hardware.facter.detected.bluetooth.enable = false;
+
+  boot = {
+    blacklistedKernelModules = [ "ath9k" ];
+    tmp.cleanOnBoot = true;
+    kernelParams = [ "nohibernate" ];
+    loader.efi.efiSysMountPoint = "/boot/efi";
+  };
+  # it fails on zfs
+  systemd.generators = {
+    systemd-gpt-auto-generator = "/dev/null";
+  };
+
+  environment = {
+    systemPackages = builtins.attrValues {
+      inherit (pkgs)
+        # keep-sorted start
+        android-tools
+        virt-manager
+        # keep-sorted end
+        ;
+    };
+    variables.LIBVA_DRIVER_NAME = "i965";
+  };
+
+  fileSystems = {
+    "/boot/efi" = {
+      device = "/dev/disk/by-uuid/423B-2D62";
+      options = [
+        "noauto"
+        "x-systemd.automount"
+      ];
+      fsType = "vfat";
+    };
+    "/kiti/media" = {
+      device = "/dev/disk/by-uuid/AE38E35B38E32157";
+      fsType = "ntfs";
+      options = [
+        "noauto"
+        "x-systemd.automount"
+      ];
+    };
+  };
+
+  networking = {
+    domain = "lan";
+    hostName = "kronos"; # Define your hostname.
+    hostId = "6665bed8";
+  };
+
+  programs = {
+    mosh.enable = true;
+  };
+  services = {
+    journald.settings.Journal.SystemMaxUse = "500M";
+    atd.enable = true;
+    xserver.deviceSection = ''
+      option "tearfree" "true"
+    '';
+    thermald.enable = true;
+
+  };
+
+  hardware = {
+  };
+
+  users.users.adomas = {
+    extraGroups = [
+      "docker"
+      "libvirtd"
+      "adbusers"
+    ];
+  };
+
+  virtualisation = {
+    libvirtd.enable = true;
+  };
+
+  system.stateVersion = "25.05"; # Did you read the comment?
+
+}

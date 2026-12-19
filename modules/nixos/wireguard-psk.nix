@@ -10,7 +10,7 @@
         default = [ ];
         example = [ "work" ];
         description = ''
-          WireGuard peers whose preshared key is shared between beelink and the
+          WireGuard peers whose preshared key is shared between hermes and the
           peer. Both machines list the same name, and clan stores one encrypted
           value for both (vars generator `wireguard-psk-<name>`, file `psk`).
         '';
@@ -23,7 +23,7 @@
             lib.nameValuePair "wireguard-psk-${peer}" {
               share = true;
               prompts.psk = {
-                description = "WireGuard preshared key shared by beelink and ${peer}";
+                description = "WireGuard preshared key shared by hermes and ${peer}";
                 type = "hidden";
                 persist = true;
               };

@@ -23,7 +23,7 @@
       persist = true;
     };
     endpoint = {
-      description = "beelink's public WireGuard endpoint (host:port)";
+      description = "hermes's public WireGuard endpoint (host:port)";
       type = "hidden";
       persist = true;
     };
@@ -41,7 +41,7 @@
     # nameservers = lib.mkBefore [ "10.6.0.1" ];
     wg-quick.interfaces.wg0 =
       let
-        publicKey = config.custom.wireguardPublicKeys.beelink;
+        publicKey = config.custom.wireguardPublicKeys.hermes;
       in
       {
         address = [ "10.6.0.6/24" ];

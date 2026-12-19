@@ -31,7 +31,7 @@ jobs:
       env:
         FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
     - name: Describe Pull Request
-      # lowest CPU priority: the runner shares beelink with forgejo, nixbot and the cache
+      # lowest CPU priority: the runner shares hermes with forgejo, nixbot and the cache
       run: nice -n 19 ./.forgejo/workflows/describe-pr.nu --api-url "$FORGEJO_API_URL" --repository "$FORGEJO_REPOSITORY"
       env:
         FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}

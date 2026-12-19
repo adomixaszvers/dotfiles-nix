@@ -1,6 +1,6 @@
 {
   flake.nixosModules.base =
-    # Modules every clan machine (workstations and beelink) uses; added to all of them
+    # Modules every clan machine (workstations and hermes) uses; added to all of them
     # by the `base` importer instance in default.nix.
     {
       config,

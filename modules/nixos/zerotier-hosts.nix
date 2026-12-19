@@ -5,11 +5,12 @@
       directory = config.clan.core.settings.directory;
       instance = "beastade";
       # clan machine name -> short name used as <name>.zt
+      # (values are kept stable across machine renames)
       machines = {
         adomas-jatuzis-nixos = "work";
-        pc = "pc";
-        t14 = "t14";
-        beelink = "beelink";
+        athena = "t14";
+        dionysus = "pc";
+        hermes = "beelink";
       };
       # Public var written by the clan zerotier service.
       addressOf =
