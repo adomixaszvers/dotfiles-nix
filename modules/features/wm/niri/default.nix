@@ -39,6 +39,22 @@
       };
       wayland.windowManager.niri = {
         enable = true;
+        # libinput 1.33.0 aborts niri on the Synaptics touchpad with
+        # `tp_tap_handle_state: Assertion 'tp->tap.nfingers_down <= tp->nfingers_down'`.
+        # 1.33.1 contains the fix; drop the override once nixpkgs ships it.
+        # https://github.com/niri-wm/niri/issues/4923
+        package = pkgs.niri.override {
+          libinput = pkgs.libinput.overrideAttrs (_: {
+            version = "1.33.1";
+            src = pkgs.fetchFromGitLab {
+              domain = "gitlab.freedesktop.org";
+              owner = "libinput";
+              repo = "libinput";
+              tag = "1.33.1";
+              hash = "sha256-LwAxnx+/nnWavsEXnmYxHkxHukm/wvupmS5enK2ShaA=";
+            };
+          });
+        };
         settings = {
           binds = {
 
