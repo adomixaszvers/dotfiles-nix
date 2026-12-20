@@ -53,6 +53,15 @@
                 "Desktop Chrome"
               ];
             };
+            # headed variant: the browser window is visible on the host and can be taken over manually
+            playwright-visible = {
+              type = "local";
+              command = [
+                (lib.getExe pkgs.playwright-mcp)
+                "--device"
+                "Desktop Chrome"
+              ];
+            };
           };
         };
         skills.intellij = ./skills/intellij;
