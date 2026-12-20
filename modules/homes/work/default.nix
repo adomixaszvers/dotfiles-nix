@@ -317,6 +317,7 @@
       };
       systemd.user.services = {
         noctalia.Unit.ConditionEnvironment = "WAYLAND_DISPLAY";
+        polkit-gnome.Unit.ConditionEnvironment = "WAYLAND_DISPLAY";
       }
       // lib.genAttrs [ "dunst" "numlockx" "setxkbmap" "xplugd" ] (_: {
         Unit.ConditionEnvironment = "XDG_SESSION_TYPE=x11";
