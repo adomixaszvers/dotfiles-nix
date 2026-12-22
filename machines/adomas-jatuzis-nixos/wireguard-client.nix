@@ -33,6 +33,9 @@
   networking = {
     networkmanager.dns = "dnsmasq";
     firewall = {
+      interfaces.wg0.allowedTCPPorts = [
+        4096 # opencode server on the WireGuard address (see `opencode-wg setup`)
+      ];
       # interfaces = {
       #   # eno1 = { allowedUDPPorts = [ 51820 ]; };
       #   wg0 = { allowedTCPPorts = [ 1080 3389 5901 22000 8443 5900 3128 ]; };

@@ -5,11 +5,15 @@
       pkgs,
       lib,
       config,
+      myPkgs,
       ...
     }:
     {
       imports = [ self.homeModules.opencode ];
-      home.packages = [ pkgs.claude-code ];
+      home.packages = [
+        pkgs.claude-code
+        myPkgs.opencode-wg
+      ];
       programs.opencode = {
         extraPackages = [
           pkgs.openssh # insoft-dev-vssa:netais-availability
