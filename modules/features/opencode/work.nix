@@ -25,6 +25,7 @@
         settings = {
           instructions = [
             "${config.home.homeDirectory}/projektai/insoft/personal-instructions/task-files.md"
+            "${config.home.homeDirectory}/projektai/insoft/personal-instructions/language.md"
           ];
           skills = [
             "~/projektai/insoft/insoft-marketplace/plugins/core/"
