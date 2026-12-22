@@ -11,6 +11,7 @@
     }:
     {
       xdg.configFile."opencode/instructions/codegraph.md".source = ./instructions/codegraph.md;
+      xdg.configFile."opencode/instructions/comments.md".source = ./instructions/comments.md;
       xdg.configFile."opencode/instructions/executable-search.md".source =
         ./instructions/executable-search.md;
       xdg.configFile."opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
@@ -75,6 +76,7 @@
         settings = {
           instructions = [
             "${config.xdg.configHome}/opencode/instructions/codegraph.md"
+            "${config.xdg.configHome}/opencode/instructions/comments.md"
             "${config.xdg.configHome}/opencode/instructions/executable-search.md"
           ];
           permissions = [
