@@ -6,12 +6,14 @@
       lib,
       config,
       myPkgs,
+      inputs,
+      system,
       ...
     }:
     {
       imports = [ self.homeModules.opencode ];
       home.packages = [
-        pkgs.claude-code
+        inputs.llm-agents.packages.${system}.claude-code
         myPkgs.opencode-wg
       ];
       programs.opencode = {
@@ -30,6 +32,12 @@
             "~/projektai/insoft/personal-skills/"
           ];
           mcp.servers = {
+            agentsview = {
+              type = "remote";
+              url = "http://127.0.0.1:18085/";
+              oauth = false;
+              headers.Authorization = "Bearer {file:${config.xdg.dataHome}/agentsview/token}";
+            };
             # Figma remote MCP server (OAuth by default; nothing secret in config)
             figma = {
               type = "remote";

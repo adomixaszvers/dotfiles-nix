@@ -7,6 +7,7 @@
       myPkgs,
       config,
       inputs,
+      system,
       ...
     }:
     {
@@ -316,6 +317,38 @@
         };
       };
       systemd.user.services = {
+        agentsview = {
+          Unit = {
+            Description = "AgentsView session archive";
+          };
+          Service = {
+            ExecStart = "${lib.getExe inputs.llm-agents.packages.${system}.agentsview} serve --port 18080";
+            Environment = [
+              "AGENTSVIEW_MODE=serve"
+              "AGENTSVIEW_DATA_DIR=${config.xdg.dataHome}/agentsview"
+              "AGENTSVIEW_AUTH_TOKEN_FILE=${config.xdg.dataHome}/agentsview/token"
+              "AGENTSVIEW_HOST=127.0.0.1"
+              "AGENTSVIEW_REQUIRE_AUTH=true"
+              "AGENTSVIEW_NO_BROWSER=true"
+            ];
+            Restart = "on-failure";
+          };
+          Install.WantedBy = [ "default.target" ];
+        };
+        agentsview-mcp = {
+          Unit = {
+            Description = "AgentsView MCP server";
+            After = [ "agentsview.service" ];
+          };
+          Service = {
+            ExecStart = "${
+              lib.getExe inputs.llm-agents.packages.${system}.agentsview
+            } mcp --http 127.0.0.1:18085 --server http://127.0.0.1:18080 --server-token-file ${config.xdg.dataHome}/agentsview/token";
+            Environment = [ "AGENTSVIEW_DATA_DIR=${config.xdg.dataHome}/agentsview" ];
+            Restart = "on-failure";
+          };
+          Install.WantedBy = [ "default.target" ];
+        };
         noctalia.Unit.ConditionEnvironment = "WAYLAND_DISPLAY";
         polkit-gnome.Unit.ConditionEnvironment = "WAYLAND_DISPLAY";
       }

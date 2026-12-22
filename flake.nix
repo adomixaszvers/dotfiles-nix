@@ -22,6 +22,7 @@
     import-tree = {
       url = "github:vic/import-tree";
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
     nixGL = {
       url = "github:nix-community/nixGL";
       inputs = {

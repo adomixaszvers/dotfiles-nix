@@ -12,6 +12,7 @@ let
   sharedModuleTags = [
     "avahi"
     "intel-gpu"
+    "numtide-cache"
     "xdg-portal"
     "zerotier-hosts"
     "zfs"
@@ -56,24 +57,28 @@ in
         "workstation"
         "avahi"
         "intel-gpu"
+        "numtide-cache"
         "xdg-portal"
         "zerotier-hosts"
       ];
       athena.tags = [
         "workstation"
         "avahi"
+        "numtide-cache"
         "xdg-portal"
         "zerotier-hosts"
         "zfs"
       ];
       dionysus.tags = [
         "workstation"
+        "numtide-cache"
         "zerotier-hosts"
         "zfs"
       ];
       hermes.tags = [
         "avahi"
         "intel-gpu"
+        "numtide-cache"
         "zerotier-hosts"
       ];
       kronos.tags = [

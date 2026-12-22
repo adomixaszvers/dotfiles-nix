@@ -3,6 +3,8 @@
     {
       pkgs,
       myPkgs,
+      inputs,
+      system,
       ...
     }:
     {
@@ -78,6 +80,7 @@
             zip
             # keep-sorted end
             ;
+          inherit (inputs.llm-agents.packages.${system}) agentsview;
           inherit (myPkgs) hunspell-lt;
           inherit (pkgs) intellij-idea;
           # inherit (pkgs.jetbrains) idea;

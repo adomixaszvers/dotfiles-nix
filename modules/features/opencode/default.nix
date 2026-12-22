@@ -6,6 +6,7 @@
       inputs,
       myPkgs,
       config,
+      system,
       ...
     }:
     {
@@ -29,8 +30,9 @@
       };
 
       home.packages = [
-        pkgs.ccusage
-        pkgs.codegraph
+        inputs.llm-agents.packages.${system}.ccusage
+        inputs.llm-agents.packages.${system}.codegraph
+        inputs.llm-agents.packages.${system}.opencode-desktop
         (pkgs.writers.writeNuBin "ccusage-sessions" ''
           # Join ccusage's OpenCode session report with session titles from the OpenCode API.
           def opencode-session-titles [] {
@@ -68,6 +70,7 @@
       programs.opencode = {
         enable = true;
         enableMcpIntegration = false;
+        package = inputs.llm-agents.packages.${system}.opencode;
         extraPackages = [ pkgs.curl ];
         settings = {
           instructions = [
@@ -102,12 +105,6 @@
             }
           ];
           mcp.servers = {
-            agentsview = {
-              type = "remote";
-              url = "http://127.0.0.1:18085/";
-              oauth = false;
-              headers.Authorization = "Bearer {file:~/containers/agentsview/agentsview-token}";
-            };
             codegraph = {
               type = "local";
               command = [
