@@ -32,6 +32,7 @@
       # loaded once, through `plugins` below, with their options.
       xdg.configFile."opencode/agent-env".source = ./plugins/agent-env;
       xdg.configFile."opencode/jj".source = ./plugins/jj;
+      xdg.configFile."opencode/sesh".source = myPkgs.opencode-sesh;
 
       # Agent-only jj settings: no pager, no color, never open an editor.
       # Selected for the agent through JJ_CONFIG, not for the user's own shell.
@@ -48,6 +49,7 @@
         inputs.llm-agents.packages.${system}.ccusage
         inputs.llm-agents.packages.${system}.codegraph
         inputs.llm-agents.packages.${system}.opencode-desktop
+        myPkgs.sesh
         (pkgs.writers.writeNuBin "ccusage-sessions" ''
           # Join ccusage's OpenCode session report with session titles from the OpenCode API.
           def opencode-session-titles [] {
@@ -232,6 +234,9 @@
             }
           ];
           plugins = [
+            {
+              package = "${config.xdg.configHome}/opencode/sesh";
+            }
             {
               package = "${config.xdg.configHome}/opencode/agent-env";
               options.env = {
