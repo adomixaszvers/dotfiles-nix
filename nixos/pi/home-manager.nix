@@ -12,7 +12,7 @@
       myPkgs = inputs.self.packages.aarch64-linux;
     };
     users.pi = {
-      imports = [ inputs.self.modules.homeManager.pi ];
+      imports = [ inputs.self.homeModules.pi ];
       home.stateVersion = "27.05";
     };
   };

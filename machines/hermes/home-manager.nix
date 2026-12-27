@@ -12,7 +12,7 @@
       myPkgs = builtins.getAttr pkgs.stdenv.hostPlatform.system inputs.self.packages;
     };
     users.adomas = {
-      imports = [ inputs.self.modules.homeManager.beelink ];
+      imports = [ inputs.self.homeModules.beelink ];
       home.stateVersion = "27.05";
     };
   };

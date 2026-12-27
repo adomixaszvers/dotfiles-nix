@@ -11,28 +11,24 @@
       ...
     }:
     {
-      imports =
-        builtins.attrValues {
-          inherit (self.homeModules)
-            # keep-sorted start
-            common
-            keepassxc-polkit
-            niri
-            opencode-work
-            work-identity
-            work-packages
-            work-tools
-            work-wayland
-            xinitrc
-            xmonad
-            xrdp
-            # keep-sorted end
-            ;
-        }
-        ++ [
-          # ./_legacy.nix
-          inputs.self.modules.homeManager.kerberos
-        ];
+      imports = builtins.attrValues {
+        inherit (self.homeModules)
+          # keep-sorted start
+          common
+          keepassxc-polkit
+          kerberos
+          niri
+          opencode-work
+          work-identity
+          work-packages
+          work-tools
+          work-wayland
+          xinitrc
+          xmonad
+          xrdp
+          # keep-sorted end
+          ;
+      };
       gui = {
         hasBattery = true;
         thermal-zone = 1;

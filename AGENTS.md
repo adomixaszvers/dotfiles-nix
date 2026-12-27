@@ -27,7 +27,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
   - `modules/features/` — home-manager features, one flake-parts module per file defining `flake.homeModules.<name>`
     (`cli/`, `gui/`, `wm/`, `common.nix`, `nixbotJobs.nix`, ...).
   - `modules/homes/` — home profiles; `default.nix` builds `flake.homeConfigurations` (names and aliases are in the
-    file) and exports `flake.modules.homeManager.<name>` for NixOS configs to import by name. `work/` is split by concern.
+    file) and registers `flake.homeModules.kerberos`. `work/` is split by concern.
   - `modules/nixos/` — the NixOS side. `default.nix` holds the clan inventory (`flake.clan`); every other file is a
     shared NixOS module exposed as `flake.nixosModules.<name>` (derived from the files, there is no manual list).
   - `modules/packages/` — custom packages, one flake module per package (`perSystem.packages.<name>`);
