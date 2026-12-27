@@ -99,5 +99,10 @@
             ]
           );
       };
+
+      home.file.".ssh/config.d/00-forgejo.conf".text = ''
+        Host git.bl.beastade.top
+          HostName git.bl.beastade.top
+      '';
     };
 }
