@@ -13,7 +13,7 @@
     };
     users.adomas = {
       imports = [ inputs.self.modules.homeManager.beelink ];
-      home.stateVersion = "25.05";
+      home.stateVersion = "27.05";
     };
   };
 }

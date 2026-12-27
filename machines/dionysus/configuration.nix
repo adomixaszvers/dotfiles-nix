@@ -101,6 +101,6 @@
     openssh.authorizedKeys.keyFiles = [ config.custom.sshKeys.t14 ];
   };
 
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "27.05"; # Did you read the comment?
 
 }

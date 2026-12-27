@@ -28,7 +28,7 @@ let
           {
             home = {
               inherit username homeDirectory;
-              stateVersion = "25.05";
+              stateVersion = "27.05";
             };
           }
           inputs.nix-index-database.homeModules.nix-index

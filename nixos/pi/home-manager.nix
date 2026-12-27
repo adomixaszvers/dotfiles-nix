@@ -13,7 +13,7 @@
     };
     users.pi = {
       imports = [ inputs.self.modules.homeManager.pi ];
-      home.stateVersion = "25.05";
+      home.stateVersion = "27.05";
     };
   };
 }
