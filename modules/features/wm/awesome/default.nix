@@ -24,8 +24,8 @@
           copycats = pkgs.fetchFromGitHub {
             owner = "lcpz";
             repo = "awesome-copycats";
-            rev = "16c16bb16eb1f2d272d6bd85872a05c8c958aeb6";
-            hash = "sha256-8CGjbUpfyj2eOu+r87gyOG03FBtY4tvUgMwCl9ohT9E=";
+            rev = "affb71fa9ea69460208590f90383b3b0e8bab9f0";
+            hash = "sha256-IzjP2leNTI0RRwkdS+V1RgSWjaVTQ9WCcOXT3S4k0pg=";
           };
         in
         {
