@@ -108,6 +108,126 @@
               resource = "fj *";
               effect = "ask";
             }
+            {
+              action = "shell";
+              resource = "fj whoami";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj version";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj auth list";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj pr search *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj pr view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj pr status *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj pr review list *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj issue search *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj issue view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj repo view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj repo readme *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj release list *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj release view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj tag list *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj tag view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj user view *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj user repos *";
+              effect = "allow";
+            }
+            {
+              action = "shell";
+              resource = "fj repo delete *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj release delete *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj tag delete *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj user key delete *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj user gpg delete *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj actions secrets *";
+              effect = "deny";
+            }
+            {
+              action = "shell";
+              resource = "fj auth logout";
+              effect = "deny";
+            }
           ];
           plugins = [
             {
