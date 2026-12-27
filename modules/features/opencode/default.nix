@@ -103,6 +103,11 @@
               resource = "codegraph init --help";
               effect = "allow";
             }
+            {
+              action = "shell";
+              resource = "fj *";
+              effect = "ask";
+            }
           ];
           plugins = [
             {
