@@ -11,7 +11,7 @@
         pkgs.runCommandLocal "padding-icon.sh"
           {
             script = pkgs.fetchurl {
-              url = "https://raw.githubusercontent.com/jaor/xmobar/a819aed871c49d0924a811a407ccb3d8ad7bc7da/examples/padding-icon.sh";
+              url = "https://raw.githubusercontent.com/peti/xmobar/438a19d8759f4367f4bb2e24a31f1918332d82b1/examples/padding-icon.sh";
               sha256 = "0qpdll5j6azg3z7cjlqz5dl0fcrr4vwszgv74n3l30xyiq3cpjfb";
             };
           }
