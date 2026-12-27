@@ -12,12 +12,12 @@
       in
       stdenv.mkDerivation rec {
         pname = "hunspell-dict-lt";
-        version = "1.3.2";
+        version = "unstable-2026-12-20";
         src = fetchFromGitHub {
           owner = "ispell-lt";
           repo = "ispell-lt";
-          rev = "rel-${version}";
-          hash = "sha256-TqlEp/TCsbzI+/oxQG2yiUlkci/kbUu+GrAHaYSVsU4=";
+          rev = "972d0319c6fe1c96b924323b861471dfbf211b24";
+          hash = "sha256-vZSGqBg6LBhTdyswwcZXwLRd+MyKUhH4QdHsbp5Czoo=";
         };
         buildInputs = [ python3 ];
         patchPhase = ''
