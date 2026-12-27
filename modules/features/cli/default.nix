@@ -22,6 +22,7 @@
         nix-registry
         repack-nix-tarball-cache
         ssh-agent
+        ssh-config
         tmux
         z-lua
         zsh
