@@ -403,11 +403,6 @@
             "Mod+F7".spawn = "playerctl next";
           };
           prefer-no-csd = true;
-          spawn-at-startup._args = [
-            "systemctl"
-            "--user"
-            "reset-failed"
-          ];
           input = {
             focus-follows-mouse = {
               _props = {
