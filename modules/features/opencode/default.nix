@@ -87,6 +87,7 @@
         package = inputs.llm-agents.packages.${system}.opencode;
         extraPackages = [ pkgs.curl ];
         settings = {
+          formatter = true;
           instructions = [
             "${config.xdg.configHome}/opencode/instructions/codegraph.md"
             "${config.xdg.configHome}/opencode/instructions/comments.md"
