@@ -3,7 +3,6 @@
     {
       lib,
       pkgs,
-      config,
       ...
     }:
     lib.mkMerge [
@@ -20,7 +19,6 @@
           autosuggestion.enable = true;
           enableCompletion = true;
           defaultKeymap = "viins";
-          dotDir = "${config.xdg.configHome}/zsh";
           plugins = [
             {
               name = "pure";

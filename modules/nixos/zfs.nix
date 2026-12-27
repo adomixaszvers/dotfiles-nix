@@ -3,7 +3,6 @@
     boot = {
       supportedFilesystems = [ "zfs" ];
       zfs = {
-        forceImportRoot = false;
         requestEncryptionCredentials = false;
       };
     };
