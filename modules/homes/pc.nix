@@ -29,7 +29,6 @@
         emacs.package = pkgs.emacs-pgtk;
         obs-studio = {
           enable = true;
-          package = pkgs.obs-studio.override { cudaSupport = true; };
         };
       };
 

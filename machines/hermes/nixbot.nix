@@ -1,6 +1,7 @@
 {
   inputs,
   config,
+  pkgs,
   ...
 }:
 let
@@ -96,6 +97,8 @@ in
     ];
     evalWorkerCount = 2; # limit number of concurrent evaluations
     evalMaxMemorySize = 4096; # limit memory usage per evaluation
+    # nixbot's default builds nix-eval-jobs against Nix 2.35 (Mic92/nixbot#334).
+    packages.nix-eval-jobs = pkgs.nix-eval-jobs;
 
     # optional cachix
     cachix = {
