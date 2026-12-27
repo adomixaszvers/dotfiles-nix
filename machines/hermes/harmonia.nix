@@ -1,9 +1,6 @@
 { config, ... }: {
   services.harmonia.cache = {
     enable = true;
-    # FIXME: generate a public/private key pair like this:
-    # $ nix-store --generate-binary-cache-key cache.yourdomain.tld-1 /var/lib/secrets/harmonia.secret /var/lib/secrets/harmonia.pub
-    # services.harmonia.signKeyPaths = [ "/var/lib/secrets/harmonia.secret" ];
     signKeyPaths = [ config.clan.core.vars.generators.harmonia.files.signing-key.path ];
     settings.priority = 30;
   };
