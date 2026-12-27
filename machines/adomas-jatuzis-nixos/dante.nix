@@ -1,8 +1,33 @@
 {
+  config,
+  pkgs,
+  ...
+}:
+{
   networking.firewall.interfaces.wg0.allowedTCPPorts = [ 1080 ];
   systemd.services.dante = {
     after = [ "wg-quick-wg0.service" ];
     serviceConfig.RestartSec = "10";
+  };
+  clan.core.vars.generators.dante = {
+    prompts.password = {
+      description = "SOCKS5 proxy password";
+      type = "hidden";
+    };
+    files.hash = {
+      secret = true;
+      neededFor = "users";
+    };
+    runtimeInputs = [ pkgs.mkpasswd ];
+    script = ''
+      printf %s "$(cat "$prompts/password")" | mkpasswd -s | tr -d '\n' > "$out/hash"
+    '';
+  };
+  users.users.socksproxy = {
+    isSystemUser = true;
+    group = "dante";
+    shell = "${pkgs.shadow}/bin/nologin";
+    hashedPasswordFile = config.clan.core.vars.generators.dante.files.hash.path;
   };
   services.dante = {
     enable = true;
@@ -11,7 +36,7 @@
       external: enp0s13f0u2u4u1
 
       clientmethod: none
-      socksmethod: none
+      socksmethod: username
 
       client pass {
         from: 10.6.0.0/24 to: 0.0.0.0/0
@@ -27,6 +52,8 @@
               from: 0.0.0.0/0 to: 0.0.0.0/0
               command: bind connect udpassociate
               log: error # connect disconnect iooperation
+              user: socksproxy
+              socksmethod: username
       }
 
       #generic pass statement for incoming connections/packets
@@ -34,6 +61,7 @@
               from: 0.0.0.0/0 to: 0.0.0.0/0
               command: bindreply udpreply
               log: error # connect disconnect iooperation
+              socksmethod: none
       }
     '';
   };
