@@ -9,6 +9,19 @@
       system,
       ...
     }:
+    let
+      pythonPackages = pkgs.python3Packages.overrideScope (
+        _final: prev: {
+          fastmcp = prev.fastmcp.overrideAttrs (old: {
+            disabledTests = (old.disabledTests or [ ]) ++ [
+              # NixOS/nixpkgs#607352
+              "test_storage_data_structure"
+            ];
+          });
+        }
+      );
+      mcp-nixos = pkgs.mcp-nixos.override { python3Packages = pythonPackages; };
+    in
     {
       xdg.configFile."opencode/instructions/codegraph.md".source = ./instructions/codegraph.md;
       xdg.configFile."opencode/instructions/comments.md".source = ./instructions/comments.md;
@@ -129,7 +142,7 @@
             };
             nixos = {
               type = "local";
-              command = [ (lib.getExe pkgs.mcp-nixos) ];
+              command = [ (lib.getExe mcp-nixos) ];
             };
           };
           # LLM-written commands are far more often bash than zsh
