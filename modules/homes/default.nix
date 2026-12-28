@@ -24,7 +24,6 @@ let
         inherit pkgs;
         modules = [
           self.homeModules.thermal-zone
-          self.homeModules.polybar-program
           {
             home = {
               inherit username homeDirectory;

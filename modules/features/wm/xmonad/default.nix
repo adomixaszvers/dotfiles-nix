@@ -74,8 +74,8 @@ in
         xmonad-dbus
         launch-polybar
       ];
-      programs.polybar.enable = true;
-      services.polybar.enable = false;
+      services.polybar.enable = true;
+      systemd.user.services.polybar = lib.mkForce { };
       services.polybar.config = {
         "bar/top".modules-left = "xmonad";
         "bar/top-extra".modules-left = "xmonad";
