@@ -1,36 +1,82 @@
 {
-  flake.nixosModules.libreswan = { pkgs, config, ... }: {
-    networking.networkmanager.plugins = [ pkgs.networkmanager-libreswan ];
+  flake.nixosModules.libreswan =
+    { pkgs, config, ... }:
+    {
+      networking.networkmanager.plugins = [ pkgs.networkmanager-libreswan ];
 
-    # The plugin shells out to the libreswan binaries and expects to find
-    # /etc/ipsec.conf (pluto is started with `--config /etc/ipsec.conf`) and an
-    # /etc/ipsec.secrets that includes /etc/ipsec.d/*.secrets, which is where it
-    # writes the pre-shared key.  Only this module provides both; with
-    # NetworkManager alone, /etc/ipsec.secrets includes just the l2tp plugin's
-    # secrets file and connecting fails.
-    services.libreswan.enable = true;
+      # Libreswan 5 defaults to `ikev1-policy=drop`, which makes loading an
+      # IKEv1 connection fail outright ("global ikev1-policy=drop does not allow
+      # IKEv1 connections").  NetworkManager's libreswan plugin always emits
+      # `ikev2=never`, so "accept" is required.
+      services.libreswan = {
+        enable = true;
+        configSetup = ''
+          protostack=netkey
+          ikev1-policy=accept
+        '';
+      };
 
-    # Libreswan 5 defaults to `ikev1-policy=drop`, which does not merely refuse
-    # IKEv1 packets but makes loading an IKEv1 connection fail outright ("failed
-    # to add connection: global ikev1-policy=drop does not allow IKEv1
-    # connections").  The plugin always negotiates IKEv1 (it emits ikev2=never),
-    # so without this the profile is rejected before anything is sent.  "accept"
-    # is required: even "reject" blocks the connection from loading.
-    #
-    # This goes in its own file rather than through services.libreswan.configSetup,
-    # which would replace nixpkgs' default (option defaults only apply when there
-    # are no definitions) and drop virtual_private=, which pluto really does use
-    # to recognise NAT'ed subnets (/etc/ipsec.conf includes /etc/ipsec.d/*.conf).
-    environment.etc."ipsec.d/02-vpn-fortinet.conf".text = ''
-      config setup
-        ikev1-policy=accept
-    '';
+      # Honour FortiGate's CISCO_SPLIT_INCLUDE if the gateway sends it.
+      environment.etc."ipsec.d/99-cisco-split.conf".text = ''
+        conn %default
+          cisco-unity=yes
+          cisco-split=yes
+      '';
+      systemd.services.ipsec.restartTriggers = [
+        config.environment.etc."ipsec.d/99-cisco-split.conf".source
+      ];
 
-    # pluto only reads `config setup` at startup, and the file above is not part
-    # of the libreswan module's restartTriggers, so without this a rebuild would
-    # leave a running pluto on the old policy.
-    systemd.services.ipsec.restartTriggers = [
-      config.environment.etc."ipsec.d/02-vpn-fortinet.conf".source
-    ];
-  };
+      # Fortinet VPN group password (IPsec PSK); XAuth password stays in the
+      # NetworkManager secret agent (keyring), not in the repo.
+      clan.core.vars.generators.work-vpn = {
+        share = true;
+        prompts.group-password = {
+          description = "Fortinet VPN group password (IPsec PSK)";
+          type = "hidden";
+          persist = true;
+        };
+      };
+      custom.importedVars = [ "work-vpn" ];
+
+      sops.templates."work-vpn.env".content = ''
+        VPN_GROUP_PASSWORD="${config.sops.placeholder."vars/shared/work-vpn/group-password"}"
+      '';
+
+      networking.networkmanager.ensureProfiles = {
+        environmentFiles = [ config.sops.templates."work-vpn.env".path ];
+        profiles."VPN Insoft" = {
+          connection = {
+            autoconnect = "false";
+            id = "VPN Insoft";
+            permissions = "user:adomas;";
+            type = "vpn";
+            uuid = "5c0b0f69-6c86-4bf3-9e4e-3e4da9ab3ae7";
+          };
+          ipv4 = {
+            dns-search = "x.insoft.lt;";
+            method = "auto";
+            route1 = "192.168.33.105/32";
+          };
+          ipv6.method = "ignore";
+          vpn = {
+            service-type = "org.freedesktop.NetworkManager.libreswan";
+            right = "vpn-ext.insoft.lt";
+            # FortiClient sends the group name as ID_KEY_ID; @[...] produces that in libreswan.
+            leftid = "@[insoft]";
+            leftxauthusername = "adomas.jatuzis";
+            ikev2 = "never";
+            # FortiClient's phase 1 specifies DH2 (modp1024), which libreswan 5 dropped;
+            # the gateway accepts DH5 (modp1536).
+            ike = "aes256-sha2_256;modp1536,aes256-sha1;modp1536";
+            esp = "aes256-sha2_256,aes128-sha1";
+            pfs = "yes";
+            "pskvalue-flags" = "0";
+            "xauthpassword-flags" = "1";
+          };
+          "vpn-secrets" = {
+            pskvalue = "$VPN_GROUP_PASSWORD";
+          };
+        };
+      };
+    };
 }

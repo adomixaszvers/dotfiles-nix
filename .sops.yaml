@@ -45,13 +45,6 @@ creation_rules:
           - *work
           - *laptop
           - *beelink
-  - path_regex: secrets/vpnc\.conf$
-    key_groups:
-      - pgp:
-          - *adomas
-        age:
-          - *pi
-          - *t14
   - path_regex: machines/dionysus/secrets/[^/]+\.yaml$
     key_groups:
       - pgp:
