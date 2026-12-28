@@ -61,8 +61,8 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 Run inside the dev shell: `nix develop` (or `direnv allow`).
 
 ```sh
-nix fmt                 # format whole repo via treefmt
-nix fmt -- --fail-on-change # fail if formatting changes anything (`nix flake check` runs checks.x86_64-linux.treefmt)
+nix build .#checks.x86_64-linux.treefmt # non-mutating format/lint check (also in nix flake check)
+nix fmt                 # format whole repo via treefmt (mutates files)
 nix flake check         # evaluate + build flake checks
 nix-instantiate --parse # syntax check a .nix file (CI parses every .nix)
 nix build .#<package>   # a package from `modules/packages/` or the wrappers
@@ -71,18 +71,21 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 
 ## Applying configurations
 
-**Never switch configurations.** Applying a NixOS or Home Manager configuration is done by
-the user, not by agents: no `nh os switch`, `nh home switch`, `nh os test`,
-`nixos-rebuild switch`, `home-manager switch`, or equivalent. Verify changes safely
-without activating anything: `nix flake check`, `nix-instantiate --parse`, `nix fmt`, and
-`nh os build` / `nh home build` **only for the host you are running on**. Do not build another
-host's configuration: it copies that host's whole closure (many GiB) into the local store for no
-benefit. For other hosts use evaluation only (e.g. `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`)
-or leave the build to CI/nixbot.
+**Never switch configurations persistently.** Applying a NixOS or Home Manager configuration
+is done by the user, not by agents: no `nh os switch`, `nh home switch`, `nixos-rebuild switch`,
+`home-manager switch`, or equivalent. For working changes, `nh os test` (on the host you are
+running on) is preferred over `switch`: it boots a test generation without changing the default.
+Otherwise verify without activating: `nix build .#checks.x86_64-linux.treefmt`, `nix flake check`,
+`nix-instantiate --parse`, and `nh os build` / `nh home build` **only for the host you are
+running on**. Do not build another host's configuration: it copies that host's whole closure
+(many GiB) into the local store for no benefit. For other hosts use evaluation only (e.g.
+`nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`) or leave the
+build to CI/nixbot.
 
 Configuration names come from `modules/homes/default.nix` / `modules/nixos/default.nix`;
-the user applies them with `nh home switch .#<name>` / `nh os switch .#<host>` (nh handles
-privilege elevation itself; it is on PATH, not in `nix develop`).
+the user applies them with `nh os switch` / `nh home switch .#<name>` (on the current host `nh`
+detects the machine, so `.#<host>` is usually unnecessary; nh handles privilege elevation itself;
+it is on PATH, not in `nix develop`).
 
 `.dir-locals.el` sets `projectile-project-compilation-cmd` to `hm-switch` (user-invoked editor integration; agents must not run it).
 
