@@ -76,8 +76,8 @@
                 "$path"
               ];
               patterns = [
-                "glob:'**/*.nix'"
-                "glob:'**/*.lua'"
+                "glob:'**/*.{bash,cjs,css,cts,d.cts,d.mts,d.ts,envrc,js,jsx,lua,mjs,mts,nix,sh,ts,tsx}'"
+                "glob:'**/*.envrc.*'"
               ];
             };
           }
