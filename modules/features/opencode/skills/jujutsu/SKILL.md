@@ -81,7 +81,27 @@ repo (no `.jj/`), use git.
   rebase/pull/push`, no `git switch`, no `git worktree`. See mapping.
 - **Concurrency:** jj supports concurrent processes (ops are merged); `jj
   workspace update-stale` if a workspace goes stale. **Never share one working
-  copy among parallel agents — use `jj workspace`.**
+  copy among parallel agents — use `jj workspace`.** See OpenCode workspaces
+  below.
+
+## OpenCode workspaces (parallel agents)
+
+- OpenCode worktrees in jj repos are colocated `jj workspace`s created by the
+  `jj` OpenCode plugin (`jj workspace add --colocate`). Inspect them with `jj
+  workspace list` and `jj log -r 'working_copies()'`.
+- The operation log is shared across all workspaces: never run a blind `jj
+  undo` or `jj op restore`, and check which sibling workspaces are affected
+  before squashing/absorbing/rebasing a shared mutable parent (`jj log
+  --no-graph -r '(@-:: & working_copies()) ~ @'`).
+- Do not run `jj workspace update-stale` casually: it can delete
+  unsnapshotted/modified files in the stale workspace. Snapshot first and treat
+  recovery as an explicit decision.
+- Use `--ignore-working-copy` for read-only polling/monitoring so background
+  reads do not create operations or race an active agent.
+- Remove finished workspaces with `jj workspace remove <name>` from outside
+  them (never remove the workspace the current session is running in). Do not
+  `rm -rf` a workspace directory or forget one that an OpenCode session is
+  still using.
 
 ## Everyday workflows
 

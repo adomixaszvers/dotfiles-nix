@@ -28,9 +28,10 @@
       xdg.configFile."opencode/instructions/executable-search.md".source =
         ./instructions/executable-search.md;
       xdg.configFile."opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
-      # Not under opencode/plugins/: that directory is auto-loaded without options. This one is
-      # loaded once, through `plugins` below, with its env options.
+      # Not under opencode/plugins/: that directory is auto-loaded without options. These two are
+      # loaded once, through `plugins` below, with their options.
       xdg.configFile."opencode/agent-env".source = ./plugins/agent-env;
+      xdg.configFile."opencode/jj".source = ./plugins/jj;
 
       # Agent-only jj settings: no pager, no color, never open an editor.
       # Selected for the agent through JJ_CONFIG, not for the user's own shell.
@@ -243,6 +244,10 @@
                 NO_COLOR = "1";
                 PAGER = "cat";
               };
+            }
+            {
+              package = "${config.xdg.configHome}/opencode/jj";
+              options.jj = lib.getExe pkgs.jujutsu;
             }
           ];
           mcp.servers = {
