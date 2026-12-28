@@ -40,6 +40,33 @@
             "LICENSE"
           ];
           formatter = {
+            biome = {
+              command = lib.getExe pkgs.biome;
+              includes = [
+                "*.cjs"
+                "*.css"
+                "*.cts"
+                "*.d.cts"
+                "*.d.mts"
+                "*.d.ts"
+                "*.js"
+                "*.jsx"
+                "*.mjs"
+                "*.mts"
+                "*.ts"
+                "*.tsx"
+              ];
+              excludes = [ "*.min.js" ];
+              options = [
+                "format"
+                "--write"
+                "--no-errors-on-unmatched"
+                "--indent-style=space"
+                "--indent-width=2"
+                "--semicolons=always"
+                "--use-editorconfig=true"
+              ];
+            };
             deadnix = {
               command = "deadnix";
               includes = [ "*.nix" ];

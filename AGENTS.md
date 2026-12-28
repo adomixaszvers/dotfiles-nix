@@ -21,8 +21,9 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
 
 ## Repository layout
 
-- `flake.nix` — flake inputs/outputs. The formatter (`nixfmt`, `statix`, `deadnix`, `keep-sorted`, `stylua`,
-  `shellcheck`) is `pkgs.treefmt.withConfig` in `modules/treefmt.nix`.
+- `flake.nix` — flake inputs/outputs. The formatter (`biome`, `deadnix`, `keep-sorted`, `nixfmt`, `shellcheck`,
+  `statix`, `stylua`) is `pkgs.treefmt.withConfig` in `modules/treefmt.nix`; Biome covers JS/TS/CSS, leaving
+  generated JSON alone.
 - `modules/` — the dendritic root, imported by import-tree:
   - `modules/features/` — home-manager features, one flake-parts module per file defining `flake.homeModules.<name>`
     (`cli/`, `gui/`, `wm/`, `common.nix`, `nixbotJobs.nix`, ...).
