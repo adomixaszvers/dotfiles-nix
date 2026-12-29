@@ -27,6 +27,7 @@
     ./nixbot.nix
     # ./forgejo-runner.nix
     ./wireguard.nix
+    # ./vpn.nix
     ./syncthing.nix
     ./home-manager.nix
     ./harmonia.nix
