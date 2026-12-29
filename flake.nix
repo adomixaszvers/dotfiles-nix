@@ -74,7 +74,11 @@
       imports = [
         clan-core.flakeModules.default
         inputs.home-manager.flakeModules.home-manager
-        (inputs.import-tree ./modules)
+        (inputs.import-tree.filterNot (
+          path:
+          builtins.match "/features/wm/(qtile|xmonad|bspwm)/.*|/features/wm/polybar\.nix" path != null
+          || builtins.match "/packages/(bspwm-.*\.nix|restart-eww\.nix|sxhkd/.*)" path != null
+        ) ./modules)
       ];
       perSystem =
         {
