@@ -1,4 +1,5 @@
 {
+  inputs,
   myPkgs,
   pkgs,
   lib,
@@ -6,8 +7,8 @@
 }:
 {
   imports = [
-    ../nixos/modules/flakes.nix
-    ../nixos/modules/nix-registry.nix
+    inputs.parent.nixosModules.flakes
+    inputs.parent.nixosModules.nix-registry
   ];
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   boot = {
