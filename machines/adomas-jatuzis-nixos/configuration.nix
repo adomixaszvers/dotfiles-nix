@@ -134,7 +134,6 @@
       extraConfig = ''
         StreamLocalBindUnlink yes
       '';
-      settings.X11Forwarding = true;
       ports = [ 22 ];
     };
     tuned.enable = true;

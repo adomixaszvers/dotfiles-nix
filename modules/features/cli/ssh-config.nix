@@ -76,12 +76,10 @@
               {
                 header = "Host hermes";
                 User = "adomas";
-                ForwardAgent = true;
               }
               {
                 header = "Host pc dionysus";
                 User = "adomas";
-                ForwardAgent = true;
               }
               {
                 header = "Host laptop kronos";
@@ -90,7 +88,6 @@
               {
                 header = "Host athena";
                 User = "adomas";
-                ForwardAgent = true;
               }
               {
                 header = "Host adomas-jatuzis-nixos";

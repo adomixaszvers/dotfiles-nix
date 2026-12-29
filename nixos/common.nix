@@ -128,7 +128,11 @@
     acpid.enable = true;
     openssh = {
       enable = true;
-      settings.PasswordAuthentication = false;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "prohibit-password";
+      };
     };
     colord.enable = true;
     dbus.packages = [ pkgs.dconf ];

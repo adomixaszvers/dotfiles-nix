@@ -148,7 +148,11 @@
   services = {
     openssh = {
       enable = true;
-      settings.PasswordAuthentication = false;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "prohibit-password";
+      };
     };
     postgresql.package = pkgs.postgresql_18;
   };
