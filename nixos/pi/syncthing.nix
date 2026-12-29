@@ -12,7 +12,7 @@
   services.syncthing = {
     enable = true;
     openDefaultPorts = true;
-    guiAddress = "0.0.0.0:8384";
+    guiAddress = "127.0.0.1:8384";
   };
   services.nginx.virtualHosts = {
     "syncthing.rpi4.beastade.top" = {

@@ -25,7 +25,6 @@
   ];
 
   nixpkgs = {
-    config.allowUnfree = true;
     hostPlatform = lib.mkDefault "aarch64-linux";
   };
 
@@ -134,7 +133,11 @@
     journald.settings.Journal.SystemMaxUse = "500M";
     openssh = {
       enable = true;
-      settings.PasswordAuthentication = false;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "prohibit-password";
+      };
     };
     postgresql.package = pkgs.postgresql_18;
     udev.extraRules = # udev

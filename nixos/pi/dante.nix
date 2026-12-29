@@ -7,7 +7,7 @@
       external: eth0
 
       clientmethod: none
-      socksmethod: none
+      socksmethod: username none
 
       client pass {
         from: 10.6.0.0/24 to: 0.0.0.0/0
@@ -17,6 +17,8 @@
       #generic pass statement - bind/outgoing traffic
       socks pass {
               from: 0.0.0.0/0 to: 0.0.0.0/0
+              user: pi
+              socksmethod: username
               command: bind connect udpassociate
               log: error # connect disconnect iooperation
       }
@@ -24,6 +26,7 @@
       #generic pass statement for incoming connections/packets
       socks pass {
               from: 0.0.0.0/0 to: 0.0.0.0/0
+              socksmethod: none
               command: bindreply udpreply
               log: error # connect disconnect iooperation
       }

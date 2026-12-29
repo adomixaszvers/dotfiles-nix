@@ -7,7 +7,7 @@ in
       inherit port;
       enable = true;
       database.createLocally = true;
-      openRegistration = true;
+      openRegistration = false;
       host = "127.0.0.1";
     };
     nginx.virtualHosts = {
@@ -21,9 +21,5 @@ in
         forceSSL = true;
       };
     };
-  };
-  networking.firewall.interfaces = {
-    eth0.allowedTCPPorts = [ port ];
-    wg0.allowedTCPPorts = [ port ];
   };
 }
