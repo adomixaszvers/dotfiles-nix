@@ -211,7 +211,9 @@ def out-paths [rev: string, nixbot_rev: string, eval_memory: filesize, nixbot_ur
   }
   print --stderr $"nixbot has no successful build of ($rev | str substring 0..<8), evaluating"
   let token = ($env.GITHUB_TOKEN? | default "")
-  let opts = if $token == "" { [] } else { ["--option" "access-tokens" $"github.com=($token)"] }
+  if not ($token | is-empty) {
+    $env.NIX_CONFIG = $"access-tokens = github.com=($token)"
+  }
   let root = (^git rev-parse --show-toplevel | str trim)
   # shallow=1: the runner's checkout is a shallow clone, for which Nix cannot compute the
   # flake's revCount (nix-eval-jobs asks for it, plain nix eval does not).
@@ -219,7 +221,7 @@ def out-paths [rev: string, nixbot_rev: string, eval_memory: filesize, nixbot_ur
   let budget = ($eval_memory / 1MiB | into int)
   let result = (
     ^nix-eval-jobs --flake $flake --select $job_select --no-instantiate --workers 1
-      --max-memory-size $budget ...$opts
+      --max-memory-size $budget
     | complete
   )
   if $result.exit_code != 0 {
@@ -237,7 +239,7 @@ def out-paths [rev: string, nixbot_rev: string, eval_memory: filesize, nixbot_ur
         } else {
           # Evaluate that one job on its own.
           print --stderr $"nix-eval-jobs could not evaluate ($job.attr): ($job.error? | default 'no output'); retrying alone"
-          $acc | insert $job.attr (^nix eval --raw ...$opts $"($flake).($job.attr).outPath" | str trim)
+          $acc | insert $job.attr (^nix eval --raw $"($flake).($job.attr).outPath" | str trim)
         }
       }
   )

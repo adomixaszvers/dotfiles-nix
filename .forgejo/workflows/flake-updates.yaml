@@ -19,13 +19,14 @@ jobs:
     - name: update flake
       shell: bash
       env:
+        NIX_CONFIG: access-tokens = github.com=${{ secrets.UPDATES_TOKEN }}
         OVERRIDES: ${{ inputs.overrides }}
       run: |
         args=()
         for override in $OVERRIDES; do
           args+=(--override-input "${override%%=*}" "${override#*=}")
         done
-        nix flake update --commit-lock-file "${args[@]}" --option access-tokens github.com=${{ secrets.UPDATES_TOKEN }}
+        nix flake update --commit-lock-file "${args[@]}"
     - name: Create Pull Request
       run: bash ./.forgejo/workflows/create-pr.sh
       env:

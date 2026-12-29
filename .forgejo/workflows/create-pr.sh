@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-set -eux
+set -eu
 
 branch=update-flake-inputs
 
@@ -17,6 +17,6 @@ git push origin "+HEAD:${branch}"
 
 pulls_url="${FORGEJO_API_URL}/repos/${FORGEJO_REPOSITORY}/pulls"
 if [ "$(curl --silent "${pulls_url}?state=open"| jq '.|any(.base.label == "main" and .head.label == "update-flake-inputs")')" = false ]; then
-  curl -X POST "$pulls_url" -H "Authorization: token ${FORGEJO_TOKEN}" -F "head=$branch" -F 'title=Update flake inputs' -F base=main
+  printf 'header = "Authorization: token %s"\n' "$FORGEJO_TOKEN" | curl --silent --show-error --config - --request POST "$pulls_url" -F "head=$branch" -F 'title=Update flake inputs' -F base=main
 fi
 
