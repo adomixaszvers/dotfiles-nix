@@ -1,12 +1,10 @@
 {
-  flake.nixosModules.github-hosts =
-    { config, ... }:
-    {
-      programs.ssh.knownHostsFiles = [
-        (builtins.path {
-          path = config.custom.sshKeys.github;
-          name = "github-hosts";
-        })
-      ];
-    };
+  flake.nixosModules.github-hosts = {
+    programs.ssh.knownHostsFiles = [
+      (builtins.path {
+        path = ../../keys/known_hosts/github;
+        name = "github-hosts";
+      })
+    ];
+  };
 }

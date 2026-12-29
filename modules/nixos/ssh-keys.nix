@@ -1,6 +1,6 @@
 {
   flake.nixosModules.ssh-keys =
-    # config.custom.sshKeys.<name>: the public key files in ../../keys (keys/<name>.pub).
+    # config.custom.sshKeys.<name>: the top-level SSH public key files in ../../keys (keys/<name>.pub); non-SSH public files live in subdirectories.
     { lib, ... }:
     {
       options.custom.sshKeys = lib.mkOption {

@@ -55,7 +55,7 @@ nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
   `vim.ftNix = false`.
 - `installers/` — separate NixOS installer flake, deliberately outside `nixbotJobs` and `nix flake check`;
   never commit its `flake.lock` (gitignored).
-- secrets: `hm-secrets/`, `keys/`, `secrets/`, `machines/**/secrets`, `.sops.yaml` (see Secrets).
+- secrets: `hm-secrets/`, `secrets/`, `machines/**/secrets`, `.sops.yaml`; public key material: `keys/` (see Secrets).
 
 ## Common commands
 
@@ -122,7 +122,7 @@ a new file needs `jj file track <path>` (or a commit) before `nix` can evaluate 
 
 - Secrets are `sops-nix`- or clan-vars-encrypted (see below). `hm-secrets/keys.yaml`, `secrets/`,
   `machines/**/secrets` are encrypted: edit with `sops`, never print/leak key material.
-- `keys/` holds **public** keys (`*.pub`); NOT encrypted secrets.
+- `keys/` holds **public** material only, NOT encrypted secrets: top-level `*.pub` files are SSH public keys (auto-exposed as `custom.sshKeys` by `modules/nixos/ssh-keys.nix`), `keys/known_hosts/github` is a known_hosts file used by `modules/nixos/github-hosts.nix`, and `keys/signing/harmonia.pub` is the binary-cache signing public key.
 - Never commit decrypted secrets, `.age` keys, or `result*`.
 
 **clan vars** (`vars/`, `sops/`; sops backend)
