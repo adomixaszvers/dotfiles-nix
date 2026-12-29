@@ -3,21 +3,18 @@
     domain = "lan";
     nameservers = [ "192.168.1.254" ];
     firewall = {
-      allowedTCPPorts = [
-        53
-        6080
-      ];
+      allowedTCPPorts = [ 53 ];
       allowedUDPPorts = [ 53 ];
     };
   };
   services.nginx.virtualHosts."adguard.bl.beastade.top".locations."/".proxyPass =
-    "http://192.168.1.150:6080";
+    "http://127.0.0.1:6080";
 
   services.adguardhome = {
     enable = true;
-    mutableSettings = true;
+    mutableSettings = false;
     settings = {
-      http.address = "192.168.1.150:6080";
+      http.address = "127.0.0.1:6080";
       dns = {
         bind_hosts = [
           "192.168.1.150"
@@ -113,7 +110,7 @@
         }
         {
           enabled = true;
-          url = "http://sysctl.org/cameleon/hosts";
+          url = "https://sysctl.org/cameleon/hosts";
           name = "sysctl";
           id = 3;
         }

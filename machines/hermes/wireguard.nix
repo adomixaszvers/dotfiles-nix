@@ -51,7 +51,6 @@ in
       internalIPs = [ "10.6.0.0/24" ];
     };
     firewall.interfaces.enp2s0 = {
-      allowedTCPPorts = [ 51820 ];
       allowedUDPPorts = [ 51820 ];
     };
     wireguard = {

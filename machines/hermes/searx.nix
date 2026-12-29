@@ -89,9 +89,6 @@
     };
   };
 
-  # Systemd configuration
-  systemd.services.nginx.serviceConfig.ProtectHome = false;
-
   # User management
   users.groups.searx.members = [ "nginx" ];
 
