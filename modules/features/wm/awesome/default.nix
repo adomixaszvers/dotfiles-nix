@@ -46,15 +46,6 @@
             url = "https://raw.githubusercontent.com/notnew/awesome-scratch/master/scratch.lua";
             sha256 = "0jskdpfkk4n23skgsa144pnljrgv5rb0gd5jmqlgpzg8729717sd";
           };
-          "awesome/sharedtags" = {
-            source = pkgs.fetchFromGitHub {
-              # branch = "v4.0";
-              owner = "Drauthius";
-              repo = "awesome-sharedtags";
-              rev = "346ec10905a38c7a68504ccc3322fb98f95d70fc";
-              hash = "sha256-Aqf44l3efSbABobWXdC3w34lhHMMzbBFZyfw0Ix/7mw=";
-            };
-          };
         };
     };
 }

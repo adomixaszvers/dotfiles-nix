@@ -19,7 +19,6 @@ local dpi = require('beautiful.xresources').apply_dpi
 -- when client with a matching name is opened:
 require('awful.hotkeys_popup.keys')
 
-local sharedtags = require('sharedtags')
 local scratch = require('scratch')
 
 -- {{{ Error handling
@@ -58,7 +57,9 @@ end
 beautiful.init(gears.filesystem.get_themes_dir() .. 'xresources/theme.lua')
 beautiful.gap_single_client = false
 beautiful.useless_gap = dpi(5)
-beautiful.notification_icon_size = 64
+beautiful.notification_icon_size = 32
+beautiful.notification_width = 300
+naughty.config.defaults.margin = 8
 
 -- This is used later as the default terminal and editor to run.
 local terminal = 'kitty'
@@ -93,19 +94,11 @@ awful.layout.layouts = {
 }
 -- }}}
 
--- {{{ Shared tags
-local tags = sharedtags({
-  { layout = awful.layout.layouts[1] },
-  { screen = 2, layout = awful.layout.layouts[1] },
-  { layout = awful.layout.suit.max },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-  { layout = awful.layout.layouts[1] },
-})
+-- {{{ Tags
+local s = screen[1]
+local tags =
+  awful.tag({ '1', '2', '3', '4', '5', '6', '7', '8', '9', '10' }, s, awful.layout.layouts)
+tags[3].layout = awful.layout.suit.max
 -- }}}
 
 -- {{{ Menu
@@ -114,7 +107,7 @@ local myawesomemenu = {
   {
     'hotkeys',
     function()
-      hotkeys_popup.show_help(nil, awful.screen.focused())
+      hotkeys_popup.show_help()
     end,
   },
   { 'manual', terminal .. ' -e man awesome' },
@@ -151,7 +144,7 @@ local mykeyboardlayout = awful.widget.keyboardlayout()
 -- Create a textclock widget
 local mytextclock = wibox.widget.textclock()
 
--- Create a wibox for each screen and add it
+-- Create the wibox
 local taglist_buttons = gears.table.join(
   awful.button({}, 1, function(t)
     t:view_only()
@@ -194,11 +187,9 @@ local tasklist_buttons = gears.table.join(
   end)
 )
 
-local function set_wallpaper(s)
-  -- Wallpaper
+local function set_wallpaper()
   if beautiful.wallpaper then
     local wallpaper = beautiful.wallpaper
-    -- If wallpaper is a function, call it with the screen
     if type(wallpaper) == 'function' then
       wallpaper = wallpaper(s)
     end
@@ -206,73 +197,53 @@ local function set_wallpaper(s)
   end
 end
 
--- Re-set wallpaper when a screen's geometry changes (e.g. different resolution)
+set_wallpaper()
 screen.connect_signal('property::geometry', set_wallpaper)
 
-awful.screen.connect_for_each_screen(function(s)
-  -- Wallpaper
-  set_wallpaper(s)
-
-  -- Each screen has its own tag table.
-  -- awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[1])
-
-  -- Create a promptbox for each screen
-  s.mypromptbox = awful.widget.prompt()
-  -- Create an imagebox widget which will contain an icon indicating which layout we're using.
-  -- We need one layoutbox per screen.
-  s.mylayoutbox = awful.widget.layoutbox(s)
-  s.mylayout_popup = awful.popup({
-    widget = awful.widget.layoutlist({
-      screen = s,
-      base_layout = wibox.layout.flex.vertical,
-    }),
-    maximum_height = #awful.layout.layouts * 24,
-    minimum_height = #awful.layout.layouts * 24,
-    ontop = true,
-    visible = false,
-  })
-  s.mylayout_popup:connect_signal('button::release', function()
-    s.mylayout_popup.visible = false
-  end)
-  s.mylayout_popup:bind_to_widget(s.mylayoutbox)
-  -- Create a taglist widget
-  s.mytaglist = awful.widget.taglist({
+s.mypromptbox = awful.widget.prompt()
+s.mylayoutbox = awful.widget.layoutbox(s)
+s.mylayout_popup = awful.popup({
+  widget = awful.widget.layoutlist({
     screen = s,
-    filter = awful.widget.taglist.filter.all,
-    buttons = taglist_buttons,
-  })
-
-  -- Create a tasklist widget
-  s.mytasklist = awful.widget.tasklist({
-    screen = s,
-    filter = awful.widget.tasklist.filter.currenttags,
-    buttons = tasklist_buttons,
-  })
-
-  -- Create the wibox
-  s.mywibox = awful.wibar({ position = 'top', screen = s })
-
-  -- Add widgets to the wibox
-  s.mywibox:setup({
-    layout = wibox.layout.align.horizontal,
-    {
-      -- Left widgets
-      layout = wibox.layout.fixed.horizontal,
-      mylauncher,
-      s.mytaglist,
-      s.mypromptbox,
-    },
-    s.mytasklist, -- Middle widget
-    {
-      -- Right widgets
-      layout = wibox.layout.fixed.horizontal,
-      mykeyboardlayout,
-      wibox.widget.systray(),
-      mytextclock,
-      s.mylayoutbox,
-    },
-  })
+    base_layout = wibox.layout.flex.vertical,
+  }),
+  maximum_height = #awful.layout.layouts * 24,
+  minimum_height = #awful.layout.layouts * 24,
+  ontop = true,
+  visible = false,
+})
+s.mylayout_popup:connect_signal('button::release', function()
+  s.mylayout_popup.visible = false
 end)
+s.mylayout_popup:bind_to_widget(s.mylayoutbox)
+s.mytaglist = awful.widget.taglist({
+  screen = s,
+  filter = awful.widget.taglist.filter.all,
+  buttons = taglist_buttons,
+})
+s.mytasklist = awful.widget.tasklist({
+  screen = s,
+  filter = awful.widget.tasklist.filter.currenttags,
+  buttons = tasklist_buttons,
+})
+s.mywibox = awful.wibar({ position = 'top', screen = s })
+s.mywibox:setup({
+  layout = wibox.layout.align.horizontal,
+  {
+    layout = wibox.layout.fixed.horizontal,
+    mylauncher,
+    s.mytaglist,
+    s.mypromptbox,
+  },
+  s.mytasklist,
+  {
+    layout = wibox.layout.fixed.horizontal,
+    mykeyboardlayout,
+    wibox.widget.systray(),
+    mytextclock,
+    s.mylayoutbox,
+  },
+})
 -- }}}
 
 -- {{{ Mouse bindings
@@ -331,12 +302,6 @@ local globalkeys = gears.table.join(
   awful.key({ modkey, 'Shift' }, 'k', function()
     awful.client.swap.byidx(-1)
   end, { description = 'swap with previous client by index', group = 'client' }),
-  awful.key({ modkey, 'Control' }, 'j', function()
-    awful.screen.focus_relative(1)
-  end, { description = 'focus the next screen', group = 'screen' }),
-  awful.key({ modkey, 'Control' }, 'k', function()
-    awful.screen.focus_relative(-1)
-  end, { description = 'focus the previous screen', group = 'screen' }),
   awful.key(
     { modkey },
     'u',
@@ -398,12 +363,12 @@ local globalkeys = gears.table.join(
   end, { description = 'restore minimized', group = 'client' }),
   -- Prompt
   awful.key({ modkey }, 'r', function()
-    awful.screen.focused().mypromptbox:run()
+    s.mypromptbox:run()
   end, { description = 'run prompt', group = 'launcher' }),
   awful.key({ modkey }, 'x', function()
     awful.prompt.run({
       prompt = 'Run Lua code: ',
-      textbox = awful.screen.focused().mypromptbox.widget,
+      textbox = s.mypromptbox.widget,
       exe_callback = awful.util.eval,
       history_path = awful.util.get_cache_dir() .. '/history_eval',
     })
@@ -444,9 +409,6 @@ local clientkeys = gears.table.join(
   awful.key({ modkey, 'Control' }, 'Return', function(c)
     c:swap(awful.client.getmaster())
   end, { description = 'move to master', group = 'client' }),
-  awful.key({ modkey }, 'o', function(c)
-    c:move_to_screen()
-  end, { description = 'move to screen', group = 'client' }),
   awful.key({ modkey }, 't', function(c)
     c.ontop = not c.ontop
   end, { description = 'toggle keep on top', group = 'client' }),
@@ -476,38 +438,20 @@ for i = 1, 10 do
   local key = '#' .. i + 9
   globalkeys = gears.table.join(
     globalkeys,
-    -- View tag only.
     awful.key({ modkey }, key, function()
-      local screen = awful.screen.focused()
-      local tag = tags[i]
-      if tag then
-        sharedtags.viewonly(tag, screen)
-      end
+      tags[i]:view_only()
     end, { description = 'view tag #' .. i, group = 'tag' }),
-    -- Toggle tag display.
     awful.key({ modkey, 'Control' }, key, function()
-      local screen = awful.screen.focused()
-      local tag = tags[i]
-      if tag then
-        sharedtags.viewtoggle(tag, screen)
-      end
+      awful.tag.viewtoggle(tags[i])
     end, { description = 'toggle tag #' .. i, group = 'tag' }),
-    -- Move client to tag.
     awful.key({ modkey, 'Shift' }, key, function()
       if client.focus then
-        local tag = tags[i]
-        if tag then
-          client.focus:move_to_tag(tag)
-        end
+        client.focus:move_to_tag(tags[i])
       end
     end, { description = 'move focused client to tag #' .. i, group = 'tag' }),
-    -- Toggle tag on focused client.
     awful.key({ modkey, 'Control', 'Shift' }, key, function()
       if client.focus then
-        local tag = tags[i]
-        if tag then
-          client.focus:toggle_tag(tag)
-        end
+        client.focus:toggle_tag(tags[i])
       end
     end, { description = 'toggle focused client on tag #' .. i, group = 'tag' })
   )
@@ -544,7 +488,6 @@ awful.rules.rules = {
       raise = true,
       keys = clientkeys,
       buttons = clientbuttons,
-      screen = awful.screen.preferred,
       placement = awful.placement.no_overlap + awful.placement.no_offscreen,
     },
   },
@@ -620,26 +563,10 @@ awful.rules.rules = {
   -- { rule = { class = "Emacs" },
   --   properties = { tag = "7" }
   -- }
-
-  -- Set Firefox to always map on the tag named "2" on screen 1.
-  -- { rule = { class = "Firefox" },
-  --   properties = { screen = 1, tag = "2" } },
 }
 -- }}}
 
 -- {{{ Signals
--- Signal function to execute when a new client appears.
-client.connect_signal('manage', function(c)
-  -- Set the windows at the slave,
-  -- i.e. put it at the end of others instead of setting it master.
-  -- if not awesome.startup then awful.client.setslave(c) end
-
-  if awesome.startup and not c.size_hints.user_position and not c.size_hints.program_position then
-    -- Prevent clients from being unreachable after screen count changes.
-    awful.placement.no_offscreen(c)
-  end
-end)
-
 -- Add a titlebar if titlebars_enabled is set to true in the rules.
 client.connect_signal('request::titlebars', function(c)
   -- buttons for the titlebar

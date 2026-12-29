@@ -6,8 +6,8 @@
       imports = builtins.attrValues {
         inherit (self.homeModules)
           # keep-sorted start
+          awesomewm
           common
-          xmonad
           xsession-common
           # keep-sorted end
           ;

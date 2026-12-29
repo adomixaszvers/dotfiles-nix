@@ -14,6 +14,7 @@
       imports = builtins.attrValues {
         inherit (self.homeModules)
           # keep-sorted start
+          awesomewm
           common
           keepassxc-polkit
           kerberos
@@ -24,7 +25,6 @@
           work-tools
           work-wayland
           xinitrc
-          xmonad
           xrdp
           # keep-sorted end
           ;
