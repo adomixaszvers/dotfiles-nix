@@ -8,6 +8,7 @@
         coreutils
         gawk
         iproute2
+        jq
       ];
       text = builtins.readFile ./opencode-wg.sh;
     };

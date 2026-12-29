@@ -22,6 +22,7 @@
                 "${lib.makeBinPath [
                   pkgs.coreutils
                   pkgs.heimdal
+                  pkgs.util-linux
                 ]}"
               ];
             }
@@ -40,11 +41,13 @@
               stty echo
               printf '\n' >&2
 
-              # Heimdal ktutil reads its password prompt from the tty, not stdin, so pass
-              # the password with -w (visible in argv only for the duration of the call).
-              # Default salt (realm + principal) matches AD user accounts.
               for enctype in aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96; do
-                ktutil -k "$tmp/new.keytab" add -p "$PRINCIPAL" -V 1 -e "$enctype" -w "$pw" >/dev/null
+                if ! printf '%s\n%s\n' "$pw" "$pw" \
+                  | KEYTAB="$tmp/new.keytab" PRINCIPAL="$PRINCIPAL" ENCTYPE="$enctype" \
+                    script -qec 'ktutil -k "$KEYTAB" add -p "$PRINCIPAL" -V 1 -e "$ENCTYPE"' /dev/null >/dev/null; then
+                  echo "failed to add $enctype to $tmp/new.keytab" >&2
+                  exit 1
+                fi
               done
               unset pw
 

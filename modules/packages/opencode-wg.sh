@@ -47,6 +47,34 @@ need_host() {
   [ -n "$host" ] || die "no IPv4 address on $iface (is WireGuard up? set OPENCODE_WG_HOST)"
 }
 
+set_password() {
+  local pw=$1
+  local cfg_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+  local cfg="$cfg_dir/service.json"
+  if [ "${OPENCODE_WG_DRYRUN:-0}" = 1 ]; then
+    printf '+ update password in %q\n' "$cfg"
+    return
+  fi
+  (
+    local tmp
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    chmod 700 "$tmp"
+    local pwfile="$tmp/pw"
+    local outfile="$tmp/service.json"
+    printf '%s' "$pw" > "$pwfile"
+    chmod 600 "$pwfile"
+    mkdir -p "$cfg_dir"
+    if [ -f "$cfg" ]; then
+      jq --rawfile pw "$pwfile" '.password = $pw' "$cfg" > "$outfile"
+    else
+      jq -n --rawfile pw "$pwfile" '{password: $pw}' > "$outfile"
+    fi
+    chmod 600 "$outfile"
+    mv "$outfile" "$cfg"
+  )
+}
+
 cmd_setup() {
   need_host
   local pw=${OPENCODE_PASSWORD:-}
@@ -58,8 +86,7 @@ cmd_setup() {
   run opencode service set hostname "$host"
   run opencode service set port "$port"
   if [ -n "$pw" ]; then
-    # The password ends up on the command line (visible in ps) for a moment.
-    run opencode service set password "$pw"
+    set_password "$pw"
   fi
   run opencode service start
   echo "opencode-wg: next: 'opencode-wg pair' (port $port on $iface must be open in the NixOS firewall)" >&2
