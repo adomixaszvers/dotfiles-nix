@@ -36,7 +36,7 @@
       external: enp0s13f0u2u4u1
 
       clientmethod: none
-      socksmethod: username
+      socksmethod: username none
 
       client pass {
         from: 10.6.0.0/24 to: 0.0.0.0/0
