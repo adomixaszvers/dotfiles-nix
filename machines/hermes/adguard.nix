@@ -1,4 +1,24 @@
 {
+  config,
+  pkgs,
+  ...
+}:
+{
+  clan.core.vars.generators.adguardhome = {
+    files.password.deploy = false;
+    files.password-hash = {
+      secret = false;
+    };
+    runtimeInputs = [
+      pkgs.mkpasswd
+      pkgs.openssl
+    ];
+    script = ''
+      openssl rand -base64 32 | tr -d '\n' > "$out/password"
+      mkpasswd -m bcrypt -R 12 -s < "$out/password" | tr -d '\n' > "$out/password-hash"
+    '';
+  };
+
   networking = {
     domain = "lan";
     nameservers = [ "192.168.1.254" ];
@@ -15,6 +35,12 @@
     mutableSettings = false;
     settings = {
       http.address = "127.0.0.1:6080";
+      users = [
+        {
+          name = "admin";
+          password = config.clan.core.vars.generators.adguardhome.files.password-hash.value;
+        }
+      ];
       dns = {
         bind_hosts = [
           "192.168.1.150"
