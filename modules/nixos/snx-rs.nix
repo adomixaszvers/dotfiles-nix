@@ -22,6 +22,10 @@
       };
 
       # update the firewall rule to allow keepalive traffic
-      networking.firewall.checkReversePath = "loose";
+      networking.firewall.checkReversePath = "strict";
+      networking.firewall.extraReversePathFilterRules = ''
+        iifname "snx-xfrm" accept
+        iifname "snx-tun" accept
+      '';
     };
 }
