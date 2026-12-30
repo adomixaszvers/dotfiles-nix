@@ -12,7 +12,7 @@
         fi
         niri msg action do-screen-transition --delay-ms 150
         niri msg action move-workspace-to-monitor-next
-        niri msg action focus-workspace-previous
+        niri msg action focus-workspace-previous --skip-animation
         niri msg action move-workspace-to-monitor-previous
       ''
     ) { };

@@ -137,6 +137,13 @@
               ];
               _props.allow-when-locked = true;
             };
+            "XF86AudioPause" = {
+              spawn = [
+                "playerctl"
+                "play-pause"
+              ];
+              _props.allow-when-locked = true;
+            };
             "XF86AudioPrev" = {
               spawn = [
                 "playerctl"
@@ -151,13 +158,17 @@
               ];
               _props.allow-when-locked = true;
             };
+            "XF86TouchpadToggle" = {
+              _props.repeat = false;
+              toggle-touchpad = { };
+            };
 
             # Open/close the Overview: a zoomed-out view of workspaces and windows.
             # You can also move the mouse into the top-left hot corner,
             # or do a four-finger swipe up on a touchpad.
-            "Mod+O" = {
-              toggle-overview = { };
-              _props.repeat = false;
+            "Mod" = {
+              _props.pass-through = false;
+              release.toggle-overview = { };
             };
 
             "Mod+Shift+Q".close-window = { };
@@ -220,6 +231,14 @@
             # ...
             "Mod+Ctrl+BracketLeft".move-workspace-to-monitor-previous = { };
             "Mod+Ctrl+BracketRight".move-workspace-to-monitor-next = { };
+            "Super+Shift+Alt+Left".move-workspace-to-monitor-left = { };
+            "Super+Shift+Alt+Down".move-workspace-to-monitor-down = { };
+            "Super+Shift+Alt+Up".move-workspace-to-monitor-up = { };
+            "Super+Shift+Alt+Right".move-workspace-to-monitor-right = { };
+            "Super+Shift+Alt+H".move-workspace-to-monitor-left = { };
+            "Super+Shift+Alt+J".move-workspace-to-monitor-down = { };
+            "Super+Shift+Alt+K".move-workspace-to-monitor-up = { };
+            "Super+Shift+Alt+L".move-workspace-to-monitor-right = { };
 
             "Mod+Page_Down".focus-workspace-down = { };
             "Mod+Page_Up".focus-workspace-up = { };
@@ -238,6 +257,8 @@
             "Mod+Ctrl+Page_Up".move-workspace-up = { };
             "Mod+Ctrl+U".move-workspace-down = { };
             "Mod+Ctrl+I".move-workspace-up = { };
+            "Mod+Ctrl+Shift+I".move-column-to-new-workspace-above = { };
+            "Mod+Ctrl+Shift+U".move-column-to-new-workspace-below = { };
 
             # You can bind mouse wheel scroll ticks using the following syntax.
             # These binds will change direction based on the natural-scroll setting.
@@ -315,6 +336,7 @@
 
             # Switches focus between the current and the previous workspace.
             # Mod+Tab { focus-workspace-previous; }
+            "Mod+Tab".focus-window-previous._props.scope = "workspace";
 
             # The following binds move the focused window in and out of a column.
             # If the window is alone, they will consume it into the nearby column to the side.
@@ -372,9 +394,9 @@
             # Mod+Space       { switch-layout "next"; }
             # Mod+Shift+Space { switch-layout "prev"; }
 
-            "Print".screenshot = { };
-            "Ctrl+Print".screenshot-screen = { };
-            "Alt+Print".screenshot-window = { };
+            "Print".screenshot._props.send-notification = false;
+            "Ctrl+Print".screenshot-screen._props.send-notification = false;
+            "Alt+Print".screenshot-window._props.send-notification = false;
 
             # Applications such as remote-desktop clients and software KVM switches may
             # request that niri stops processing the keyboard shortcuts defined here
@@ -419,6 +441,7 @@
           };
           layout = {
             gaps = 8;
+            fullscreen-backdrop-color = "transparent";
             default-column-width.proportion = 0.5;
             focus-ring.off = { };
             border =
