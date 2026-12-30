@@ -26,26 +26,7 @@
                   # keep-sorted end
                   ;
               }
-              ++ [
-                pkgs.stdenv.cc.cc.lib
-                (pkgs.writeShellScriptBin "launch-gamescope" ''
-                  if [ -z "$WAYLAND_DISPLAY" ]; then
-                    exec nice -n -11 -- gamescope "$@"
-                  else
-                    exec env LD_PRELOAD="" nice -n -11 -- gamescope "$@"
-                  fi
-                '')
-              ];
-          };
-        };
-        # use
-        # `gamescope -f -- %command% & sleep 2 && renice -n -11 -p $(pgrep gamescope)`
-        # as launch options
-        gamescope = {
-          enable = true;
-          env = {
-            XKB_LAYOUT = "us";
-            XKB_DEFAULT_LAYOUT = "us";
+              ++ [ pkgs.stdenv.cc.cc.lib ];
           };
         };
       };

@@ -69,13 +69,6 @@
   };
   # powerManagement.cpuFreqGovernor = "performance";
 
-  programs = {
-    gamescope.args = [
-      "-r 144"
-      "-W 1920 -H 1080"
-    ];
-  };
-
   services = {
     fwupd.enable = true;
     gnome.gnome-keyring.enable = false;
