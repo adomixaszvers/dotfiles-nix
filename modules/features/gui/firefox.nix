@@ -1,6 +1,9 @@
 {
   flake.homeModules.firefox =
     { config, ... }:
+    let
+      autoTabDiscardId = "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}";
+    in
     {
       home.sessionVariables.BROWSER = "firefox";
       programs.firefox = {
@@ -9,6 +12,9 @@
         policies = {
           DisablePocket = true;
           DisableTelemetry = true;
+          ExtensionSettings."${autoTabDiscardId}" = {
+            installation_mode = "normal_installed";
+          };
           PasswordManagerEnabled = false;
           Preferences = {
             "browser.urlbar.suggest.remotetab" = {
@@ -49,6 +55,14 @@
             ];
             # Searx is not usuable nowadays
             Default = "Google";
+          };
+          "3rdparty".Extensions."${autoTabDiscardId}" = {
+            mode = "url-based";
+            "whitelist-url" = [ "re:(?<!music\\.)youtube\\.com" ];
+            period = 600;
+            number = 0;
+            "./plugins/youtube/core.js" = true;
+            faqs = false;
           };
         };
       };
