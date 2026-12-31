@@ -129,6 +129,11 @@ Unix endings, spaces 2, `AutoPreferSingle` quotes, `call_parentheses = "Input"`.
 `flake.lock` is committed; don't commit `result*` symlinks. Nix only sees files tracked at git HEAD:
 a new file needs `jj file track <path>` (or a commit) before `nix` can evaluate it.
 
+**Commit messages**: subject only, lowercase `scope: imperative phrase` (scope optional, no Conventional
+type prefix, no period). Add a body for big changes or when outside context is needed: keep it short,
+link references as `see <url>`, and focus on why rather than restating the diff. Write normal English
+(no caveman compression) and no AI attribution footers unless asked.
+
 ## Secrets
 
 - Secrets are `sops-nix`- or clan-vars-encrypted (see below). `hm-secrets/keys.yaml`, `secrets/`,
