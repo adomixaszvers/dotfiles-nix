@@ -11,30 +11,68 @@
     }:
     let
       inherit (pkgs) mcp-nixos;
+      cavemanSrc = inputs.caveman.outPath;
+      caveman = myPkgs.opencode-caveman;
+      readNames = dir: builtins.attrNames (builtins.readDir dir);
+      cavemanSkillNames = lib.filter (
+        name:
+        !(builtins.elem name caveman.passthru.cliDependentSkills)
+        && builtins.pathExists "${cavemanSrc}/skills/${name}/SKILL.md"
+      ) (readNames "${cavemanSrc}/skills");
+      cavemanCommandNames = map (lib.removeSuffix ".md") (
+        lib.filter (lib.hasSuffix ".md") (readNames "${cavemanSrc}/src/plugins/opencode/commands")
+      );
+      cavemanAgentNames = map (lib.removeSuffix ".md") (
+        lib.filter (name: lib.hasPrefix "cavecrew-" name && lib.hasSuffix ".md" name) (
+          readNames "${cavemanSrc}/agents"
+        )
+      );
+      cavemanCommands = lib.listToAttrs (
+        map (
+          name:
+          lib.nameValuePair "opencode/commands/${name}.md" {
+            source = "${caveman.commands}/${name}.md";
+          }
+        ) cavemanCommandNames
+      );
+      cavemanAgents = lib.listToAttrs (
+        map (
+          name:
+          lib.nameValuePair "opencode/agents/${name}.md" {
+            source = "${caveman.agents}/${name}.md";
+          }
+        ) cavemanAgentNames
+      );
+      cavemanSkills = lib.listToAttrs (
+        map (name: lib.nameValuePair name "${caveman.skills}/${name}") cavemanSkillNames
+      );
     in
     {
-      xdg.configFile."opencode/instructions/codegraph.md".source = ./instructions/codegraph.md;
-      xdg.configFile."opencode/instructions/comments.md".source = ./instructions/comments.md;
-      xdg.configFile."opencode/instructions/environment.md".source = ./instructions/environment.md;
-      xdg.configFile."opencode/instructions/executable-search.md".source =
-        ./instructions/executable-search.md;
-      xdg.configFile."opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
-      # Not under opencode/plugins/: that directory is auto-loaded without options. These two are
-      # loaded once, through `plugins` below, with their options.
-      xdg.configFile."opencode/agent-env".source = ./plugins/agent-env;
-      xdg.configFile."opencode/jj".source = ./plugins/jj;
-      xdg.configFile."opencode/sesh".source = myPkgs.opencode-sesh;
-
-      # Agent-only jj settings: no pager, no color, never open an editor.
-      # Selected for the agent through JJ_CONFIG, not for the user's own shell.
-      xdg.configFile."jj/agent.toml".source = (pkgs.formats.toml { }).generate "jj-agent.toml" {
-        ui = {
-          color = "never";
-          diff-editor = ":builtin";
-          editor = "true";
-          paginate = "never";
+      xdg.configFile = {
+        "opencode/instructions/codegraph.md".source = ./instructions/codegraph.md;
+        "opencode/instructions/comments.md".source = ./instructions/comments.md;
+        "opencode/instructions/environment.md".source = ./instructions/environment.md;
+        "opencode/instructions/executable-search.md".source = ./instructions/executable-search.md;
+        "opencode/plugins/opencode-cheat-sheet".source = myPkgs.opencode-cheat-sheet;
+        "opencode/plugins/caveman".source = caveman.plugin;
+        # Not under opencode/plugins/: that directory is auto-loaded without options. These two are
+        # loaded once, through `plugins` below, with their options.
+        "opencode/agent-env".source = ./plugins/agent-env;
+        "opencode/jj".source = ./plugins/jj;
+        "opencode/sesh".source = myPkgs.opencode-sesh;
+        # Agent-only jj settings: no pager, no color, never open an editor.
+        # Selected for the agent through JJ_CONFIG, not for the user's own shell.
+        "jj/agent.toml".source = (pkgs.formats.toml { }).generate "jj-agent.toml" {
+          ui = {
+            color = "never";
+            diff-editor = ":builtin";
+            editor = "true";
+            paginate = "never";
+          };
         };
-      };
+      }
+      // cavemanCommands
+      // cavemanAgents;
 
       home.packages = [
         inputs.llm-agents.packages.${system}.ccusage
@@ -276,8 +314,7 @@
           # LLM-written commands are far more often bash than zsh
           shell = lib.getExe pkgs.bash;
         };
-        skills = {
-          caveman = inputs.caveman.outPath;
+        skills = cavemanSkills // {
           jujutsu = ./skills/jujutsu;
           nixpkgs = ./skills/nixpkgs;
           nushell = ./skills/nushell;
