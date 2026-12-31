@@ -60,9 +60,19 @@ Resolve a flake input to its locked revision through this flake's lockfile — e
 
 ## Common commands
 
-Run inside the dev shell: `nix develop` (or `direnv allow`).
+Run inside the dev shell: `nix develop`.
+
+Agent/tool shells are non-interactive (a dev shell doesn't persist between
+calls): run devshell-only commands — `jj fix`, `treefmt`, `clan`, `sops`, `age` —
+via `nix develop -c <cmd>` (directly if `IN_NIX_SHELL` is set). For several
+commands wrap once: `nix develop -c bash -c '<cmd1> && <cmd2>'` — never
+`nix develop -c cmd1 && cmd2` (the second runs outside). Plain `jj`/`nix` need no
+wrapping. `jj fix`'s formatter is bare-name `treefmt`, only on the devshell PATH
+(`modules/features/cli/jujutsu.nix`): its `Failed to start treefmt` warning
+(exit 0, "Fixed 0 commits") means wrong shell — rerun wrapped.
 
 ```sh
+nix develop -c jj fix # format changed files via fix.tools (needs devshell PATH)
 nix build .#checks.x86_64-linux.treefmt # non-mutating format/lint check (also in nix flake check)
 nix fmt                 # format whole repo via treefmt (mutates files)
 nix flake check         # evaluate + build flake checks

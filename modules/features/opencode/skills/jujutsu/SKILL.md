@@ -130,7 +130,10 @@ changed files of mutable changes (default `reachable(@, mutable())`, or the
 `jj fix -s <rev>` for one change and its descendants, `jj fix <filesets>` to
 limit files, `--include-unchanged-files` for all files. Review with `jj op show
 -p`; undo with `jj undo`. No tools configured = no-op; check `jj config get
-fix.tools`.
+fix.tools`. A `Failed to start …` warning means a configured tool was not found
+on PATH (e.g. the dev shell isn't active in a non-interactive tool shell): `jj fix`
+exits 0 having changed nothing, so fix the PATH / enter the dev shell and rerun —
+never treat it as success or skip formatting.
 
 **Stash equivalent:** none needed. `jj new @-` leaves old change as sibling;
 `jj edit <old>` returns. No `git stash`. (Official mapping: `git stash`→`jj
