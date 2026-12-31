@@ -5,6 +5,7 @@
 Personal NixOS + home-manager dotfiles, packaged as a single Nix flake ("My dotfiles").
 Flake description: `My dotfiles`. Systems: `x86_64-linux` only. Built with `flake-parts`.
 nixpkgs input: `github:NixOS/nixpkgs/nixos-unstable` (everything follows it).
+Resolve a flake input to its locked revision through this flake's lockfile — e.g. `nix flake metadata --json --inputs-from . <input>` — never by lockfile node name or bare registry name. Node names are arbitrary collision labels (with numeric suffixes); input names are the stable identifiers, and `--inputs-from .` is what ties resolution to the local lock.
 
 - Flake outputs are wired in `flake.nix`, which imports:
   `clan-core.flakeModules.default`, `inputs.home-manager.flakeModules.home-manager`, `(inputs.import-tree ./modules)`.
