@@ -534,27 +534,27 @@ awful.rules.rules = {
   },
   {
     rule_any = { class = { 'Google-chrome', 'firefox' } },
-    properties = { tag = tags[1], maximized = false },
+    properties = { tag = tags[1], maximized = false, switch_to_tags = true },
   },
   {
     rule = { class = 'jetbrains-idea' },
-    properties = { tag = tags[3], maximized = false },
+    properties = { tag = tags[3], maximized = false, switch_to_tags = true },
   },
   {
     rule_any = { class = { 'Skype', 'rambox' } },
-    properties = { tag = tags[4], maximized = false },
+    properties = { tag = tags[4], maximized = false, switch_to_tags = true },
   },
   {
     rule_any = { class = { 'steam', 'SmartGit' } },
-    properties = { tag = tags[5], maximized = false },
+    properties = { tag = tags[5], maximized = false, switch_to_tags = true },
   },
   {
     rule = { class = 'libreoffice' },
-    properties = { tag = tags[6], maximized = false },
+    properties = { tag = tags[6], maximized = false, switch_to_tags = true },
   },
   {
     rule = { class = '[Ss]potify' },
-    properties = { tag = tags[10], maximized = false },
+    properties = { tag = tags[10], maximized = false, switch_to_tags = true },
   },
   {
     rule = { instance = 'scratchpad' },
@@ -614,6 +614,16 @@ end)
 -- Enable sloppy focus, so that focus follows mouse.
 client.connect_signal('mouse::enter', function(c)
   c:emit_signal('request::activate', 'mouse_enter', { raise = false })
+end)
+
+client.disconnect_signal('request::activate', awful.ewmh.activate)
+client.connect_signal('request::activate', function(c, context, hints)
+  if context == 'ewmh' then
+    c.urgent = false
+    awful.ewmh.activate(c, context, gears.table.join(hints or {}, { switch_to_tag = true }))
+  else
+    awful.ewmh.activate(c, context, hints)
+  end
 end)
 
 client.connect_signal('focus', function(c)

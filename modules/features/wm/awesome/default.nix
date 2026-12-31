@@ -40,7 +40,15 @@
           };
           "awesome/rc.lua" = {
             source = ./rc.lua;
-            onChange = "pidof .awesome-wrapped 1>/dev/null && awesome-client 'awesome.restart()' || true ";
+            onChange = ''
+              if pidof .awesome-wrapped 1>/dev/null; then
+                DBUS_SESSION_BUS_ADDRESS="''${XDG_RUNTIME_DIR:-/run/user/1000}/bus" \
+                  awesome-client 'awesome.restart()' 2>/dev/null || true
+                sleep 0.5
+                pidof .awesome-wrapped 1>/dev/null \
+                  || echo "awesome did not come back after reload" >&2
+              fi
+            '';
           };
           "awesome/scratch.lua".source = pkgs.fetchurl {
             url = "https://raw.githubusercontent.com/notnew/awesome-scratch/master/scratch.lua";
